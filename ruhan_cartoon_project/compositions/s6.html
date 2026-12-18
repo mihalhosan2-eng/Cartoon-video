@@ -19,10 +19,10 @@
   </style>
   <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
     <div id="sky" style="position:absolute;inset:0;background:linear-gradient(180deg,#F2E8CF 0%,#EFDFB4 45%,#E4C98C 100%);z-index:1;"></div>
-    <div id="sun" style="position:absolute;left:420px;top:560px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#F2D06B 0%,#EAC251 70%);opacity:0.9;z-index:2;"></div>
+    <div id="sun" style="position:absolute;left:520px;top:560px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#F2D06B 0%,#EAC251 70%);opacity:0.9;z-index:2;"></div>
     <div id="cloud1" data-layout-ignore="true" style="position:absolute;left:120px;top:480px;width:300px;height:90px;border-radius:60px;background:#FAF4E4;opacity:0.85;z-index:2;"></div>
     <div id="cloud2" data-layout-ignore="true" style="position:absolute;left:640px;top:360px;width:260px;height:80px;border-radius:60px;background:#FAF4E4;opacity:0.8;z-index:2;"></div>
-    <div id="cloud3" data-layout-ignore="true" style="position:absolute;left:300px;top:700px;width:220px;height:70px;border-radius:60px;background:#FAF4E4;opacity:0.7;z-index:2;"></div>
+    <div id="cloud3" data-layout-ignore="true" style="position:absolute;left:640px;top:660px;width:220px;height:70px;border-radius:60px;background:#FAF4E4;opacity:0.7;z-index:2;"></div>
 
     <svg id="hills" viewBox="0 0 1080 900" data-layout-allow-overflow="true" style="position:absolute;left:0;top:1020px;width:1080px;height:900px;z-index:3;">
       <path d="M0 260 Q270 120 540 240 Q810 360 1080 220 L1080 900 L0 900 Z" fill="#2E5C46"/>
@@ -30,7 +30,7 @@
       <path d="M470 900 Q500 700 540 560 Q560 490 540 430 Q535 410 545 408 Q557 408 552 432 Q542 492 570 556 Q620 700 650 900 Z" fill="#F5EFDF"/>
     </svg>
 
-    <svg id="heart" viewBox="0 0 200 180" style="position:absolute;left:440px;top:910px;width:200px;height:180px;z-index:4;overflow:visible;">
+    <svg id="heart" viewBox="0 0 200 180" style="position:absolute;left:130px;top:780px;width:200px;height:180px;z-index:4;overflow:visible;">
       <path d="M100 168 C60 132 12 100 12 58 C12 26 36 8 62 8 C80 8 94 18 100 32 C106 18 120 8 138 8 C164 8 188 26 188 58 C188 100 140 132 100 168 Z" fill="#D9B44A" opacity="0.92"/>
     </svg>
 
@@ -51,7 +51,7 @@
     tl.fromTo("#hills", { y: 120 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
     tl.fromTo("#line1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.65);
     tl.fromTo("#heart", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)", transformOrigin: "50% 50%" }, 1.3);
-    tl.to("#heart", { y: -46, duration: 5.2, ease: "power1.inOut" }, 1.7);
+    tl.to("#heart", { y: -50, duration: 5.2, ease: "power1.inOut" }, 1.7);
     tl.to("#heart", { scale: 1.08, duration: 1.2, yoyo: true, repeat: 3, ease: "power1.inOut", transformOrigin: "50% 50%" }, 2.3);
     tl.fromTo("#cta-pill", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.45);
     tl.to("#cta-pill", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "50% 50%" }, 5.7);
