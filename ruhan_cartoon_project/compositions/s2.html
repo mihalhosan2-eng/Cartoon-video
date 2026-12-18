@@ -1,0 +1,115 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Regular.ttf');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Bold.ttf');
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 330px;
+      display: flex;
+      justify-content: center;
+      z-index: 7;
+    }
+    .bubble .pill {
+      background: #14332A;
+      color: #F5EFDF;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 16px 40px;
+      border-radius: 22px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(20, 51, 42, 0.28);
+    }
+    .bubble .g { color: #D9B44A; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="wall" style="position:absolute;inset:0;background:#EAE3D0;z-index:1;"></div>
+    <div id="frame" style="position:absolute;left:240px;top:210px;width:600px;height:1280px;background:#7A5A44;border-radius:10px;z-index:2;"></div>
+    <div id="frame-inner" style="position:absolute;left:268px;top:238px;width:544px;height:1224px;background:#DAD3BD;border-radius:6px;z-index:2;"></div>
+    <div id="shelf" data-layout-ignore="true" style="position:absolute;left:860px;top:320px;width:150px;height:600px;background:#C9BFA6;border-radius:12px;filter:blur(18px);z-index:2;"></div>
+
+    <svg id="ruhan" data-layout-allow-overflow="true" viewBox="0 0 360 520" style="position:absolute;left:150px;top:560px;width:430px;height:621px;z-index:3;">
+      <g id="ruhan-body">
+        <path d="M70 520 L70 440 Q70 370 120 355 L180 340 L240 355 Q290 370 290 440 L290 520 Z" fill="#7E8FA3"/>
+        <rect x="158" y="292" width="44" height="66" rx="18" fill="#B27B4E"/>
+        <ellipse cx="180" cy="220" rx="88" ry="96" fill="#C68B59"/>
+        <path d="M92 210 Q92 106 180 106 Q268 106 268 210 Q268 170 236 154 Q218 170 180 164 Q142 170 124 154 Q92 170 92 210 Z" fill="#1E1A17"/>
+        <rect x="122" y="198" width="50" height="13" rx="6" fill="#1E1A17" transform="rotate(10 147 204)"/>
+        <rect x="188" y="198" width="50" height="13" rx="6" fill="#1E1A17" transform="rotate(-10 213 204)"/>
+        <g id="ruhan-eyes">
+          <ellipse cx="147" cy="234" rx="16" ry="12" fill="#FFFFFF"/>
+          <ellipse cx="213" cy="234" rx="16" ry="12" fill="#FFFFFF"/>
+          <circle class="pupil" cx="147" cy="240" r="7" fill="#2A211B"/>
+          <circle class="pupil" cx="213" cy="240" r="7" fill="#2A211B"/>
+        </g>
+        <path d="M177 246 Q172 268 180 274" stroke="#A06A3F" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path class="mouth-sad" d="M158 298 Q180 288 202 298" stroke="#8A5A38" stroke-width="7" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <svg id="brother" data-layout-allow-overflow="true" viewBox="0 0 460 640" style="position:absolute;left:470px;top:400px;width:520px;height:723px;z-index:4;">
+      <g id="brother-body">
+        <path d="M110 640 L110 520 Q110 430 180 410 L230 398 L280 410 Q350 430 350 520 L350 640 Z" fill="#2E5C46"/>
+        <rect x="204" y="330" width="52" height="80" rx="20" fill="#B27B4E"/>
+        <ellipse cx="230" cy="240" rx="95" ry="104" fill="#C68B59"/>
+        <path d="M135 228 Q135 118 230 118 Q325 118 325 228 Q325 186 292 168 Q262 178 230 172 Q198 178 168 168 Q135 186 135 228 Z" fill="#171310"/>
+        <rect x="168" y="216" width="54" height="14" rx="7" fill="#171310"/>
+        <rect x="238" y="216" width="54" height="14" rx="7" fill="#171310"/>
+        <g id="brother-eyes">
+          <ellipse cx="194" cy="254" rx="17" ry="12" fill="#FFFFFF"/>
+          <ellipse cx="266" cy="254" rx="17" ry="12" fill="#FFFFFF"/>
+          <circle class="pupil" cx="194" cy="256" r="7" fill="#2A211B"/>
+          <circle class="pupil" cx="266" cy="256" r="7" fill="#2A211B"/>
+        </g>
+        <path d="M227 266 Q222 292 230 298" stroke="#A06A3F" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path id="brother-mouth-talk" d="M208 322 Q230 330 252 322" stroke="#8A5A38" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M186 344 Q230 352 274 344 Q262 366 230 366 Q198 366 186 344 Z" fill="#3A2C22" opacity="0.55"/>
+      </g>
+    </svg>
+
+    <svg id="brother-arm" viewBox="0 0 220 130" style="position:absolute;left:420px;top:855px;width:290px;height:171px;z-index:5;overflow:visible;">
+      <path d="M205 25 Q165 32 125 64 Q98 86 72 100 L60 106 Q50 110 52 118 Q54 124 64 120 L82 112 Q118 96 148 70 Q175 46 207 40 Z" fill="#2E5C46"/>
+      <ellipse cx="60" cy="108" rx="26" ry="15" fill="#C68B59" transform="rotate(-28 60 108)"/>
+    </svg>
+
+    <div id="b1" class="clip bubble" data-start="2.85" data-duration="1.5">
+      <div class="pill">&ldquo;হতাশ হয়ো <span class="g">না</span> ভাই।&rdquo;</div>
+    </div>
+    <div id="b2" class="clip bubble" data-start="4.34" data-duration="2.4">
+      <div class="pill">আল্লাহর <span class="g">রহমত</span> থেকে কেউ নিরাশ হয় না।</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#brother", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#brother-arm", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.4);
+    tl.to("#ruhan-eyes .pupil", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "center" }, 0.8);
+    tl.fromTo("#b1 .pill", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.4)" }, 2.85);
+    tl.to("#b1 .pill", { opacity: 0, duration: 0.12, ease: "power2.in" }, 4.22);
+    tl.to("#brother-body", { rotation: 2, transformOrigin: "50% 90%", duration: 0.4, ease: "power2.inOut" }, 2.9);
+    tl.fromTo("#b2 .pill", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.4)" }, 4.34);
+    tl.to("#b2 .pill", { opacity: 0, duration: 0.12, ease: "power2.in" }, 6.62);
+    tl.to("#brother-body", { rotation: -1.5, transformOrigin: "50% 90%", duration: 0.5, ease: "power2.inOut" }, 4.4);
+    tl.to("#brother-mouth-talk", { attr: { d: "M208 318 Q230 336 252 318" }, duration: 0.22, yoyo: true, repeat: 3, ease: "power1.inOut" }, 4.5);
+    tl.to("#ruhan-body", { rotation: -2, transformOrigin: "50% 100%", duration: 0.5, ease: "power2.inOut" }, 0.3);
+    tl.to("#ruhan-body", { rotation: 0, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.inOut" }, 4.4);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

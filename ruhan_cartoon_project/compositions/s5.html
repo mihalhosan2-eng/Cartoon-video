@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Regular.ttf');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Bold.ttf');
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 330px;
+      display: flex;
+      justify-content: center;
+      z-index: 6;
+    }
+    .bubble .pill {
+      background: #14332A;
+      color: #F5EFDF;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.35;
+      padding: 16px 40px;
+      border-radius: 22px;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(20, 51, 42, 0.28);
+    }
+    .bubble .g { color: #D9B44A; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="wall" style="position:absolute;inset:0;background:#EAE3D0;z-index:1;"></div>
+    <div id="frame" style="position:absolute;left:250px;top:190px;width:580px;height:1240px;background:#7A5A44;border-radius:10px;z-index:2;"></div>
+    <div id="frame-inner" style="position:absolute;left:278px;top:218px;width:524px;height:1184px;background:#DAD3BD;border-radius:6px;z-index:2;"></div>
+    <div id="shelf" data-layout-ignore="true" style="position:absolute;left:860px;top:320px;width:150px;height:600px;background:#C9BFA6;border-radius:12px;filter:blur(18px);z-index:2;"></div>
+
+    <svg id="h5" data-layout-allow-overflow="true" viewBox="0 0 420 620" style="position:absolute;left:280px;top:470px;width:520px;height:768px;z-index:3;">
+      <g id="h5-body">
+        <path d="M90 620 L90 500 Q90 410 165 390 L210 380 L255 390 Q330 410 330 500 L330 620 Z" fill="#7E8FA3"/>
+        <rect x="184" y="318" width="52" height="78" rx="20" fill="#B27B4E"/>
+        <ellipse cx="210" cy="232" rx="94" ry="102" fill="#C68B59"/>
+        <path d="M116 222 Q116 114 210 114 Q304 114 304 222 Q304 180 270 162 Q252 178 210 172 Q168 178 150 162 Q116 180 116 222 Z" fill="#1E1A17"/>
+        <rect x="150" y="208" width="52" height="14" rx="7" fill="#1E1A17" transform="rotate(6 176 215)"/>
+        <rect x="218" y="208" width="52" height="14" rx="7" fill="#1E1A17" transform="rotate(-6 244 215)"/>
+        <g id="h5-eyes">
+          <ellipse cx="176" cy="246" rx="17" ry="13" fill="#FFFFFF"/>
+          <ellipse cx="244" cy="246" rx="17" ry="13" fill="#FFFFFF"/>
+          <circle class="pupil" cx="176" cy="250" r="7" fill="#2A211B"/>
+          <circle class="pupil" cx="244" cy="250" r="7" fill="#2A211B"/>
+        </g>
+        <path d="M207 258 Q202 282 210 288" stroke="#A06A3F" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path id="h5-mouth-sad" d="M188 314 Q210 302 232 314" stroke="#8A5A38" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path id="h5-mouth-smile" d="M186 308 Q210 326 234 308" stroke="#8A5A38" stroke-width="7" fill="none" stroke-linecap="round" style="opacity:0;"/>
+        <ellipse cx="146" cy="282" rx="14" ry="9" fill="#B2724A" opacity="0.35"/>
+        <ellipse cx="274" cy="282" rx="14" ry="9" fill="#B2724A" opacity="0.35"/>
+      </g>
+    </svg>
+
+    <svg id="fist-arm" viewBox="0 0 200 300" style="position:absolute;left:640px;top:830px;width:230px;height:345px;z-index:4;overflow:visible;opacity:0;">
+      <g id="fist-group">
+        <path d="M96 300 L96 190 Q96 140 110 118 L120 100 L150 108 L146 130 Q140 160 140 200 L140 300 Z" fill="#7E8FA3"/>
+        <ellipse cx="130" cy="82" rx="38" ry="42" fill="#C68B59"/>
+        <path d="M100 62 Q100 40 122 38 L146 38 Q166 40 166 60 L166 78 Q166 88 156 88 L104 88 Q100 76 100 62 Z" fill="#C68B59"/>
+        <path d="M104 58 L166 58 M104 72 L166 72" stroke="#A06A3F" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <div id="b1" class="clip bubble" data-start="2.05" data-duration="1.1">
+      <div class="pill">&ldquo;<span class="g">সত্যি</span> তো!&rdquo;</div>
+    </div>
+    <div id="b2" class="clip bubble" data-start="3.2" data-duration="2.5">
+      <div class="pill">আমি আবার <span class="g">চেষ্টা করব</span>, ইনশাআল্লাহ।&rdquo;</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#h5", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1);
+    tl.to("#h5-body", { y: 16, duration: 0.7, ease: "power2.inOut" }, 0.45);
+    tl.to("#h5-body", { y: 0, duration: 0.7, ease: "power2.inOut" }, 1.4);
+    tl.to("#h5-eyes .pupil", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "center" }, 0.7);
+    tl.fromTo("#b1 .pill", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.4)" }, 2.05);
+    tl.to("#b1 .pill", { opacity: 0, duration: 0.12, ease: "power2.in" }, 3.03);
+    tl.set("#h5-mouth-sad", { autoAlpha: 0 }, 2.1);
+    tl.set("#h5-mouth-smile", { autoAlpha: 1 }, 2.1);
+    tl.to("#h5-mouth-smile", { attr: { d: "M182 306 Q210 332 238 306" }, duration: 0.35, ease: "power2.out" }, 2.15);
+    tl.fromTo("#fist-arm", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power2.out" }, 2.9);
+    tl.fromTo("#fist-group", { rotation: -95, y: 90, transformOrigin: "60% 95%" }, { rotation: 0, y: 0, duration: 0.5, ease: "back.out(1.2)" }, 2.95);
+    tl.fromTo("#b2 .pill", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.4)" }, 3.2);
+    tl.to("#b2 .pill", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.58);
+    tl.to("#h5-body", { rotation: 2, transformOrigin: "50% 95%", duration: 0.5, ease: "power2.inOut" }, 3.4);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

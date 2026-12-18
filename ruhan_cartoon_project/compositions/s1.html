@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Regular.ttf');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Bold.ttf');
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 330px;
+      display: flex;
+      justify-content: center;
+      z-index: 6;
+    }
+    .bubble .pill {
+      background: #14332A;
+      color: #F5EFDF;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.35;
+      padding: 16px 40px;
+      border-radius: 22px;
+      max-width: 560px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(20, 51, 42, 0.28);
+    }
+    .bubble .g { color: #D9B44A; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="wall" style="position:absolute;inset:0;background:#EAE3D0;z-index:1;"></div>
+    <div id="frame" style="position:absolute;left:260px;top:210px;width:560px;height:1180px;background:#7A5A44;border-radius:10px;z-index:2;"></div>
+    <div id="frame-inner" style="position:absolute;left:288px;top:238px;width:504px;height:1124px;background:#DAD3BD;border-radius:6px;z-index:2;"></div>
+    <div id="shelf" data-layout-ignore="true" style="position:absolute;left:860px;top:320px;width:150px;height:600px;background:#C9BFA6;border-radius:12px;filter:blur(18px);z-index:2;"></div>
+    <div id="wallframe" data-layout-ignore="true" style="position:absolute;left:80px;top:400px;width:120px;height:180px;background:#C9BFA6;border-radius:8px;filter:blur(14px);z-index:2;"></div>
+
+    <svg id="boy" viewBox="0 0 400 480" style="position:absolute;left:260px;top:470px;width:560px;height:672px;z-index:3;">
+      <g id="boy-body">
+        <path d="M80 480 L80 400 Q80 330 130 315 L200 300 L270 315 Q320 330 320 400 L320 480 Z" fill="#7E8FA3"/>
+        <rect x="178" y="252" width="44" height="70" rx="18" fill="#B27B4E"/>
+        <ellipse cx="200" cy="180" rx="92" ry="100" fill="#C68B59"/>
+        <path d="M108 170 Q108 62 200 62 Q292 62 292 170 Q292 128 258 112 Q240 128 200 122 Q160 128 142 112 Q108 128 108 170 Z" fill="#1E1A17"/>
+        <rect x="142" y="162" width="48" height="10" rx="5" fill="#1E1A17" transform="rotate(6 166 167)"/>
+        <rect x="210" y="162" width="48" height="10" rx="5" fill="#1E1A17" transform="rotate(-6 234 167)"/>
+        <g id="boy-eyes">
+          <ellipse cx="166" cy="196" rx="17" ry="13" fill="#FFFFFF"/>
+          <ellipse cx="234" cy="196" rx="17" ry="13" fill="#FFFFFF"/>
+          <circle class="pupil" cx="166" cy="203" r="7" fill="#2A211B"/>
+          <circle class="pupil" cx="234" cy="203" r="7" fill="#2A211B"/>
+        </g>
+        <path d="M197 208 Q192 232 200 238" stroke="#A06A3F" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path class="mouth-sad" d="M176 262 Q200 250 224 262" stroke="#8A5A38" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="136" cy="232" rx="14" ry="9" fill="#B2724A" opacity="0.35"/>
+        <ellipse cx="264" cy="232" rx="14" ry="9" fill="#B2724A" opacity="0.35"/>
+      </g>
+    </svg>
+
+    <div id="desk" style="position:absolute;left:0;top:1360px;width:1080px;height:560px;background:#B98A5C;z-index:4;"></div>
+    <div id="desk-edge" style="position:absolute;left:0;top:1360px;width:1080px;height:26px;background:#9A6F45;z-index:4;"></div>
+
+    <div id="paper" class="clip" data-start="0.3" data-duration="5.7" data-layout-allow-overlap="true" style="position:absolute;left:640px;top:1430px;width:260px;height:190px;background:#FBF7EC;border-radius:10px;box-shadow:0 10px 24px rgba(60,40,20,0.25);transform:rotate(-8deg);z-index:5;overflow:hidden;">
+      <div style="position:absolute;left:26px;top:34px;width:150px;height:12px;background:#C9BFA6;border-radius:6px;"></div>
+      <div style="position:absolute;left:26px;top:62px;width:180px;height:12px;background:#C9BFA6;border-radius:6px;"></div>
+      <div style="position:absolute;left:26px;top:90px;width:120px;height:12px;background:#C9BFA6;border-radius:6px;"></div>
+      <div data-layout-ignore="true" style="position:absolute;left:26px;top:126px;width:80px;height:34px;background:#C0392B;color:#FBF7EC;font-size:28px;font-weight:700;text-align:center;border-radius:6px;line-height:34px;">৩৭</div>
+    </div>
+
+    <div id="b1" class="clip bubble" data-start="4.1" data-duration="1.8">
+      <div class="pill">&ldquo;সব <span class="g">শেষ</span> হয়ে গেছে।&rdquo;</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#paper", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.to("#boy-eyes .pupil", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "center" }, 1.0);
+    tl.to("#boy-eyes .pupil", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "center" }, 3.0);
+    tl.to("#boy-body", { rotation: 2, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.inOut" }, 2.6);
+    tl.fromTo("#b1 .pill", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.4)" }, 4.1);
+    tl.to("#b1 .pill", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.78);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
