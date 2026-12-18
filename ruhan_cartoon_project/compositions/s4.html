@@ -1,0 +1,92 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Regular.ttf');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('assets/fonts/NotoSansBengali-Bold.ttf');
+      font-weight: 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      overflow: hidden;
+    }
+    .chip {
+      position: relative;
+      width: 640px;
+      background: #F5EFDF;
+      border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      padding: 22px 28px;
+      box-sizing: border-box;
+      gap: 22px;
+    }
+    .num {
+      width: 64px;
+      height: 64px;
+      min-width: 64px;
+      border-radius: 50%;
+      background: #14332A;
+      border: 4px solid #D9B44A;
+      color: #D9B44A;
+      font-size: 32px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chip-main { font-size: 38px; font-weight: 700; color: #14332A; line-height: 1.3; }
+    .chip-sub { font-size: 29px; color: #6B6353; line-height: 1.3; }
+    .icon { width: 40px; height: 40px; min-width: 40px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="bg" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%, #1B4D3A 0%, #123A2B 55%, #0C2A1F 100%);z-index:1;"></div>
+    <div id="grain" data-layout-ignore="true" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 115%, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 45%);z-index:2;"></div>
+
+    <div id="title" style="position:absolute;left:0;right:0;top:392px;text-align:center;font-size:66px;font-weight:700;color:#F5EFDF;z-index:3;">বিপদ মানেই <span style="color:#D9B44A;">শেষ নয়</span></div>
+
+    <div id="chips" style="position:absolute;left:0;right:0;top:620px;display:flex;flex-direction:column;align-items:center;gap:34px;z-index:3;">
+      <div id="chip1" class="clip" data-start="1.25" data-duration="3.3">
+        <div class="chip">
+          <div class="num">১</div>
+          <div>
+            <div class="chip-main">ব্যর্থতা বলে কিছু নেই</div>
+            <div class="chip-sub">শেখার সুযোগ</div>
+          </div>
+          <svg class="icon" viewBox="0 0 40 40"><circle cx="14" cy="26" r="8" fill="#2E5C46"/><path d="M28 8 L34 8 L34 14 M33 9 L24 20" stroke="#D9B44A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div id="chip2" class="clip" data-start="2.25" data-duration="2.3">
+        <div class="chip">
+          <div class="num">২</div>
+          <div>
+            <div class="chip-main">নতুন করে দাঁড়ানো</div>
+            <div class="chip-sub">আল্লাহর পথে চেষ্টা</div>
+          </div>
+          <svg class="icon" viewBox="0 0 40 40"><path d="M8 22 L20 10 L32 22 L32 34 L8 34 Z" fill="#2E5C46"/><circle cx="28" cy="28" r="6" fill="#D9B44A"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="cta" class="clip" data-start="3.0" data-duration="1.5" style="position:absolute;left:0;right:0;top:936px;display:flex;justify-content:center;z-index:3;">
+      <div style="background:#14332A;color:#F5EFDF;border-radius:18px;padding:18px 38px;font-size:36px;font-weight:700;">নতুন দিন <span style="color:#D9B44A;">নতুন চেষ্টা</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+    tl.fromTo("#chip1", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.25);
+    tl.fromTo("#chip2", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 2.25);
+    tl.fromTo("#cta > div", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.4)" }, 3.0);
+    tl.to("#chip1 .num", { scale: 1.15, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "50% 50%" }, 1.7);
+    tl.to("#chip2 .num", { scale: 1.15, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "50% 50%" }, 2.7);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>
