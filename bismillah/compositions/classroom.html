@@ -1,0 +1,196 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: url("assets/fonts/NotoSansBengali.ttf");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans Bengali", sans-serif;
+    }
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="classroom" data-width="1080" data-height="1920">
+    <div id="s1-stage">
+      <svg id="s1-svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <!-- wall -->
+        <rect x="0" y="0" width="1080" height="1450" fill="#FBE7C6" />
+        <rect x="0" y="1380" width="1080" height="70" fill="#E0A961" />
+        <rect x="0" y="1380" width="1080" height="14" fill="#C98A4B" />
+        <rect x="0" y="1450" width="1080" height="470" fill="#EAC89A" />
+        <g stroke="#D9AF7C" stroke-width="5">
+          <line x1="180" y1="1450" x2="180" y2="1920" />
+          <line x1="420" y1="1450" x2="420" y2="1920" />
+          <line x1="660" y1="1450" x2="660" y2="1920" />
+          <line x1="900" y1="1450" x2="900" y2="1920" />
+        </g>
+
+        <!-- clock at 1:00 -->
+        <g id="s1-clock">
+          <circle cx="350" cy="280" r="52" fill="#FFFDF7" stroke="#4A3728" stroke-width="6" />
+          <g stroke="#4A3728" stroke-width="4">
+            <line x1="350" y1="238" x2="350" y2="250" />
+            <line x1="350" y1="310" x2="350" y2="322" />
+            <line x1="308" y1="280" x2="320" y2="280" />
+            <line x1="380" y1="280" x2="392" y2="280" />
+          </g>
+          <line x1="350" y1="280" x2="350" y2="248" stroke="#4A3728" stroke-width="6" stroke-linecap="round" />
+          <line x1="350" y1="280" x2="376" y2="268" stroke="#4A3728" stroke-width="6" stroke-linecap="round" />
+          <circle cx="350" cy="280" r="6" fill="#4A3728" />
+        </g>
+
+        <!-- blackboard -->
+        <g id="s1-board">
+          <rect x="80" y="380" width="580" height="350" rx="16" fill="#8A5A33" />
+          <rect x="104" y="404" width="532" height="302" rx="8" fill="#2F5D50" />
+          <text x="370" y="530" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="700" font-size="66" fill="#F7F1E3">বিসমিল্লাহ</text>
+          <g stroke="#F7F1E3" stroke-width="5" fill="none" opacity="0.85">
+            <path d="M 250 610 q 30 -26 60 0 q 30 26 60 0" />
+            <path d="M 420 610 q 30 -26 60 0 q 30 26 60 0" />
+          </g>
+          <rect x="140" y="730" width="460" height="18" rx="9" fill="#C98A4B" />
+          <rect x="200" y="712" width="70" height="14" rx="7" fill="#FFFDF7" />
+          <rect x="300" y="712" width="70" height="14" rx="7" fill="#F4A261" />
+        </g>
+
+        <!-- window with sun -->
+        <g id="s1-window">
+          <rect x="700" y="330" width="300" height="380" rx="14" fill="#FFFDF7" stroke="#4A3728" stroke-width="6" />
+          <rect x="726" y="356" width="248" height="328" fill="#BEE3F0" />
+          <circle cx="800" cy="440" r="46" fill="#FFD766" />
+          <g stroke="#FFD766" stroke-width="7" stroke-linecap="round">
+            <line x1="800" y1="374" x2="800" y2="352" />
+            <line x1="800" y1="506" x2="800" y2="528" />
+            <line x1="734" y1="440" x2="712" y2="440" />
+            <line x1="866" y1="440" x2="888" y2="440" />
+          </g>
+          <path d="M 726 610 q 40 -60 90 -30 q 40 24 80 -10 q 40 -30 78 6 l 0 108 l -248 0 z" fill="#FFFDF7" opacity="0.9" />
+          <line x1="850" y1="356" x2="850" y2="684" stroke="#4A3728" stroke-width="6" />
+          <line x1="726" y1="520" x2="974" y2="520" stroke="#4A3728" stroke-width="6" />
+        </g>
+
+        <!-- back desk: two kids -->
+        <g id="s1-backdesk">
+          <g id="s1-kid-b1" data-layout-allow-overflow>
+            <rect x="300" y="1040" width="200" height="170" rx="60" fill="#5B8DBE" stroke="#4A3728" stroke-width="6" />
+            <circle cx="400" cy="960" r="78" fill="#D9A06E" stroke="#4A3728" stroke-width="6" />
+            <path d="M 330 930 a 70 70 0 0 1 140 0 l -12 0 a 58 58 0 0 0 -116 0 z" fill="#3B2B20" />
+            <circle cx="374" cy="958" r="7" fill="#3B2B20" />
+            <circle cx="426" cy="958" r="7" fill="#3B2B20" />
+            <path d="M 382 992 q 18 14 36 0" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+          </g>
+          <g id="s1-kid-b2" data-layout-allow-overflow>
+            <rect x="600" y="1040" width="200" height="170" rx="60" fill="#B56CC8" stroke="#4A3728" stroke-width="6" />
+            <circle cx="700" cy="960" r="78" fill="#F0C29A" stroke="#4A3728" stroke-width="6" />
+            <path d="M 628 922 a 74 74 0 0 1 144 0 l -14 6 q -6 -44 -58 -44 q -52 0 -58 44 z" fill="#26201B" />
+            <path d="M 622 916 q 78 -66 156 0 l 0 26 q -78 -54 -156 0 z" fill="#FFFDF7" stroke="#4A3728" stroke-width="5" />
+            <circle cx="674" cy="958" r="7" fill="#3B2B20" />
+            <circle cx="726" cy="958" r="7" fill="#3B2B20" />
+            <path d="M 682 992 q 18 14 36 0" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+          </g>
+          <rect x="240" y="1190" width="620" height="34" rx="14" fill="#C98A4B" stroke="#4A3728" stroke-width="6" />
+          <rect x="280" y="1224" width="22" height="150" fill="#8A5A33" />
+          <rect x="798" y="1224" width="22" height="150" fill="#8A5A33" />
+        </g>
+
+        <!-- front desk: three kids -->
+        <g id="s1-frontdesk">
+          <g id="s1-kid-f1" data-layout-allow-overflow transform="translate(0,-140)">
+            <rect x="140" y="1270" width="220" height="310" rx="64" fill="#E9803F" stroke="#4A3728" stroke-width="6" />
+            <circle cx="250" cy="1180" r="84" fill="#C68B59" stroke="#4A3728" stroke-width="6" />
+            <path d="M 172 1146 a 80 80 0 0 1 156 0 l -12 8 q -8 -50 -66 -50 q -58 0 -66 50 z" fill="#26201B" />
+            <path d="M 166 1140 q 84 -72 168 0 l 0 28 q -84 -60 -168 0 z" fill="#FFFDF7" stroke="#4A3728" stroke-width="5" />
+            <circle cx="222" cy="1180" r="8" fill="#3B2B20" />
+            <circle cx="278" cy="1180" r="8" fill="#3B2B20" />
+            <path d="M 230 1216 q 20 16 40 0" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+            <g id="s1-arm-f1" data-layout-allow-overflow>
+              <rect x="320" y="1290" width="46" height="130" rx="23" fill="#E9803F" stroke="#4A3728" stroke-width="6" />
+              <circle cx="343" cy="1420" r="30" fill="#C68B59" stroke="#4A3728" stroke-width="6" />
+            </g>
+          </g>
+          <g id="s1-kid-f2" data-layout-allow-overflow transform="translate(0,-140)">
+            <rect x="430" y="1270" width="220" height="310" rx="64" fill="#4CAF7D" stroke="#4A3728" stroke-width="6" />
+            <circle cx="540" cy="1180" r="84" fill="#F0C29A" stroke="#4A3728" stroke-width="6" />
+            <path d="M 462 1146 a 80 80 0 0 1 156 0 l -12 8 q -8 -50 -66 -50 q -58 0 -66 50 z" fill="#3B2B20" />
+            <circle cx="512" cy="1180" r="8" fill="#3B2B20" />
+            <circle cx="568" cy="1180" r="8" fill="#3B2B20" />
+            <path d="M 520 1216 q 20 16 40 0" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+            <g id="s1-arm-f2" data-layout-allow-overflow>
+              <rect x="610" y="1290" width="46" height="130" rx="23" fill="#4CAF7D" stroke="#4A3728" stroke-width="6" />
+              <circle cx="633" cy="1420" r="30" fill="#F0C29A" stroke="#4A3728" stroke-width="6" />
+            </g>
+          </g>
+          <g id="s1-kid-f3" data-layout-allow-overflow transform="translate(0,-140)">
+            <rect x="720" y="1270" width="220" height="310" rx="64" fill="#D8578A" stroke="#4A3728" stroke-width="6" />
+            <circle cx="830" cy="1180" r="84" fill="#E5B08A" stroke="#4A3728" stroke-width="6" />
+            <path d="M 752 1146 a 80 80 0 0 1 156 0 l -12 8 q -8 -50 -66 -50 q -58 0 -66 50 z" fill="#26201B" />
+            <path d="M 746 1140 q 84 -72 168 0 l 0 28 q -84 -60 -168 0 z" fill="#FFFDF7" stroke="#4A3728" stroke-width="5" />
+            <circle cx="802" cy="1180" r="8" fill="#3B2B20" />
+            <circle cx="858" cy="1180" r="8" fill="#3B2B20" />
+            <path d="M 810 1216 q 20 16 40 0" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+            <g id="s1-arm-f3" data-layout-allow-overflow>
+              <rect x="700" y="1290" width="46" height="130" rx="23" fill="#D8578A" stroke="#4A3728" stroke-width="6" />
+              <circle cx="723" cy="1420" r="30" fill="#E5B08A" stroke="#4A3728" stroke-width="6" />
+            </g>
+          </g>
+          <rect x="100" y="1400" width="880" height="38" rx="16" fill="#C98A4B" stroke="#4A3728" stroke-width="6" />
+          <rect x="140" y="1438" width="26" height="330" fill="#8A5A33" />
+          <rect x="914" y="1438" width="26" height="330" fill="#8A5A33" />
+          <rect x="100" y="1500" width="880" height="150" fill="#B27940" stroke="#4A3728" stroke-width="6" />
+        </g>
+
+        <!-- tiffins popping up -->
+        <g id="s1-tiffin-1" data-layout-allow-overflow>
+          <g transform="translate(343,1400)">
+            <rect x="-52" y="-70" width="104" height="70" rx="14" fill="#C8CDD3" stroke="#4A3728" stroke-width="6" />
+            <rect x="-52" y="-110" width="104" height="44" rx="12" fill="#B7BDC5" stroke="#4A3728" stroke-width="6" />
+            <path d="M -18 -110 a 18 18 0 0 1 36 0" stroke="#4A3728" stroke-width="6" fill="none" />
+          </g>
+        </g>
+        <g id="s1-tiffin-2" data-layout-allow-overflow>
+          <g transform="translate(633,1400)">
+            <rect x="-52" y="-70" width="104" height="70" rx="14" fill="#C8CDD3" stroke="#4A3728" stroke-width="6" />
+            <rect x="-52" y="-110" width="104" height="44" rx="12" fill="#B7BDC5" stroke="#4A3728" stroke-width="6" />
+            <path d="M -18 -110 a 18 18 0 0 1 36 0" stroke="#4A3728" stroke-width="6" fill="none" />
+          </g>
+        </g>
+        <g id="s1-tiffin-3" data-layout-allow-overflow>
+          <g transform="translate(723,1400)">
+            <rect x="-46" y="-58" width="92" height="58" rx="12" fill="#F4A261" stroke="#4A3728" stroke-width="6" />
+            <rect x="-52" y="-84" width="104" height="30" rx="12" fill="#E9803F" stroke="#4A3728" stroke-width="6" />
+            <path d="M -16 -84 a 16 16 0 0 1 32 0" stroke="#4A3728" stroke-width="6" fill="none" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S = gsap.utils.selector("#s1-stage");
+
+    tl.fromTo("#s1-stage", { scale: 1, transformOrigin: "540px 960px" }, { scale: 1.06, duration: 3.66, ease: "none" }, 0);
+
+    tl.fromTo(S("#s1-kid-b1"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 0);
+    tl.fromTo(S("#s1-kid-b2"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, 0.1);
+
+    const pops = [
+      ["#s1-tiffin-1", 0.5],
+      ["#s1-tiffin-2", 0.85],
+      ["#s1-tiffin-3", 1.25],
+    ];
+    for (const [sel, at] of pops) {
+      tl.fromTo(S(sel), { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.5, ease: "back.out(1.9)" }, at);
+    }
+    tl.to(S("#s1-kid-f2"), { y: -8, duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.6);
+    tl.to(S("#s1-kid-b1"), { y: -6, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 2 }, 1.9);
+
+    window.__timelines["classroom"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,68 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: url("assets/fonts/NotoSansBengali.ttf");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      src: url("assets/fonts/NotoNaskhArabic.ttf");
+      font-weight: 400 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans Bengali", sans-serif;
+    }
+    #s7-stage {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="s7-stage">
+      <svg id="s7-svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <rect x="0" y="0" width="1080" height="1920" fill="#FBE7C6" />
+        <g id="s7-rays" data-layout-allow-overflow>
+          <g id="s7-rays-spin" transform="translate(504,810)" fill="#F4A261" opacity="0.35">
+            <path d="M 0 -700 L 55 -590 L -55 -590 Z" />
+            <path d="M 0 700 L 55 590 L -55 590 Z" />
+            <path d="M -700 0 L -590 55 L -590 -55 Z" />
+            <path d="M 700 0 L 590 55 L 590 -55 Z" />
+          </g>
+        </g>
+        <g id="s7-card" data-layout-allow-overflow opacity="0">
+          <g transform="translate(504,810)">
+            <rect x="-380" y="-260" width="760" height="520" rx="48" fill="#FFFDF7" stroke="#3E9B6C" stroke-width="11" />
+            <g id="s7-heart" data-layout-allow-overflow>
+              <path d="M 0 -185 q -40 -26 -40 -58 q 0 -21 20 -21 q 14 0 20 14 q 6 -14 20 -14 q 20 0 20 21 q 0 32 -40 58 z" fill="#D8578A" stroke="#4A3728" stroke-width="5" />
+            </g>
+            <text id="s7-kicker" x="0" y="-105" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="700" font-size="32" fill="#6B5A4E">আজ থেকেই খাওয়ার আগে —</text>
+            <text id="s7-ar" x="0" y="20" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="58" fill="#3A2E2A" data-var-text="endLineAr">بِسْمِ اللهِ الرَّحْمَٰنِ الرَّحِيمِ</text>
+            <text id="s7-bn1" x="0" y="105" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="36" fill="#3E9B6C">"বিসমিল্লাহ" বলুন,</text>
+            <text id="s7-bn2" x="0" y="160" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="33" fill="#3E9B6C">"বিসমিল্লাহির রাহমানির রাহিম" বলুন</text>
+            <text id="s7-sub" x="0" y="225" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="700" font-size="32" fill="#6B5A4E">ইনশাআল্লাহ</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s7-rays-spin", { rotation: 0 }, { rotation: 14, duration: 2.7, ease: "none" }, 0);
+    tl.fromTo(
+      "#s7-card",
+      { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" },
+      0.05
+    );
+    tl.fromTo("#s7-heart", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 0.45);
+    tl.to("#s7-heart", { scale: 1.15, transformOrigin: "50% 50%", duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.9);
+
+    window.__timelines["endcard"] = tl;
+    tl.seek(0);
+  </script>
+</template>
