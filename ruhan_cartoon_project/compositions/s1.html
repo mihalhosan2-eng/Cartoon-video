@@ -16,28 +16,6 @@
       font-family: 'Noto Sans Bengali', sans-serif;
       overflow: hidden;
     }
-    .bubble {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 330px;
-      display: flex;
-      justify-content: center;
-      z-index: 6;
-    }
-    .bubble .pill {
-      background: #14332A;
-      color: #F5EFDF;
-      font-size: 46px;
-      font-weight: 700;
-      line-height: 1.35;
-      padding: 16px 40px;
-      border-radius: 22px;
-      max-width: 560px;
-      text-align: center;
-      box-shadow: 0 8px 22px rgba(20, 51, 42, 0.28);
-    }
-    .bubble .g { color: #D9B44A; }
   </style>
   <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
     <div id="wall" style="position:absolute;inset:0;background:#EAE3D0;z-index:1;"></div>
@@ -77,8 +55,17 @@
       <div data-layout-ignore="true" style="position:absolute;left:26px;top:126px;width:80px;height:34px;background:#C0392B;color:#FBF7EC;font-size:28px;font-weight:700;text-align:center;border-radius:6px;line-height:34px;">৩৭</div>
     </div>
 
-    <div id="b1" class="clip bubble" data-start="4.1" data-duration="1.8">
-      <div class="pill">&ldquo;সব <span class="g">শেষ</span> হয়ে গেছে।&rdquo;</div>
+    <div id="cloudgrp" class="clip" data-start="4.1" data-duration="1.8" data-layout-ignore="true" style="position:absolute;left:380px;top:290px;z-index:6;">
+      <svg width="320" height="150" viewBox="0 0 320 150">
+        <ellipse cx="160" cy="66" rx="118" ry="44" fill="#8A8578" opacity="0.78"/>
+        <ellipse cx="92" cy="82" rx="58" ry="28" fill="#8A8578" opacity="0.62"/>
+        <ellipse cx="232" cy="84" rx="54" ry="26" fill="#8A8578" opacity="0.62"/>
+        <g id="drops">
+          <line x1="122" y1="118" x2="116" y2="136" stroke="#6E8FA3" stroke-width="6" stroke-linecap="round"/>
+          <line x1="162" y1="120" x2="156" y2="138" stroke="#6E8FA3" stroke-width="6" stroke-linecap="round"/>
+          <line x1="202" y1="118" x2="196" y2="136" stroke="#6E8FA3" stroke-width="6" stroke-linecap="round"/>
+        </g>
+      </svg>
     </div>
   </div>
   <script>
@@ -87,8 +74,9 @@
     tl.to("#boy-eyes .pupil", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "center" }, 1.0);
     tl.to("#boy-eyes .pupil", { scaleY: 0.1, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "center" }, 3.0);
     tl.to("#boy-body", { rotation: 2, transformOrigin: "50% 100%", duration: 0.6, ease: "power2.inOut" }, 2.6);
-    tl.fromTo("#b1 .pill", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.4)" }, 4.1);
-    tl.to("#b1 .pill", { opacity: 0, duration: 0.12, ease: "power2.in" }, 5.78);
+    tl.fromTo("#cloudgrp", { opacity: 0, y: -34 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.1);
+    tl.to("#drops", { y: 14, opacity: 0.4, duration: 0.32, yoyo: true, repeat: 3, ease: "power1.inOut" }, 4.4);
+    tl.to("#cloudgrp", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.7);
     window.__timelines["s1"] = tl;
   </script>
 </template>
