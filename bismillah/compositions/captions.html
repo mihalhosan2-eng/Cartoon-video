@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: url("assets/fonts/NotoSansBengali.ttf");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: visible;
+      font-family: "Noto Sans Bengali", sans-serif;
+    }
+    .cap {
+      position: absolute;
+      left: 120px;
+      width: 660px;
+      bottom: 680px;
+      display: flex;
+      justify-content: center;
+    }
+    .cap .card {
+      background: #fffdf7;
+      border: 4px solid rgba(74, 55, 40, 0.18);
+      border-radius: 26px;
+      box-shadow: 8px 8px 0 rgba(74, 55, 40, 0.12);
+      padding: 18px 34px;
+      max-width: 660px;
+      text-align: center;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #3a2e2a;
+      overflow: visible;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-1" class="cap clip" data-start="0.1" data-duration="3.6" data-track-index="1"><div class="card">দুপুরের টিফিন টাইমে ক্লাসরুমে সবাই খাবার বের করছিল।</div></div>
+    <div id="cap-2" class="cap clip" data-start="3.62" data-duration="4.68" data-track-index="1"><div class="card">ঠিক তখনই নাফিস কোন কিছু না ভেবেই খাবার মুখে তুলে নিতে যাচ্ছিল।</div></div>
+    <div id="cap-3" class="cap clip" data-start="8.22" data-duration="4.34" data-track-index="1"><div class="card">পেছন থেকে উস্তাদ ব্যাপারটা দেখে ডাকলেন, "নাফিস একটু থামো তো।</div></div>
+    <div id="cap-4" class="cap clip" data-start="12.5" data-duration="2.48" data-track-index="1"><div class="card">খাবার শুরুর আগে কি বলতে হয় তা কি ভুলে গেছ?"</div></div>
+    <div id="cap-5" class="cap clip" data-start="15.62" data-duration="4.12" data-track-index="1"><div class="card">নাফিস একটু অবাক হয়ে বলল, "উস্তাদ, এমনিতেই তো খিদে লেগে গেছে।</div></div>
+    <div id="cap-6" class="cap clip" data-start="19.7" data-duration="1.96" data-track-index="1"><div class="card">শুরুতে কিছু না বললে কি এমন সমস্যা?"</div></div>
+    <div id="cap-7" class="cap clip" data-start="22.18" data-duration="3.46" data-track-index="1"><div class="card">উস্তাদ শান্ত হেসে বললেন, "বাবা, খাওয়ার শুরুতে</div></div>
+    <div id="cap-8" class="cap clip" data-start="25.62" data-duration="2.86" data-track-index="1"><div class="card">আল্লাহর নাম নেওয়া অনেক বড় বরকতের কাজ।</div></div>
+    <div id="cap-9" class="cap clip" data-start="28.42" data-duration="3.04" data-track-index="1"><div class="card">আমাদের প্রিয় নবী হযরত মুহাম্মদ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম</div></div>
+    <div id="cap-10" class="cap clip" data-start="31.4" data-duration="3.76" data-track-index="1"><div class="card">আমাদের শিখিয়েছেন খাবার শুরুর আগে বিসমিল্লাহ বলতে।</div></div>
+    <div id="cap-11" class="cap clip" data-start="35.08" data-duration="3.0" data-track-index="1"><div class="card">আর যদি কেউ শুরুতে বলতে ভুলে যায় তাহলে মাঝে মনে</div></div>
+    <div id="cap-12" class="cap clip" data-start="38.0" data-duration="2.84" data-track-index="1"><div class="card">পড়লে বলবে বিসমিল্লাহি আউয়ালাহু ওয়া আ।</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const groups = [
+      ["#cap-1", 0.1, 3.6],
+      ["#cap-2", 3.62, 4.68],
+      ["#cap-3", 8.22, 4.34],
+      ["#cap-4", 12.5, 2.48],
+      ["#cap-5", 15.62, 4.12],
+      ["#cap-6", 19.7, 1.96],
+      ["#cap-7", 22.18, 3.46],
+      ["#cap-8", 25.62, 2.86],
+      ["#cap-9", 28.42, 3.04],
+      ["#cap-10", 31.4, 3.76],
+      ["#cap-11", 35.08, 3.0],
+      ["#cap-12", 38.0, 2.84],
+    ];
+    for (const [sel, start, dur] of groups) {
+      const card = `${sel} .card`;
+      gsap.set(card, { opacity: 0, y: 18 });
+      tl.fromTo(card, { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(1.6)" }, start);
+      tl.to(card, { opacity: 0, y: -10, duration: 0.12, ease: "power2.in" }, start + dur - 0.12);
+      tl.set(card, { opacity: 0 }, start + dur);
+    }
+    window.__timelines["captions"] = tl;
+    tl.seek(0);
+  </script>
+</template>

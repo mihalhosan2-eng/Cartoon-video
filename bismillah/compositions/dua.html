@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: url("assets/fonts/NotoSansBengali.ttf");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Naskh Arabic";
+      src: url("assets/fonts/NotoNaskhArabic.ttf");
+      font-weight: 400 700;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Noto Sans Bengali", sans-serif;
+    }
+    #s6-stage {
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="dua" data-width="1080" data-height="1920">
+    <div id="s6-stage">
+      <svg id="s6-svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+        <rect x="0" y="0" width="1080" height="1450" fill="#FBE7C6" />
+        <rect x="0" y="1380" width="1080" height="70" fill="#E0A961" />
+        <rect x="0" y="1380" width="1080" height="14" fill="#C98A4B" />
+        <rect x="0" y="1450" width="1080" height="470" fill="#EAC89A" />
+        <g stroke="#D9AF7C" stroke-width="5">
+          <line x1="180" y1="1450" x2="180" y2="1920" />
+          <line x1="420" y1="1450" x2="420" y2="1920" />
+          <line x1="660" y1="1450" x2="660" y2="1920" />
+          <line x1="900" y1="1450" x2="900" y2="1920" />
+        </g>
+
+        <g id="s6-board" data-layout-allow-overflow>
+          <rect x="-80" y="280" width="520" height="310" rx="16" fill="#8A5A33" />
+          <rect x="-56" y="304" width="472" height="262" rx="8" fill="#2F5D50" />
+          <text x="180" y="420" data-layout-ignore text-anchor="middle" font-family="Noto Sans Bengali" font-weight="700" font-size="56" fill="#F7F1E3">বিসমিল্লাহ</text>
+        </g>
+
+        <!-- Ustad, left, pointing to the card -->
+        <g id="s6-ustad" transform="translate(-20,0)">
+          <path d="M 120 1560 q 0 -380 210 -380 q 210 0 210 380 z" fill="#FBF7EF" stroke="#4A3728" stroke-width="6" />
+          <g id="s6-arm-r" data-layout-allow-overflow>
+            <rect x="440" y="1240" width="50" height="230" rx="25" fill="#FBF7EF" stroke="#4A3728" stroke-width="6" />
+            <circle cx="465" cy="1472" r="32" fill="#E5B08A" stroke="#4A3728" stroke-width="6" />
+            <rect x="447" y="1400" width="36" height="76" rx="18" fill="#E5B08A" stroke="#4A3728" stroke-width="5" />
+          </g>
+          <g id="s6-ustad-head">
+            <circle cx="330" cy="850" r="128" fill="#E5B08A" stroke="#4A3728" stroke-width="6" />
+            <path d="M 206 828 q 6 -130 124 -130 q 118 0 124 130 q -32 -64 -124 -64 q -92 0 -124 64 z" fill="#FFFDF7" stroke="#4A3728" stroke-width="6" />
+            <rect x="198" y="814" width="264" height="22" rx="11" fill="#FFFDF7" stroke="#4A3728" stroke-width="5" />
+            <path d="M 208 860 q -12 200 122 220 q 134 -20 122 -220 q -34 70 -122 70 q -88 0 -122 -70 z" fill="#E8E4DC" stroke="#4A3728" stroke-width="6" />
+            <g data-layout-allow-overflow>
+              <circle cx="276" cy="864" r="42" fill="#FFFDF7" opacity="0.55" stroke="#4A3728" stroke-width="6" />
+              <circle cx="386" cy="864" r="42" fill="#FFFDF7" opacity="0.55" stroke="#4A3728" stroke-width="6" />
+              <line x1="318" y1="864" x2="344" y2="864" stroke="#4A3728" stroke-width="6" />
+            </g>
+            <g id="s6-eye-l" data-layout-allow-overflow>
+              <circle cx="276" cy="866" r="10" fill="#3B2B20" />
+            </g>
+            <g id="s6-eye-r" data-layout-allow-overflow>
+              <circle cx="386" cy="866" r="10" fill="#3B2B20" />
+            </g>
+            <path d="M 242 800 l 58 -6" stroke="#8C8377" stroke-width="9" stroke-linecap="round" />
+            <path d="M 420 800 l -58 -6" stroke="#8C8377" stroke-width="9" stroke-linecap="round" />
+            <path d="M 300 944 q 30 -18 60 0" stroke="#4A3728" stroke-width="6" fill="none" stroke-linecap="round" />
+            <ellipse id="s6-umouth" cx="330" cy="978" rx="25" ry="19" fill="#7A3B2E" stroke="#4A3728" stroke-width="5" opacity="0" />
+          </g>
+        </g>
+
+        <!-- du'a card -->
+        <g id="s6-card" data-layout-allow-overflow opacity="0">
+          <g transform="translate(668,670)">
+            <rect x="-220" y="-200" width="440" height="400" rx="36" fill="#FFFDF7" stroke="#3E9B6C" stroke-width="9" />
+            <text x="0" y="-130" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="32" fill="#3E9B6C">ভুলে গেলে মনে পড়লে</text>
+            <text x="0" y="-84" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="32" fill="#3E9B6C">বলবে —</text>
+            <text x="0" y="30" text-anchor="middle" font-family="Noto Naskh Arabic" font-weight="700" font-size="44" fill="#3A2E2A">بِسْمِ اللهِ أَوَّلَهُ وَآخِرَهُ</text>
+            <text x="0" y="120" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="32" fill="#3A2E2A">বিসমিল্লাহি আওয়ালাহু</text>
+            <text x="0" y="170" text-anchor="middle" font-family="Noto Sans Bengali" font-weight="800" font-size="32" fill="#3A2E2A">ওয়া আখিরাহু</text>
+          </g>
+        </g>
+
+        <!-- small sparkle -->
+        <g id="s6-spark" data-layout-allow-overflow opacity="0">
+          <path d="M 940 380 l 12 34 l 34 12 l -34 12 l -12 34 l -12 -34 l -34 -12 l 34 -12 z" fill="#FFD766" stroke="#4A3728" stroke-width="5" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s6-umouth", { scaleY: 1, transformOrigin: "50% 50%" }, 0);
+
+    tl.fromTo("#s6-stage", { scale: 1.02, transformOrigin: "540px 960px" }, { scale: 1.07, duration: 5.62, ease: "none" }, 0);
+
+    // pointing arm up toward the card
+    tl.to("#s6-arm-r", { rotation: -165, transformOrigin: "50% 0%", duration: 0.5, ease: "back.out(1.5)" }, 0.2);
+
+    // card slides in
+    tl.fromTo(
+      "#s6-card",
+      { opacity: 0, y: 130, scale: 0.88, transformOrigin: "50% 50%" },
+      { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" },
+      0.5
+    );
+    tl.to("#s6-card", { scale: 1.02, transformOrigin: "50% 50%", duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.2);
+
+    tl.fromTo("#s6-spark", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%", rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 0.9);
+    tl.to("#s6-spark", { opacity: 0, duration: 0.3 }, 2.2);
+
+    // ustad talks the reminder
+    for (let t = 0.3; t < 5.3; t += 0.32) {
+      tl.to("#s6-umouth", { opacity: 1, duration: 0.05 }, t);
+      tl.fromTo("#s6-umouth", { scaleY: 0.45, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.14, ease: "sine.inOut" }, t);
+      tl.to("#s6-umouth", { opacity: 0, duration: 0.05 }, t + 0.18);
+    }
+
+    for (const bt of [1.4, 3.8]) {
+      tl.to(["#s6-eye-l", "#s6-eye-r"], { opacity: 0, duration: 0.05 }, bt);
+      tl.to(["#s6-eye-l", "#s6-eye-r"], { opacity: 1, duration: 0.07 }, bt + 0.06);
+    }
+
+    window.__timelines["dua"] = tl;
+    tl.seek(0);
+  </script>
+</template>
