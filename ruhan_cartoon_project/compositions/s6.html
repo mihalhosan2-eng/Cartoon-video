@@ -19,14 +19,6 @@
   </style>
   <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
     <div id="sky" style="position:absolute;inset:0;background:linear-gradient(180deg,#F2E8CF 0%,#EFDFB4 45%,#E4C98C 100%);z-index:1;"></div>
-    <svg id="rays" viewBox="0 0 400 260" style="position:absolute;left:340px;top:420px;width:400px;height:260px;z-index:2;overflow:visible;">
-      <g fill="#E8C86A" opacity="0.4">
-        <path d="M200 130 L120 0 L170 0 Z"/>
-        <path d="M200 130 L280 0 L230 0 Z"/>
-        <path d="M200 130 L20 60 L54 24 Z"/>
-        <path d="M200 130 L380 60 L346 24 Z"/>
-      </g>
-    </svg>
     <div id="sun" style="position:absolute;left:420px;top:560px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#F2D06B 0%,#EAC251 70%);opacity:0.9;z-index:2;"></div>
     <div id="cloud1" data-layout-ignore="true" style="position:absolute;left:120px;top:480px;width:300px;height:90px;border-radius:60px;background:#FAF4E4;opacity:0.85;z-index:2;"></div>
     <div id="cloud2" data-layout-ignore="true" style="position:absolute;left:640px;top:360px;width:260px;height:80px;border-radius:60px;background:#FAF4E4;opacity:0.8;z-index:2;"></div>
@@ -42,12 +34,12 @@
       <path d="M100 168 C60 132 12 100 12 58 C12 26 36 8 62 8 C80 8 94 18 100 32 C106 18 120 8 138 8 C164 8 188 26 188 58 C188 100 140 132 100 168 Z" fill="#D9B44A" opacity="0.92"/>
     </svg>
 
-    <div id="cta" class="clip" data-start="4.4" data-duration="3.85" data-layout-ignore="true" style="position:absolute;left:466px;top:760px;width:148px;height:148px;z-index:5;">
-      <svg viewBox="0 0 148 148">
-        <circle cx="74" cy="74" r="66" fill="#14332A" stroke="#D9B44A" stroke-width="6"/>
-        <path d="M52 54 Q52 34 74 34 Q96 34 96 54 Q96 70 78 76 L78 88" stroke="#D9B44A" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <circle cx="78" cy="106" r="7" fill="#D9B44A"/>
-      </svg>
+    <div id="line1" class="clip" data-start="0.6" data-duration="7.6" style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:58px;font-weight:700;color:#14332A;line-height:1.45;z-index:5;">
+      আল্লাহর উপর <span style="color:#A97B0A;">ভরসা</span> রাখলে<br/>মন হালকা, পথ খুলে যায়
+    </div>
+
+    <div id="cta" class="clip" data-start="4.4" data-duration="3.85" style="position:absolute;left:0;right:0;top:920px;display:flex;justify-content:center;z-index:5;">
+      <div id="cta-pill" style="background:#14332A;color:#F5EFDF;border-radius:16px;padding:12px 26px;font-size:30px;font-weight:700;max-width:440px;text-align:center;line-height:1.45;">আপনিও কি কঠিন সময়ে এই ভরসাটা ধরে রাখেন?</div>
     </div>
   </div>
   <script>
@@ -57,13 +49,12 @@
     tl.fromTo("#cloud2", { x: 120, opacity: 0 }, { x: 0, opacity: 0.8, duration: 0.9, ease: "power2.out" }, 0.4);
     tl.fromTo("#cloud3", { x: -80, opacity: 0 }, { x: 0, opacity: 0.7, duration: 0.9, ease: "power2.out" }, 0.55);
     tl.fromTo("#hills", { y: 120 }, { y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
-    tl.fromTo("#rays", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out", transformOrigin: "50% 100%" }, 0.5);
-    tl.to("#rays", { opacity: 0.55, duration: 0.6, yoyo: true, repeat: 3, ease: "power1.inOut" }, 1.4);
+    tl.fromTo("#line1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.65);
     tl.fromTo("#heart", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.5)", transformOrigin: "50% 50%" }, 1.3);
     tl.to("#heart", { y: -46, duration: 5.2, ease: "power1.inOut" }, 1.7);
     tl.to("#heart", { scale: 1.08, duration: 1.2, yoyo: true, repeat: 3, ease: "power1.inOut", transformOrigin: "50% 50%" }, 2.3);
-    tl.fromTo("#cta", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)", transformOrigin: "50% 50%" }, 4.45);
-    tl.to("#cta", { scale: 1.08, duration: 0.5, yoyo: true, repeat: 3, ease: "power1.inOut", transformOrigin: "50% 50%" }, 5.4);
+    tl.fromTo("#cta-pill", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.45);
+    tl.to("#cta-pill", { scale: 1.05, duration: 0.5, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "50% 50%" }, 5.7);
     window.__timelines["s6"] = tl;
   </script>
 </template>
