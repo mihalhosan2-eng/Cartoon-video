@@ -45,7 +45,7 @@
       .nametag.orange { background: #c25e2a; }
 
       .chip {
-        position: absolute; top: 90px; left: 50%; transform: translateX(-50%);
+        position: absolute; top: 180px; left: 50%; transform: translateX(-50%);
         background: rgba(0,0,0,0.55); color: #fff; font-size: 40px; font-weight: 600;
         padding: 14px 40px; border-radius: 999px; white-space: nowrap;
       }
@@ -57,7 +57,7 @@
       .bubble .q { color: #d94f3d; font-weight: 800; }
 
       .subtitle {
-        position: absolute; inset: auto auto 120px 50%; transform: translateX(-50%);
+        position: absolute; inset: auto auto 220px 50%; transform: translateX(-50%);
         width: 960px; background: rgba(8,8,8,0.88); border-radius: 26px;
         padding: 26px 34px; text-align: center;
         font-size: 40px; line-height: 1.55; color: #fff; font-weight: 500;
@@ -102,27 +102,27 @@
         padding: 22px; overflow: hidden;
       }
       .phone .notch { width: 180px; height: 34px; background: #101010; border-radius: 20px; margin: -6px auto 18px; }
-      .phone .screen { background: #ece5dd; border-radius: 36px; height: 100%; overflow: hidden; }
+      .phone .screen { background: #ece5dd; border-radius: 36px; height: calc(100% - 52px); overflow: hidden; }
       .phone .phead { background: #075e54; color: #fff; padding: 26px 28px; display: flex; align-items: center; gap: 18px; }
       .phone .phead .avatar {
         width: 64px; height: 64px; border-radius: 50%; background: #f0a020; color: #1a1a1a;
         display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800;
       }
       .phone .phead .pname { font-size: 38px; font-weight: 700; }
-      .phone .phead .pstatus { font-size: 26px; opacity: 0.85; }
+      .phone .phead .pstatus { font-size: 28px; opacity: 0.85; }
       .phone .pbody { padding: 26px 22px; }
       .phone .msg {
         background: #fff; border-radius: 18px; padding: 18px 22px; margin-bottom: 18px;
         font-size: 34px; color: #1a1a1a; box-shadow: 0 2px 4px rgba(0,0,0,0.12); max-width: 92%;
       }
       .phone .msg.out { background: #dcf8c7; margin-left: auto; }
-      .phone .msg .time { display: block; font-size: 22px; color: #8a8a8a; text-align: right; margin-top: 6px; }
+      .phone .msg .time { display: block; font-size: 28px; color: #767676; text-align: right; margin-top: 6px; }
       .phone .warn {
         background: #fdecea; border: 3px solid #d94f3d; color: #b03a2a;
         border-radius: 18px; padding: 18px 22px; font-size: 36px; font-weight: 700; text-align: center;
       }
       .phone .notif {
-        position: absolute; left: 30px; right: 30px; top: 760px;
+        position: absolute; left: 30px; right: 30px; top: 820px;
         background: rgba(30,30,30,0.96); color: #fff; border-radius: 24px;
         padding: 22px 26px; font-size: 32px; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
       }
@@ -153,6 +153,7 @@
       .morph {
         position: absolute; left: 50px; right: 50px; top: 1290px; text-align: center;
         font-size: 78px; font-weight: 800; color: #fff; line-height: 1.3;
+        background: rgba(16,26,14,0.82); border-radius: 24px; padding: 20px 24px;
       }
       .morph .hl { color: #ffd94d; }
       .question-chip {
@@ -226,7 +227,7 @@
       </defs>
     </svg>
 
-    <div id="root" data-composition-id="main" data-start="0" data-duration="39.55" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.07" data-fps="24" data-width="1080" data-height="1920">
       <audio id="voiceover" src="audio.mp3" data-start="0" data-duration="39.55" data-volume="1"></audio>
 
       <audio id="sfx-01" src="assets/sfx/whoosh.wav" data-start="0" data-duration="0.5" data-volume="0.35"></audio>
@@ -258,7 +259,7 @@
       <audio id="sfx-27" src="assets/sfx/thump.wav" data-start="27.23" data-duration="0.35" data-volume="0.5"></audio>
       <audio id="sfx-28" src="assets/sfx/whoosh.wav" data-start="27.23" data-duration="0.5" data-volume="0.3"></audio>
       <audio id="sfx-29" src="assets/sfx/pop2.wav" data-start="28.0" data-duration="0.18" data-volume="0.45"></audio>
-      <audio id="sfx-30" src="assets/sfx/coin2.wav" data-start="29.0" data-duration="0.55" data-volume="0.6"></audio>
+      <audio id="sfx-30" src="assets/sfx/coin2.wav" data-start="29.0" data-duration="0.36" data-volume="0.6"></audio>
       <audio id="sfx-31" src="assets/sfx/ding.wav" data-start="30.5" data-duration="0.6" data-volume="0.5"></audio>
       <audio id="sfx-32" src="assets/sfx/pop2.wav" data-start="31.0" data-duration="0.18" data-volume="0.45"></audio>
       <audio id="sfx-33" src="assets/sfx/pop3.wav" data-start="31.2" data-duration="0.2" data-volume="0.45"></audio>
@@ -276,10 +277,10 @@
         <div class="shop-wall"></div>
         <div class="shop-sign" id="s1-sign">মুদি দোকান</div>
         <div class="shop-door"><div class="knob"></div></div>
-        <div class="shelf-unit" style="left:240px;" id="s1-shelf1">
+        <div class="shelf-unit" style="left:240px; top:300px;" id="s1-shelf1">
           <div class="row">
             <div class="item" style="background:#c25e2a">চাল</div>
-            <div class="item" style="background:#d9a021">ডাল</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">ডাল</div>
             <div class="item" style="background:#4a7c3a">তেল</div>
           </div>
           <div class="row">
@@ -288,11 +289,11 @@
             <div class="item" style="background:#7a4a8a">সাবান</div>
           </div>
         </div>
-        <div class="shelf-unit" style="right:30px;" id="s1-shelf2">
+        <div class="shelf-unit" style="right:30px; top:300px;" id="s1-shelf2">
           <div class="row">
             <div class="item" style="background:#4a7c3a">আটা</div>
             <div class="item" style="background:#c25e2a">মসুরি</div>
-            <div class="item" style="background:#d9a021">হলুদ</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">হলুদ</div>
           </div>
           <div class="row">
             <div class="item" style="background:#2c5f8a">ময়দা</div>
@@ -315,7 +316,7 @@
           <div class="row">
             <div class="item" style="background:#4a7c3a">আটা</div>
             <div class="item" style="background:#c25e2a">মসুরি</div>
-            <div class="item" style="background:#d9a021">হলুদ</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">হলুদ</div>
           </div>
           <div class="row">
             <div class="item" style="background:#2c5f8a">ময়দা</div>
@@ -404,7 +405,7 @@
         <div class="shelf-unit" style="left:240px;">
           <div class="row">
             <div class="item" style="background:#c25e2a">চাল</div>
-            <div class="item" style="background:#d9a021">ডাল</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">ডাল</div>
             <div class="item" style="background:#4a7c3a">তেল</div>
           </div>
           <div class="row">
@@ -417,7 +418,7 @@
           <div class="row">
             <div class="item" style="background:#4a7c3a">আটা</div>
             <div class="item" style="background:#c25e2a">মসুরি</div>
-            <div class="item" style="background:#d9a021">হলুদ</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">হলুদ</div>
           </div>
           <div class="row">
             <div class="item" style="background:#2c5f8a">ময়দা</div>
@@ -450,13 +451,13 @@
         <div class="question-chip" id="s7-question">আপনি কি একমত?</div>
       </div>
 
-      <div id="scene8" class="clip scene" data-start="38.47" data-duration="1.08">
+      <div id="scene8" class="clip scene" data-start="38.47" data-duration="2.6">
         <div class="dark-bg" style="position:absolute; inset:0;"></div>
         <div class="rays rays-dark" id="s8-rays" style="opacity:0.6;"></div>
         <div class="vignette"></div>
         <div class="cta">
           <svg id="s8-comment" viewBox="0 0 200 180" style="width:150px; height:135px;"><use href="#comment"/></svg>
-          <div class="l1" id="s8-l1">হলে</div>
+          <div class="l1" id="s8-l1">একমত হলে</div>
           <div style="display:flex; align-items:center; gap:30px;">
             <div class="l2" id="s8-l2">হ্যাঁ</div>
             <svg id="s8-check" viewBox="0 0 200 200" style="width:140px; height:140px;"><use href="#check-badge"/></svg>
@@ -564,16 +565,17 @@
         if (smileAfter) tl.set(`#${p}-smile`, { opacity: 1 }, t + dur);
       }
       function walk(p, t, dur, fromX, toX) {
-        tl.fromTo(`#${p}`, { x: fromX }, { x: toX, duration: dur, ease: "none" }, t);
+        const wrap = `[data-prefix="${p}"]`;
+        tl.fromTo(wrap, { x: fromX }, { x: toX, duration: dur, ease: "none" }, t);
         const steps = Math.max(2, Math.round(dur / 0.25));
         const reps = steps - 1;
         tl.fromTo(`#${p}-legL`, { rotation: 20 }, { rotation: -20, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.legL }, t);
         tl.fromTo(`#${p}-legR`, { rotation: -20 }, { rotation: 20, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.legR }, t);
         tl.fromTo(`#${p}-armL`, { rotation: -14 }, { rotation: 14, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.armL }, t);
         tl.fromTo(`#${p}-armR`, { rotation: 14 }, { rotation: -14, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.armR }, t);
-        tl.to(`#${p} svg`, { y: 8, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut" }, t);
+        tl.to(`${wrap} svg`, { y: 8, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut" }, t);
         tl.set([`#${p}-legL`, `#${p}-legR`, `#${p}-armL`, `#${p}-armR`], { rotation: 0 }, t + dur);
-        tl.set(`#${p} svg`, { y: 0 }, t + dur);
+        tl.set(`${wrap} svg`, { y: 0 }, t + dur);
       }
       function raiseArm(p, arm, t, angle, hold) {
         tl.to(`#${p}-${arm}`, { rotation: angle, duration: 0.3, ease: "back.out(1.7)", svgOrigin: ORI[arm] }, t);
@@ -586,7 +588,7 @@
       initChar("s6c", true); initChar("s6u", true);
       initChar("s7a", true);
 
-      tl.fromTo("#s1-sign", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+      tl.fromTo("#s1-sign", { y: -40 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0);
       popIn("#s1-chip", 0.35);
       slideIn("#s1-shelf1", 0.4, -200, 0.5);
       slideIn("#s1-shelf2", 0.5, 200, 0.5);
@@ -666,7 +668,7 @@
       tl.fromTo("#s7-t3", { opacity: 0, y: 70, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 35.6);
       popIn("#s7-question", 36.6, 0.45);
 
-      tl.fromTo("#s8-rays", { rotation: -3 }, { rotation: 3, duration: 1.08, ease: "none" }, 38.47);
+      tl.fromTo("#s8-rays", { rotation: -3 }, { rotation: 3, duration: 2.6, ease: "none" }, 38.47);
       popIn("#s8-comment", 38.5, 0.35);
       popIn("#s8-l1", 38.55, 0.3);
       popIn("#s8-l2", 38.65, 0.4);
