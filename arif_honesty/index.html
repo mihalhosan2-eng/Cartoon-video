@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="bn" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "BalooDa2";
+        src: url("assets/fonts/BalooDa2.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "NotoSansBengali";
+        src: url("assets/fonts/NotoSansBengali.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden; background: #000;
+        font-family: "BalooDa2", "NotoSansBengali", sans-serif;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      .scene { overflow: hidden; }
+
+      .rays { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; }
+      .rays-green { background: repeating-conic-gradient(from 0deg at 50% 50%, #7fa03f 0deg 14deg, #8fb052 14deg 28deg); }
+      .rays-blue { background: repeating-conic-gradient(from 0deg at 50% 50%, #54779c 0deg 14deg, #6488ad 14deg 28deg); }
+      .rays-warm { background: repeating-conic-gradient(from 0deg at 50% 50%, #8aa043 0deg 14deg, #9cb254 14deg 28deg); }
+      .rays-dark { background: repeating-conic-gradient(from 0deg at 50% 50%, #22301f 0deg 14deg, #28391f 14deg 28deg); }
+      .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.38) 100%); }
+      .dark-bg { background: linear-gradient(180deg, #1c2a1a 0%, #101a0e 100%); }
+
+      .char-wrap { position: absolute; }
+      .char-wrap svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+      .nametag {
+        position: absolute; padding: 10px 34px; border-radius: 18px;
+        color: #fff; font-size: 44px; font-weight: 700;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.25);
+      }
+      .nametag.green { background: #4a7c3a; }
+      .nametag.blue { background: #2c5f8a; }
+      .nametag.orange { background: #c25e2a; }
+
+      .chip {
+        position: absolute; top: 180px; left: 50%; transform: translateX(-50%);
+        background: rgba(0,0,0,0.55); color: #fff; font-size: 40px; font-weight: 600;
+        padding: 14px 40px; border-radius: 999px; white-space: nowrap;
+      }
+      .bubble {
+        position: absolute; background: #fff; color: #1a1a1a;
+        font-size: 44px; font-weight: 600; padding: 22px 34px; border-radius: 28px;
+        box-shadow: 0 10px 24px rgba(0,0,0,0.25); white-space: nowrap;
+      }
+      .bubble .q { color: #d94f3d; font-weight: 800; }
+
+      .subtitle {
+        position: absolute; inset: auto auto 220px 50%; transform: translateX(-50%);
+        width: 960px; background: rgba(8,8,8,0.88); border-radius: 26px;
+        padding: 26px 34px; text-align: center;
+        font-size: 40px; line-height: 1.55; color: #fff; font-weight: 500;
+      }
+      .subtitle .hl { color: #ffd94d; font-weight: 800; }
+
+      .shop-wall { position: absolute; inset: 0; background: linear-gradient(180deg, #f7ead0 0%, #eed9b0 100%); }
+      .shop-floor { position: absolute; left: 0; right: 0; top: 1150px; bottom: 0; background: linear-gradient(180deg, #c8a06a 0%, #b08850 100%); }
+      .shop-sign {
+        position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+        background: #8a5a2b; color: #fff; font-size: 48px; font-weight: 800;
+        padding: 16px 60px; border-radius: 16px; border: 6px solid #6e441f;
+        box-shadow: 0 8px 0 rgba(0,0,0,0.15); white-space: nowrap;
+      }
+      .shop-door {
+        position: absolute; left: 20px; top: 700px; width: 180px; height: 450px;
+        background: #6e441f; border: 10px solid #8a5a2b; border-radius: 12px 12px 0 0;
+      }
+      .shop-door .knob { position: absolute; right: 18px; top: 210px; width: 22px; height: 22px; border-radius: 50%; background: #f0b429; }
+      .shelf-unit {
+        position: absolute; top: 220px; width: 290px; background: #a06a35;
+        border: 8px solid #8a5a2b; border-radius: 14px; padding: 14px;
+      }
+      .shelf-unit .row { display: flex; gap: 10px; margin-bottom: 10px; }
+      .shelf-unit .row:last-child { margin-bottom: 0; }
+      .shelf-unit .item {
+        flex: 1; height: 96px; border-radius: 10px; color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 30px; font-weight: 700; box-shadow: inset 0 -8px 0 rgba(0,0,0,0.18);
+      }
+      .counter {
+        position: absolute; left: 420px; right: 0; top: 1150px; height: 320px;
+        background: linear-gradient(180deg, #8a5a2b 0%, #6e441f 100%);
+        border-top: 12px solid #a06a35;
+      }
+      .counter.full { left: 0; }
+
+      .phone {
+        position: absolute; left: 50%; top: 280px; transform: translateX(-50%);
+        width: 560px; height: 1060px; background: #101010; border-radius: 64px;
+        border: 6px solid #2c2c2c; box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        padding: 22px; overflow: hidden;
+      }
+      .phone .notch { width: 180px; height: 34px; background: #101010; border-radius: 20px; margin: -6px auto 18px; }
+      .phone .screen { background: #ece5dd; border-radius: 36px; height: calc(100% - 52px); overflow: hidden; }
+      .phone .phead { background: #075e54; color: #fff; padding: 26px 28px; display: flex; align-items: center; gap: 18px; }
+      .phone .phead .avatar {
+        width: 64px; height: 64px; border-radius: 50%; background: #f0a020; color: #1a1a1a;
+        display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 800;
+      }
+      .phone .phead .pname { font-size: 38px; font-weight: 700; }
+      .phone .phead .pstatus { font-size: 28px; opacity: 0.85; }
+      .phone .pbody { padding: 26px 22px; }
+      .phone .msg {
+        background: #fff; border-radius: 18px; padding: 18px 22px; margin-bottom: 18px;
+        font-size: 34px; color: #1a1a1a; box-shadow: 0 2px 4px rgba(0,0,0,0.12); max-width: 92%;
+      }
+      .phone .msg.out { background: #dcf8c7; margin-left: auto; }
+      .phone .msg .time { display: block; font-size: 28px; color: #767676; text-align: right; margin-top: 6px; }
+      .phone .warn {
+        background: #fdecea; border: 3px solid #d94f3d; color: #b03a2a;
+        border-radius: 18px; padding: 18px 22px; font-size: 36px; font-weight: 700; text-align: center;
+      }
+      .phone .notif {
+        position: absolute; left: 30px; right: 30px; top: 820px;
+        background: rgba(30,30,30,0.96); color: #fff; border-radius: 24px;
+        padding: 22px 26px; font-size: 32px; box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+      }
+      .phone .notif b { color: #ffd94d; }
+
+      .list-title {
+        position: absolute; top: 170px; left: 0; right: 0; text-align: center;
+        font-size: 72px; font-weight: 800; color: #fff;
+      }
+      .list-title .hl { color: #ffd94d; }
+      .card {
+        position: absolute; left: 70px; right: 70px; height: 210px;
+        background: #fff; border-radius: 28px; display: flex; align-items: center;
+        padding: 26px 30px; gap: 26px; box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      }
+      .card .num {
+        width: 110px; height: 110px; border-radius: 50%; flex-shrink: 0;
+        background: radial-gradient(circle at 35% 30%, #f7d154, #d9a021);
+        border: 6px solid #2c4a1e; color: #2c4a1e;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 56px; font-weight: 800;
+      }
+      .card .ct { flex: 1; }
+      .card .ct .t { font-size: 46px; font-weight: 800; color: #1a1a1a; }
+      .card .ct .s { font-size: 32px; color: #6a6a6a; margin-top: 4px; }
+      .card .ic { width: 84px; height: 84px; flex-shrink: 0; }
+
+      .morph {
+        position: absolute; left: 50px; right: 50px; top: 1290px; text-align: center;
+        font-size: 78px; font-weight: 800; color: #fff; line-height: 1.3;
+        background: rgba(16,26,14,0.82); border-radius: 24px; padding: 20px 24px;
+      }
+      .morph .hl { color: #ffd94d; }
+      .question-chip {
+        position: absolute; left: 50%; transform: translateX(-50%); bottom: 320px;
+        background: #fff; color: #1a1a1a; font-size: 44px; font-weight: 700;
+        padding: 20px 44px; border-radius: 999px; white-space: nowrap;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      }
+
+      .cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+      .cta .l1 { font-size: 64px; color: #fff; font-weight: 700; }
+      .cta .l2 { font-size: 170px; color: #ffd94d; font-weight: 800; line-height: 1.1; }
+      .cta .l3 { font-size: 72px; color: #fff; font-weight: 700; }
+      .icon-pop { position: absolute; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <symbol id="bulb" overflow="visible">
+          <circle cx="100" cy="90" r="70" fill="#ffd94d" stroke="#e0a820" stroke-width="6"/>
+          <rect x="72" y="150" width="56" height="40" rx="10" fill="#9a9a9a"/>
+          <rect x="76" y="166" width="48" height="10" rx="5" fill="#6a6a6a"/>
+          <rect x="76" y="182" width="48" height="10" rx="5" fill="#6a6a6a"/>
+          <path d="M100 30 L100 0 M40 50 L18 30 M160 50 L182 30 M28 100 L0 100 M172 100 L200 100" stroke="#ffd94d" stroke-width="12" stroke-linecap="round"/>
+          <path d="M80 90 Q100 60 120 90" stroke="#e0a820" stroke-width="8" fill="none"/>
+        </symbol>
+        <symbol id="check-badge" overflow="visible">
+          <circle cx="100" cy="100" r="92" fill="#f0b429" stroke="#1a1a1a" stroke-width="10"/>
+          <circle cx="100" cy="100" r="72" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+          <path d="M55 105 L85 135 L150 65" stroke="#1a1a1a" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="question" overflow="visible">
+          <rect x="10" y="10" width="180" height="140" rx="36" fill="#fff"/>
+          <polygon points="70,148 100,148 70,190" fill="#fff"/>
+          <text x="100" y="115" font-size="110" font-weight="800" text-anchor="middle" fill="#d94f3d" font-family="BalooDa2">?</text>
+        </symbol>
+        <symbol id="money" overflow="visible">
+          <rect x="10" y="30" width="180" height="100" rx="14" fill="#4a7c3a" stroke="#2c4a1e" stroke-width="6"/>
+          <circle cx="100" cy="80" r="34" fill="#2c4a1e"/>
+          <text x="100" y="96" font-size="42" font-weight="800" text-anchor="middle" fill="#ffd94d" font-family="BalooDa2">৳</text>
+        </symbol>
+        <symbol id="heart" overflow="visible">
+          <path d="M100 180 C40 130 10 90 10 55 C10 25 35 10 60 10 C80 10 95 25 100 40 C105 25 120 10 140 10 C165 10 190 25 190 55 C190 90 160 130 100 180 Z" fill="#e74c3c"/>
+        </symbol>
+        <symbol id="dua" overflow="visible">
+          <path d="M60 20 Q30 60 40 120 Q45 160 75 170 L85 120 Q75 80 85 40 Z" fill="#d29a6a" stroke="#a06a3a" stroke-width="4"/>
+          <path d="M140 20 Q170 60 160 120 Q155 160 125 170 L115 120 Q125 80 115 40 Z" fill="#d29a6a" stroke="#a06a3a" stroke-width="4"/>
+          <path d="M100 0 L100 30 M70 8 L78 32 M130 8 L122 32" stroke="#ffd94d" stroke-width="8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="shield" overflow="visible">
+          <path d="M50 5 L95 20 L95 55 Q95 90 50 110 Q5 90 5 55 L5 20 Z" fill="#4a7c3a"/>
+          <path d="M28 55 L45 72 L75 38" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="cross" overflow="visible">
+          <circle cx="50" cy="50" r="45" fill="#e74c3c"/>
+          <path d="M30 30 L70 70 M70 30 L30 70" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="sprout" overflow="visible">
+          <path d="M50 100 L50 55" stroke="#4a7c3a" stroke-width="10" stroke-linecap="round"/>
+          <path d="M50 60 Q20 55 12 25 Q45 25 50 60 Z" fill="#7fa03f"/>
+          <path d="M50 60 Q80 55 88 25 Q55 25 50 60 Z" fill="#8fb052"/>
+          <path d="M20 100 L80 100" stroke="#8a5a2b" stroke-width="10" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="comment" overflow="visible">
+          <path d="M20 10 L180 10 Q195 10 195 30 L195 110 Q195 130 180 130 L90 130 L45 175 L50 130 L20 130 Q5 130 5 110 L5 30 Q5 10 20 10 Z" fill="#fff"/>
+          <circle cx="55" cy="70" r="12" fill="#075e54"/>
+          <circle cx="100" cy="70" r="12" fill="#075e54"/>
+          <circle cx="145" cy="70" r="12" fill="#075e54"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.07" data-fps="24" data-width="1080" data-height="1920">
+      <audio id="voiceover" src="audio.mp3" data-start="0" data-duration="39.55" data-volume="1"></audio>
+
+      <audio id="sfx-01" src="assets/sfx/whoosh.wav" data-start="0" data-duration="0.5" data-volume="0.35"></audio>
+      <audio id="sfx-02" src="assets/sfx/pop1.wav" data-start="0.35" data-duration="0.24" data-volume="0.5"></audio>
+      <audio id="sfx-03" src="assets/sfx/pop2.wav" data-start="1.5" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-04" src="assets/sfx/pop3.wav" data-start="1.8" data-duration="0.2" data-volume="0.5"></audio>
+      <audio id="sfx-05" src="assets/sfx/pop3.wav" data-start="2.6" data-duration="0.2" data-volume="0.45"></audio>
+      <audio id="sfx-06" src="assets/sfx/thump.wav" data-start="5.1" data-duration="0.35" data-volume="0.5"></audio>
+      <audio id="sfx-07" src="assets/sfx/whoosh.wav" data-start="5.1" data-duration="0.5" data-volume="0.3"></audio>
+      <audio id="sfx-08" src="assets/sfx/pop3.wav" data-start="5.7" data-duration="0.2" data-volume="0.45"></audio>
+      <audio id="sfx-09" src="assets/sfx/pop1.wav" data-start="6.2" data-duration="0.24" data-volume="0.5"></audio>
+      <audio id="sfx-10" src="assets/sfx/pop2.wav" data-start="7.4" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-11" src="assets/sfx/pop3.wav" data-start="8.2" data-duration="0.2" data-volume="0.45"></audio>
+      <audio id="sfx-12" src="assets/sfx/thump.wav" data-start="10.04" data-duration="0.35" data-volume="0.5"></audio>
+      <audio id="sfx-13" src="assets/sfx/pop1.wav" data-start="10.3" data-duration="0.24" data-volume="0.5"></audio>
+      <audio id="sfx-14" src="assets/sfx/click.wav" data-start="11.2" data-duration="0.06" data-volume="0.5"></audio>
+      <audio id="sfx-15" src="assets/sfx/click.wav" data-start="11.7" data-duration="0.06" data-volume="0.5"></audio>
+      <audio id="sfx-16" src="assets/sfx/pop2.wav" data-start="12.2" data-duration="0.18" data-volume="0.55"></audio>
+      <audio id="sfx-17" src="assets/sfx/pop3.wav" data-start="12.6" data-duration="0.2" data-volume="0.6"></audio>
+      <audio id="sfx-18" src="assets/sfx/thump.wav" data-start="16.24" data-duration="0.35" data-volume="0.5"></audio>
+      <audio id="sfx-19" src="assets/sfx/pop1.wav" data-start="16.8" data-duration="0.24" data-volume="0.5"></audio>
+      <audio id="sfx-20" src="assets/sfx/pop2.wav" data-start="17.1" data-duration="0.18" data-volume="0.5"></audio>
+      <audio id="sfx-21" src="assets/sfx/ding.wav" data-start="18.6" data-duration="0.6" data-volume="0.5"></audio>
+      <audio id="sfx-22" src="assets/sfx/thump.wav" data-start="20.37" data-duration="0.35" data-volume="0.5"></audio>
+      <audio id="sfx-23" src="assets/sfx/sparkle.wav" data-start="20.6" data-duration="0.72" data-volume="0.5"></audio>
+      <audio id="sfx-24" src="assets/sfx/boing.wav" data-start="21.5" data-duration="0.45" data-volume="0.5"></audio>
+      <audio id="sfx-25" src="assets/sfx/boing.wav" data-start="23.0" data-duration="0.45" data-volume="0.5"></audio>
+      <audio id="sfx-26" src="assets/sfx/boing.wav" data-start="24.5" data-duration="0.45" data-volume="0.5"></audio>
+      <audio id="sfx-27" src="assets/sfx/thump.wav" data-start="27.23" data-duration="0.35" data-volume="0.5"></audio>
+      <audio id="sfx-28" src="assets/sfx/whoosh.wav" data-start="27.23" data-duration="0.5" data-volume="0.3"></audio>
+      <audio id="sfx-29" src="assets/sfx/pop2.wav" data-start="28.0" data-duration="0.18" data-volume="0.45"></audio>
+      <audio id="sfx-30" src="assets/sfx/coin2.wav" data-start="29.0" data-duration="0.36" data-volume="0.6"></audio>
+      <audio id="sfx-31" src="assets/sfx/ding.wav" data-start="30.5" data-duration="0.6" data-volume="0.5"></audio>
+      <audio id="sfx-32" src="assets/sfx/pop2.wav" data-start="31.0" data-duration="0.18" data-volume="0.45"></audio>
+      <audio id="sfx-33" src="assets/sfx/pop3.wav" data-start="31.2" data-duration="0.2" data-volume="0.45"></audio>
+      <audio id="sfx-34" src="assets/sfx/thump.wav" data-start="32.41" data-duration="0.35" data-volume="0.5"></audio>
+      <audio id="sfx-35" src="assets/sfx/pop1.wav" data-start="32.8" data-duration="0.24" data-volume="0.5"></audio>
+      <audio id="sfx-36" src="assets/sfx/pop2.wav" data-start="33.0" data-duration="0.18" data-volume="0.45"></audio>
+      <audio id="sfx-37" src="assets/sfx/flip.wav" data-start="34.2" data-duration="0.12" data-volume="0.6"></audio>
+      <audio id="sfx-38" src="assets/sfx/flip.wav" data-start="35.6" data-duration="0.12" data-volume="0.6"></audio>
+      <audio id="sfx-39" src="assets/sfx/pop3.wav" data-start="36.6" data-duration="0.2" data-volume="0.5"></audio>
+      <audio id="sfx-40" src="assets/sfx/whoosh.wav" data-start="38.47" data-duration="0.5" data-volume="0.35"></audio>
+      <audio id="sfx-41" src="assets/sfx/sparkle.wav" data-start="38.5" data-duration="0.72" data-volume="0.55"></audio>
+      <audio id="sfx-42" src="assets/sfx/ding.wav" data-start="38.75" data-duration="0.6" data-volume="0.45"></audio>
+
+      <div id="scene1" class="clip scene" data-start="0" data-duration="5.1">
+        <div class="shop-wall"></div>
+        <div class="shop-sign" id="s1-sign">মুদি দোকান</div>
+        <div class="shop-door"><div class="knob"></div></div>
+        <div class="shelf-unit" style="left:240px; top:300px;" id="s1-shelf1">
+          <div class="row">
+            <div class="item" style="background:#c25e2a">চাল</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">ডাল</div>
+            <div class="item" style="background:#4a7c3a">তেল</div>
+          </div>
+          <div class="row">
+            <div class="item" style="background:#2c5f8a">লবণ</div>
+            <div class="item" style="background:#8a5a2b">চিনি</div>
+            <div class="item" style="background:#7a4a8a">সাবান</div>
+          </div>
+        </div>
+        <div class="shelf-unit" style="right:30px; top:300px;" id="s1-shelf2">
+          <div class="row">
+            <div class="item" style="background:#4a7c3a">আটা</div>
+            <div class="item" style="background:#c25e2a">মসুরি</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">হলুদ</div>
+          </div>
+          <div class="row">
+            <div class="item" style="background:#2c5f8a">ময়দা</div>
+            <div class="item" style="background:#7a4a8a">টি</div>
+            <div class="item" style="background:#8a5a2b">ঘি</div>
+          </div>
+        </div>
+        <div class="shop-floor"></div>
+        <div class="char-wrap" id="s1-chacha" data-char="chacha" data-variant="worried" data-prefix="s1c" style="left:620px; top:650px; width:300px;"></div>
+        <div class="counter"></div>
+        <div class="char-wrap" id="s1-arif" data-char="arif" data-variant="neutral" data-prefix="s1a" style="left:120px; top:670px; width:290px;"></div>
+        <div class="nametag green" id="s1-tag-arif" style="left:150px; top:1240px;">আরিফ</div>
+        <div class="nametag blue" id="s1-tag-chacha" style="left:660px; top:1000px;">চাচা</div>
+        <div class="chip" id="s1-chip">সততার গল্প</div>
+      </div>
+
+      <div id="scene2" class="clip scene" data-start="5.1" data-duration="4.94">
+        <div class="shop-wall"></div>
+        <div class="shelf-unit" style="right:30px; top:180px;" id="s2-shelf">
+          <div class="row">
+            <div class="item" style="background:#4a7c3a">আটা</div>
+            <div class="item" style="background:#c25e2a">মসুরি</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">হলুদ</div>
+          </div>
+          <div class="row">
+            <div class="item" style="background:#2c5f8a">ময়দা</div>
+            <div class="item" style="background:#7a4a8a">টি</div>
+            <div class="item" style="background:#8a5a2b">ঘি</div>
+          </div>
+        </div>
+        <div class="shop-floor"></div>
+        <div class="char-wrap" id="s2-arif" data-char="arif" data-variant="neutral" data-prefix="s2a" style="left:60px; top:542px; width:320px;"></div>
+        <div class="char-wrap" id="s2-chacha" data-char="chacha" data-variant="worried" data-prefix="s2c" style="left:660px; top:542px; width:320px;"></div>
+        <div class="nametag green" id="s2-tag-arif" style="left:140px; top:1190px;">আরিফ</div>
+        <div class="nametag blue" id="s2-tag-chacha" style="left:740px; top:1190px;">চাচা</div>
+        <div class="bubble" id="s2-q1" style="left:50px; top:330px;">চাচা, <span class="q">কী হয়েছে?</span></div>
+        <svg class="icon-pop" id="s2-q2" viewBox="0 0 200 200" style="left:780px; top:260px; width:170px; height:170px;"><use href="#question"/></svg>
+      </div>
+
+      <div id="scene3" class="clip scene" data-start="10.04" data-duration="6.2">
+        <div class="dark-bg" style="position:absolute; inset:0;"></div>
+        <div class="rays rays-dark" id="s3-rays" style="opacity:0.6;"></div>
+        <div class="vignette"></div>
+        <div class="phone" id="s3-phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="phead">
+              <div class="avatar">চ</div>
+              <div>
+                <div class="pname">চাচার খাতা</div>
+                <div class="pstatus">আজকের হিসাব</div>
+              </div>
+            </div>
+            <div class="pbody">
+              <div class="msg" id="s3-m1">বিক্রি: ১,৫০০ টাকা<span class="time">১০:৩০</span></div>
+              <div class="msg out" id="s3-m2">ক্রেতা দিয়েছে: ২,০০০ টাকা<span class="time">১০:৩২</span></div>
+              <div class="warn" id="s3-warn">অতিরিক্ত: ৫০০ টাকা</div>
+              <div class="msg" id="s3-m3" style="margin-top:18px;">ক্রেতা চলে গেছেন…<span class="time">১০:৩৫</span></div>
+            </div>
+          </div>
+          <div class="notif" id="s3-notif"><b>ক্রেতা</b> ভুল করে <b>বেশি ৫০০ টাকা</b> দিয়ে গেছেন!</div>
+        </div>
+      </div>
+
+      <div id="scene4" class="clip scene" data-start="16.24" data-duration="4.13">
+        <div style="position:absolute; left:0; top:0; bottom:0; width:50%; overflow:hidden;">
+          <div class="rays rays-green" id="s4-rays-l" style="width:200%;"></div>
+        </div>
+        <div style="position:absolute; right:0; top:0; bottom:0; width:50%; overflow:hidden;">
+          <div class="rays rays-blue" id="s4-rays-r" style="width:200%; left:-100%;"></div>
+        </div>
+        <div style="position:absolute; left:50%; top:0; bottom:0; width:8px; background:#fff; transform:translateX(-50%);"></div>
+        <div class="vignette"></div>
+        <div class="char-wrap" id="s4-arif" data-char="arif" data-variant="neutral" data-prefix="s4a" style="left:60px; top:560px; width:320px;"></div>
+        <div class="char-wrap" id="s4-chacha" data-char="chacha" data-variant="happy" data-prefix="s4c" style="left:660px; top:560px; width:320px;"></div>
+        <div class="nametag green" id="s4-tag-arif" style="left:140px; top:1200px;">আরিফ</div>
+        <div class="nametag blue" id="s4-tag-chacha" style="left:740px; top:1200px;">চাচা</div>
+        <svg class="icon-pop" id="s4-bulb" viewBox="0 0 200 200" style="left:110px; top:330px; width:170px; height:170px;"><use href="#bulb"/></svg>
+        <div class="bubble" id="s4-q" style="left:40px; top:240px;">তাহলে <span class="q">ফিরিয়ে দিন!</span></div>
+        <svg class="icon-pop" id="s4-check" viewBox="0 0 200 200" style="left:440px; top:820px; width:200px; height:200px;"><use href="#check-badge"/></svg>
+      </div>
+
+      <div id="scene5" class="clip scene" data-start="20.37" data-duration="6.86">
+        <div class="dark-bg" style="position:absolute; inset:0;"></div>
+        <div class="rays rays-dark" id="s5-rays" style="opacity:0.5;"></div>
+        <div class="vignette"></div>
+        <div class="list-title" id="s5-title">ইসলামে <span class="hl">আমানতদারিতা</span></div>
+        <div class="card" id="s5-card1" style="top:420px;">
+          <div class="num">১</div>
+          <div class="ct"><div class="t">আমানতদারিতা</div><div class="s">অমানত রক্ষা করা বড় গুণ</div></div>
+          <svg class="ic" viewBox="0 0 100 110"><use href="#shield"/></svg>
+        </div>
+        <div class="card" id="s5-card2" style="top:680px;">
+          <div class="num">২</div>
+          <div class="ct"><div class="t">ঠকিয়ে লাভ নেই</div><div class="s">প্রতারণায় শুধু ক্ষতি</div></div>
+          <svg class="ic" viewBox="0 0 100 100"><use href="#cross"/></svg>
+        </div>
+        <div class="card" id="s5-card3" style="top:940px;">
+          <div class="num">৩</div>
+          <div class="ct"><div class="t">সততায় বরকত</div><div class="s">সত্যের পথে আল্লাহর সাহায্য</div></div>
+          <svg class="ic" viewBox="0 0 100 110"><use href="#sprout"/></svg>
+        </div>
+      </div>
+
+      <div id="scene6" class="clip scene" data-start="27.23" data-duration="5.18">
+        <div class="shop-wall"></div>
+        <div class="shop-sign">মুদি দোকান</div>
+        <div class="shop-door"><div class="knob"></div></div>
+        <div class="shelf-unit" style="left:240px;">
+          <div class="row">
+            <div class="item" style="background:#c25e2a">চাল</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">ডাল</div>
+            <div class="item" style="background:#4a7c3a">তেল</div>
+          </div>
+          <div class="row">
+            <div class="item" style="background:#2c5f8a">লবণ</div>
+            <div class="item" style="background:#8a5a2b">চিনি</div>
+            <div class="item" style="background:#7a4a8a">সাবান</div>
+          </div>
+        </div>
+        <div class="shelf-unit" style="right:30px;">
+          <div class="row">
+            <div class="item" style="background:#4a7c3a">আটা</div>
+            <div class="item" style="background:#c25e2a">মসুরি</div>
+            <div class="item" style="background:#d9a021;color:#4a3210">হলুদ</div>
+          </div>
+          <div class="row">
+            <div class="item" style="background:#2c5f8a">ময়দা</div>
+            <div class="item" style="background:#7a4a8a">টি</div>
+            <div class="item" style="background:#8a5a2b">ঘি</div>
+          </div>
+        </div>
+        <div class="shop-floor"></div>
+        <div class="char-wrap" id="s6-chacha" data-char="chacha" data-variant="happy" data-prefix="s6c" style="left:620px; top:650px; width:300px;"></div>
+        <div class="counter"></div>
+        <div class="char-wrap" id="s6-customer" data-char="customer" data-variant="happy" data-prefix="s6u" style="left:120px; top:670px; width:290px;"></div>
+        <div class="nametag orange" id="s6-tag-customer" style="left:140px; top:1240px;">ক্রেতা</div>
+        <div class="nametag blue" id="s6-tag-chacha" style="left:660px; top:1000px;">চাচা</div>
+        <svg class="icon-pop" id="s6-money" viewBox="0 0 200 160" style="left:440px; top:950px; width:200px; height:160px;"><use href="#money"/></svg>
+        <svg class="icon-pop" id="s6-dua" viewBox="0 0 200 190" style="left:130px; top:330px; width:180px; height:170px;"><use href="#dua"/></svg>
+        <div class="bubble" id="s6-bubble" style="left:50px; top:200px;">আল্লাহ আপনাকে <span class="q">বরকত</span> দিন!</div>
+        <svg class="icon-pop" id="s6-heart1" viewBox="0 0 200 190" style="left:390px; top:360px; width:90px; height:86px;"><use href="#heart"/></svg>
+        <svg class="icon-pop" id="s6-heart2" viewBox="0 0 200 190" style="left:490px; top:280px; width:70px; height:66px;"><use href="#heart"/></svg>
+      </div>
+
+      <div id="scene7" class="clip scene" data-start="32.41" data-duration="6.06">
+        <div class="rays rays-green" id="s7-rays"></div>
+        <div class="vignette"></div>
+        <div class="char-wrap" id="s7-arif" data-char="arif" data-variant="happy" data-prefix="s7a" style="left:370px; top:480px; width:340px;"></div>
+        <svg class="icon-pop" id="s7-bulb" viewBox="0 0 200 200" style="left:660px; top:420px; width:180px; height:180px;"><use href="#bulb"/></svg>
+        <div class="nametag green" id="s7-tag" style="left:460px; top:1160px;">আরিফ</div>
+        <div class="morph" id="s7-t1">আরিফ বুঝলো</div>
+        <div class="morph" id="s7-t2"><span class="hl">সত্য ও সততা</span></div>
+        <div class="morph" id="s7-t3">মানুষকে <span class="hl">সম্মানিত</span> করে</div>
+        <div class="question-chip" id="s7-question">আপনি কি একমত?</div>
+      </div>
+
+      <div id="scene8" class="clip scene" data-start="38.47" data-duration="2.6">
+        <div class="dark-bg" style="position:absolute; inset:0;"></div>
+        <div class="rays rays-dark" id="s8-rays" style="opacity:0.6;"></div>
+        <div class="vignette"></div>
+        <div class="cta">
+          <svg id="s8-comment" viewBox="0 0 200 180" style="width:150px; height:135px;"><use href="#comment"/></svg>
+          <div class="l1" id="s8-l1">একমত হলে</div>
+          <div style="display:flex; align-items:center; gap:30px;">
+            <div class="l2" id="s8-l2">হ্যাঁ</div>
+            <svg id="s8-check" viewBox="0 0 200 200" style="width:140px; height:140px;"><use href="#check-badge"/></svg>
+          </div>
+          <div class="l3" id="s8-l3">কমেন্টে বলুন!</div>
+        </div>
+      </div>
+
+      <div class="clip subtitle" id="sub1" data-start="0.08" data-duration="5.02">একদিন ছোট্ট <span class="hl">আরিফ</span> স্কুল থেকে ফিরে দেখে<br>তাদের পাড়ার <span class="hl">মুদি দোকানদার চাচা</span> খুব</div>
+      <div class="clip subtitle" id="sub2" data-start="5.1" data-duration="4.3">চিন্তিত। আরিফ এগিয়ে গিয়ে<br><span class="hl">জিজ্ঞেস</span> করলো, <span class="hl">চাচা</span> কি হয়েছে?</div>
+      <div class="clip subtitle" id="sub3" data-start="10.04" data-duration="5.64">চাচা বললেন, বাবা, আজ <span class="hl">হিসাব মিলছে না</span>। এক<br>ক্রেতা ভুল করে <span class="hl">বেশি টাকা</span> দিয়ে চলে গেছেন।</div>
+      <div class="clip subtitle" id="sub4" data-start="16.24" data-duration="3.834">আরিফ বলল, তাহলে তো তাকে <span class="hl">ফিরিয়ে দেওয়া উচিত</span>।<br>চাচা হেসে বললেন,</div>
+      <div class="clip subtitle" id="sub5" data-start="20.374" data-duration="6.16">ঠিক বলেছ। ইসলামে <span class="hl">আমানতদারিতা</span> অনেক বড়<br>গুণ। ঠকিয়ে লাভ নেই। <span class="hl">সততায় বরকত</span> আছে।</div>
+      <div class="clip subtitle" id="sub6" data-start="27.234" data-duration="4.679">পরদিন ক্রেতা এলে চাচা <span class="hl">বাড়তি টাকা</span> ফিরিয়ে দিলেন।<br>ক্রেতা খুশি হয়ে <span class="hl">দোয়া</span> করলেন।</div>
+      <div class="clip subtitle" id="sub7" data-start="32.414" data-duration="5.76">আরিফ বুঝলো <span class="hl">সত্য ও সততাই</span> মানুষকে <span class="hl">সম্মানিত</span><br>করে। আপনি কি আমার এই কথার সাথে একমত?</div>
+    </div>
+
+    <script>
+      function charSVG(type, variant, p) {
+        const skin = type === "chacha" ? "#c68642" : "#d29a6a";
+        const skinDark = type === "chacha" ? "#a06a3a" : "#c68642";
+        const shirt = type === "arif" ? "#4a7c3a" : type === "chacha" ? "#2c5f8a" : "#e07b39";
+        const pants = type === "arif" ? "#33507a" : type === "chacha" ? "#3a3a3a" : "#7a4a2a";
+        const happyEyes = variant === "happy";
+        let headBack = "";
+        let headFront = "";
+        if (type === "arif") {
+          headBack = `<ellipse cx="150" cy="80" rx="78" ry="68" fill="#171717"/>`;
+          headFront = `
+            <polygon points="78,75 50,15 110,50" fill="#171717"/>
+            <polygon points="115,45 112,5 152,35" fill="#171717"/>
+            <polygon points="160,35 185,5 195,45" fill="#171717"/>
+            <polygon points="205,50 250,20 235,75" fill="#171717"/>`;
+        } else if (type === "chacha") {
+          headBack = `<ellipse cx="150" cy="78" rx="76" ry="66" fill="#171717"/>`;
+          headFront = `
+            <circle cx="92" cy="60" r="24" fill="#171717"/>
+            <circle cx="130" cy="35" r="26" fill="#171717"/>
+            <circle cx="172" cy="32" r="26" fill="#171717"/>
+            <circle cx="210" cy="58" r="24" fill="#171717"/>`;
+        } else {
+          headFront = `
+            <path d="M78 80 A74 62 0 0 1 222 80 L222 66 L78 66 Z" fill="#d94f3d"/>
+            <rect x="70" y="74" width="160" height="22" rx="11" fill="#b03a2a"/>`;
+        }
+        const beard = type === "chacha" ? `<ellipse cx="150" cy="160" rx="58" ry="42" fill="#171717"/>` : "";
+        const sideburns = type === "chacha" ? `<rect x="76" y="100" width="18" height="60" rx="9" fill="#171717"/><rect x="206" y="100" width="18" height="60" rx="9" fill="#171717"/>` : "";
+        const mustache = type === "chacha" ? `<path d="M118 140 Q134 126 150 138 Q166 126 182 140" stroke="#171717" stroke-width="9" fill="none" stroke-linecap="round"/>` : "";
+        const brows = happyEyes
+          ? `<path d="M100 82 Q120 68 140 80" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 80 Q180 68 200 82" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/>`
+          : variant === "worried"
+          ? `<path d="M100 86 Q122 82 140 68" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 68 Q178 82 200 86" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/>`
+          : `<path d="M100 80 Q120 68 140 78" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 78 Q180 68 200 80" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+        const eyes = happyEyes
+          ? `<path d="M104 110 Q120 92 136 110" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M164 110 Q180 92 196 110" stroke="#171717" stroke-width="7" fill="none" stroke-linecap="round"/>`
+          : `<ellipse cx="120" cy="110" rx="16" ry="19" fill="#fff"/><ellipse cx="180" cy="110" rx="16" ry="19" fill="#fff"/><circle cx="122" cy="114" r="8" fill="#171717"/><circle cx="178" cy="114" r="8" fill="#171717"/>`;
+        const smile = variant === "happy"
+          ? `<path id="${p}-smile" d="M120 150 Q150 176 180 150 Q150 162 120 150 Z" fill="#7a4a2a"/><path d="M128 152 Q150 160 172 152 L172 156 Q150 164 128 156 Z" fill="#fff"/>`
+          : `<path id="${p}-smile" d="M124 152 Q150 168 176 152" stroke="#7a4a2a" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/>`;
+        const vest = type === "chacha" ? `<path d="M115 210 L185 210 L195 390 L105 390 Z" fill="#f0a020"/>` : "";
+        const strap = type === "arif" ? `<path d="M100 220 L200 390 L182 390 L82 220 Z" fill="#8a5a2b"/>` : "";
+        const drawstrings = type === "arif" ? `<line x1="132" y1="215" x2="128" y2="270" stroke="#fff" stroke-width="6" stroke-linecap="round"/><line x1="168" y1="215" x2="172" y2="270" stroke="#fff" stroke-width="6" stroke-linecap="round"/>` : "";
+        return `<svg viewBox="0 0 300 570">
+          <g id="${p}-legL"><rect x="110" y="380" width="30" height="150" rx="14" fill="${pants}"/><ellipse cx="122" cy="542" rx="28" ry="14" fill="#222"/></g>
+          <g id="${p}-legR"><rect x="160" y="380" width="30" height="150" rx="14" fill="${pants}"/><ellipse cx="178" cy="542" rx="28" ry="14" fill="#222"/></g>
+          <rect x="85" y="205" width="130" height="185" rx="45" fill="${shirt}"/>
+          ${vest}${strap}${drawstrings}
+          <g id="${p}-armL"><rect x="72" y="225" width="28" height="140" rx="14" fill="${shirt}"/><circle cx="86" cy="372" r="19" fill="${skin}"/></g>
+          <g id="${p}-armR"><rect x="200" y="225" width="28" height="140" rx="14" fill="${shirt}"/><circle cx="214" cy="372" r="19" fill="${skin}"/></g>
+          <rect x="133" y="175" width="34" height="40" fill="${skinDark}"/>
+          ${headBack}
+          <ellipse cx="150" cy="110" rx="72" ry="76" fill="${skin}"/>
+          <ellipse cx="80" cy="115" rx="12" ry="18" fill="${skin}"/>
+          <ellipse cx="220" cy="115" rx="12" ry="18" fill="${skin}"/>
+          ${headFront}${beard}${sideburns}
+          ${eyes}${brows}
+          <path d="M150 118 L150 136 Q150 143 160 141" stroke="${skinDark}" stroke-width="4" fill="none" stroke-linecap="round"/>
+          ${mustache}
+          <ellipse id="${p}-mouth" cx="150" cy="158" rx="20" ry="15" fill="#5a2a1a"/>
+          ${smile}
+        </svg>`;
+      }
+
+      document.querySelectorAll("[data-char]").forEach((el) => {
+        el.innerHTML = charSVG(el.dataset.char, el.dataset.variant, el.dataset.prefix);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      const popIn = (sel, t, s = 0.45) =>
+        tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: s, ease: "back.out(2)" }, t);
+      const slideIn = (sel, t, fromX, s = 0.6) =>
+        tl.fromTo(sel, { opacity: 0, x: fromX }, { opacity: 1, x: 0, duration: s, ease: "power3.out" }, t);
+
+      const ORI = { legL: "125 385", legR: "175 385", armL: "86 235", armR: "214 235" };
+      function initChar(p, happy) {
+        tl.set(`#${p}-mouth`, { scaleY: happy ? 0 : 0.12 }, 0);
+        tl.set(`#${p}-smile`, { opacity: happy ? 1 : 0 }, 0);
+      }
+      function talk(p, t, dur, smileAfter) {
+        tl.set(`#${p}-smile`, { opacity: 0 }, t);
+        tl.set(`#${p}-mouth`, { scaleY: 0.15 }, t);
+        const reps = Math.max(1, Math.round(dur / 0.13) - 1);
+        tl.to(`#${p}-mouth`, { scaleY: 1, duration: 0.13, yoyo: true, repeat: reps, ease: "sine.inOut" }, t);
+        tl.set(`#${p}-mouth`, { scaleY: smileAfter ? 0 : 0.12 }, t + dur);
+        if (smileAfter) tl.set(`#${p}-smile`, { opacity: 1 }, t + dur);
+      }
+      function walk(p, t, dur, fromX, toX) {
+        const wrap = `[data-prefix="${p}"]`;
+        tl.fromTo(wrap, { x: fromX }, { x: toX, duration: dur, ease: "none" }, t);
+        const steps = Math.max(2, Math.round(dur / 0.25));
+        const reps = steps - 1;
+        tl.fromTo(`#${p}-legL`, { rotation: 20 }, { rotation: -20, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.legL }, t);
+        tl.fromTo(`#${p}-legR`, { rotation: -20 }, { rotation: 20, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.legR }, t);
+        tl.fromTo(`#${p}-armL`, { rotation: -14 }, { rotation: 14, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.armL }, t);
+        tl.fromTo(`#${p}-armR`, { rotation: 14 }, { rotation: -14, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut", svgOrigin: ORI.armR }, t);
+        tl.to(`${wrap} svg`, { y: 8, duration: 0.25, yoyo: true, repeat: reps, ease: "sine.inOut" }, t);
+        tl.set([`#${p}-legL`, `#${p}-legR`, `#${p}-armL`, `#${p}-armR`], { rotation: 0 }, t + dur);
+        tl.set(`${wrap} svg`, { y: 0 }, t + dur);
+      }
+      function raiseArm(p, arm, t, angle, hold) {
+        tl.to(`#${p}-${arm}`, { rotation: angle, duration: 0.3, ease: "back.out(1.7)", svgOrigin: ORI[arm] }, t);
+        tl.to(`#${p}-${arm}`, { rotation: 0, duration: 0.3, ease: "power2.in", svgOrigin: ORI[arm] }, t + hold);
+      }
+
+      initChar("s1a", false); initChar("s1c", false);
+      initChar("s2a", false); initChar("s2c", false);
+      initChar("s4a", false); initChar("s4c", true);
+      initChar("s6c", true); initChar("s6u", true);
+      initChar("s7a", true);
+
+      tl.fromTo("#s1-sign", { y: -40 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      popIn("#s1-chip", 0.35);
+      slideIn("#s1-shelf1", 0.4, -200, 0.5);
+      slideIn("#s1-shelf2", 0.5, 200, 0.5);
+      tl.fromTo("#s1-chacha", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+      walk("s1a", 0.6, 1.6, -420, 0);
+      popIn("#s1-tag-arif", 2.3);
+      popIn("#s1-tag-chacha", 2.5);
+      raiseArm("s1c", "armR", 2.6, -130, 0.5);
+      raiseArm("s1c", "armR", 3.4, -130, 0.5);
+      talk("s1c", 3.0, 1.8, false);
+
+      slideIn("#s2-shelf", 5.2, 200, 0.5);
+      slideIn("#s2-arif", 5.25, -300, 0.5);
+      slideIn("#s2-chacha", 5.35, 300, 0.5);
+      popIn("#s2-tag-arif", 5.6);
+      popIn("#s2-tag-chacha", 5.75);
+      raiseArm("s2a", "armR", 5.7, -70, 1.2);
+      talk("s2a", 5.7, 2.7, false);
+      popIn("#s2-q1", 6.2);
+      popIn("#s2-q2", 7.4);
+      tl.to("#s2-chacha svg", { rotation: -4, duration: 0.18, yoyo: true, repeat: 5, ease: "sine.inOut" }, 8.2);
+      talk("s2c", 8.4, 1.4, false);
+
+      tl.fromTo("#s3-rays", { rotation: -3 }, { rotation: 3, duration: 6.2, ease: "none" }, 10.04);
+      tl.fromTo("#s3-phone", { opacity: 0, y: 120, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 10.3);
+      popIn("#s3-m1", 11.2, 0.35);
+      popIn("#s3-m2", 11.7, 0.35);
+      popIn("#s3-warn", 12.2, 0.4);
+      tl.fromTo("#s3-warn", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 12.7);
+      popIn("#s3-m3", 13.2, 0.35);
+      tl.fromTo("#s3-notif", { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 12.6);
+      tl.to("#s3-notif", { opacity: 0, y: -40, duration: 0.4 }, 15.6);
+
+      tl.fromTo("#s4-rays-l", { rotation: -4 }, { rotation: 4, duration: 4.13, ease: "none" }, 16.24);
+      tl.fromTo("#s4-rays-r", { rotation: 4 }, { rotation: -4, duration: 4.13, ease: "none" }, 16.24);
+      slideIn("#s4-arif", 16.35, -300);
+      slideIn("#s4-chacha", 16.5, 300);
+      popIn("#s4-tag-arif", 16.7);
+      popIn("#s4-tag-chacha", 16.85);
+      popIn("#s4-bulb", 16.8);
+      popIn("#s4-q", 17.1);
+      raiseArm("s4a", "armR", 16.9, -70, 1.4);
+      talk("s4a", 16.6, 1.6, false);
+      popIn("#s4-check", 18.6, 0.5);
+      talk("s4c", 18.5, 1.6, true);
+
+      tl.fromTo("#s5-rays", { rotation: -3 }, { rotation: 3, duration: 6.86, ease: "none" }, 20.37);
+      popIn("#s5-title", 20.6, 0.5);
+      tl.fromTo("#s5-card1", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 21.5);
+      tl.fromTo("#s5-card2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 23.0);
+      tl.fromTo("#s5-card3", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 24.5);
+
+      tl.fromTo("#s6-chacha", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 27.3);
+      walk("s6u", 27.5, 1.2, -420, 0);
+      popIn("#s6-tag-customer", 28.0);
+      popIn("#s6-tag-chacha", 28.1);
+      raiseArm("s6c", "armL", 28.7, -60, 0.9);
+      talk("s6c", 28.2, 0.8, true);
+      tl.fromTo("#s6-money", { opacity: 0, x: 180, y: -60, rotation: 20 }, { opacity: 1, x: -180, y: 0, rotation: -8, duration: 0.8, ease: "power2.inOut" }, 29.0);
+      raiseArm("s6u", "armR", 29.0, -60, 0.9);
+      tl.to("#s6-money", { opacity: 0, scale: 0.5, duration: 0.3 }, 29.9);
+      popIn("#s6-dua", 30.5);
+      popIn("#s6-bubble", 30.7);
+      talk("s6u", 30.6, 1.2, true);
+      popIn("#s6-heart1", 31.0, 0.4);
+      popIn("#s6-heart2", 31.2, 0.4);
+
+      tl.fromTo("#s7-rays", { rotation: -4 }, { rotation: 4, duration: 6.06, ease: "none" }, 32.41);
+      tl.fromTo("#s7-arif", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 32.5);
+      popIn("#s7-bulb", 32.8);
+      popIn("#s7-tag", 33.0);
+      talk("s7a", 33.2, 0.8, true);
+      tl.fromTo("#s7-t1", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 33.0);
+      tl.to("#s7-t1", { opacity: 0, y: -70, duration: 0.35, ease: "power2.in" }, 34.2);
+      tl.fromTo("#s7-t2", { opacity: 0, y: 70, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 34.2);
+      tl.to("#s7-t2", { opacity: 0, y: -70, duration: 0.35, ease: "power2.in" }, 35.6);
+      tl.fromTo("#s7-t3", { opacity: 0, y: 70, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 35.6);
+      popIn("#s7-question", 36.6, 0.45);
+
+      tl.fromTo("#s8-rays", { rotation: -3 }, { rotation: 3, duration: 2.6, ease: "none" }, 38.47);
+      popIn("#s8-comment", 38.5, 0.35);
+      popIn("#s8-l1", 38.55, 0.3);
+      popIn("#s8-l2", 38.65, 0.4);
+      popIn("#s8-check", 38.75, 0.35);
+      popIn("#s8-l3", 38.85, 0.3);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
