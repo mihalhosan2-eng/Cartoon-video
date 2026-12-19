@@ -1,0 +1,242 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face{font-family:Bengali;src:url('assets/fonts/NotoSansBengali-Regular.ttf');font-weight:400}
+      @font-face{font-family:Bengali;src:url('assets/fonts/NotoSansBengali-Bold.ttf');font-weight:700}
+      html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F7F1E3}
+      #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Bengali,Arial,sans-serif;background:#F7F1E3}
+      .scene{position:absolute;inset:0;visibility:hidden;opacity:0}
+      .art{width:100%;height:100%;display:block}
+      .caption{position:absolute;left:120px;top:980px;width:660px;box-sizing:border-box;padding:24px 28px;border-radius:28px;background:rgba(255,252,244,.97);color:#2B2523;font-size:34px;line-height:1.35;font-weight:700;text-align:center;box-shadow:0 12px 0 rgba(18,63,53,.14);border:3px solid #D8A928;visibility:hidden;opacity:0;z-index:20}
+      .caption.hero{top:300px;background:#123F35;color:#FFF7E6;border-color:#D8A928;font-size:56px;padding:36px 28px}
+      .caption.question{top:300px;font-size:36px}
+      #cap14{top:300px}
+      .soft-shadow{filter:drop-shadow(0 12px 0 rgba(43,37,35,.12))}
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="boy" viewBox="0 0 300 500">
+        <path d="M55 245 Q150 195 245 245 L270 480 L30 480 Z" fill="#2F6B57"/>
+        <rect x="125" y="185" width="50" height="70" rx="20" fill="#C98E5A"/>
+        <circle cx="150" cy="120" r="82" fill="#D99A62"/>
+        <path d="M70 120 Q65 25 150 25 Q235 25 230 120 L205 80 Q150 45 95 80 Z" fill="#252525"/>
+        <circle cx="70" cy="125" r="18" fill="#D99A62"/><circle cx="230" cy="125" r="18" fill="#D99A62"/>
+        <ellipse cx="115" cy="115" rx="18" ry="12" fill="#FFF"/><ellipse cx="185" cy="115" rx="18" ry="12" fill="#FFF"/>
+        <circle cx="118" cy="116" r="6" fill="#252525"/><circle cx="182" cy="116" r="6" fill="#252525"/>
+        <path d="M95 85 Q115 75 135 85 M165 85 Q185 75 205 85" stroke="#252525" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M150 120 L140 145 L155 145" stroke="#B87945" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M125 165 Q150 180 175 165" stroke="#7A3E35" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M55 270 L15 400 M245 270 L285 400" stroke="#D99A62" stroke-width="34" stroke-linecap="round"/>
+        <path d="M75 480 L75 500 M225 480 L225 500" stroke="#252525" stroke-width="28" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="girl" viewBox="0 0 300 500">
+        <path d="M60 245 Q150 200 240 245 L275 480 L25 480 Z" fill="#7A2944"/>
+        <path d="M60 245 Q150 285 240 245 L225 330 Q150 360 75 330 Z" fill="#D8A928"/>
+        <rect x="125" y="185" width="50" height="70" rx="20" fill="#C98E5A"/>
+        <circle cx="150" cy="120" r="82" fill="#D99A62"/>
+        <circle cx="150" cy="35" r="48" fill="#3A2520"/>
+        <path d="M70 120 Q65 25 150 25 Q235 25 230 120 L205 80 Q150 45 95 80 Z" fill="#3A2520"/>
+        <circle cx="70" cy="125" r="18" fill="#D99A62"/><circle cx="230" cy="125" r="18" fill="#D99A62"/>
+        <ellipse cx="115" cy="115" rx="18" ry="12" fill="#FFF"/><ellipse cx="185" cy="115" rx="18" ry="12" fill="#FFF"/>
+        <circle cx="118" cy="116" r="6" fill="#252525"/><circle cx="182" cy="116" r="6" fill="#252525"/>
+        <path d="M95 85 Q115 75 135 85 M165 85 Q185 75 205 85" stroke="#3A2520" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M150 120 L140 145 L155 145" stroke="#B87945" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M125 165 Q150 155 175 165" stroke="#7A3E35" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="230" cy="180" r="10" fill="#D8A928"/>
+        <path d="M60 270 L20 400 M240 270 L280 400" stroke="#D99A62" stroke-width="34" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="mother" viewBox="0 0 320 520">
+        <path d="M45 250 Q160 195 275 250 L305 520 L15 520 Z" fill="#123F35"/>
+        <path d="M45 250 Q160 300 275 250 L260 350 Q160 390 60 350 Z" fill="#D8A928"/>
+        <rect x="135" y="190" width="50" height="70" rx="20" fill="#C98E5A"/>
+        <circle cx="160" cy="120" r="84" fill="#D99A62"/>
+        <circle cx="160" cy="32" r="50" fill="#3A2520"/>
+        <path d="M76 120 Q70 25 160 25 Q250 25 244 120 L215 80 Q160 45 105 80 Z" fill="#3A2520"/>
+        <circle cx="76" cy="125" r="18" fill="#D99A62"/><circle cx="244" cy="125" r="18" fill="#D99A62"/>
+        <circle cx="120" cy="115" r="28" fill="none" stroke="#7A2944" stroke-width="8"/><circle cx="200" cy="115" r="28" fill="none" stroke="#7A2944" stroke-width="8"/>
+        <path d="M148 115 L172 115" stroke="#7A2944" stroke-width="7"/>
+        <circle cx="120" cy="115" r="6" fill="#252525"/><circle cx="200" cy="115" r="6" fill="#252525"/>
+        <path d="M95 80 Q115 70 135 80 M185 80 Q205 70 225 80" stroke="#3A2520" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M125 170 Q160 195 195 170" stroke="#7A3E35" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle cx="160" cy="245" r="12" fill="#D8A928"/>
+        <path d="M45 280 L10 420 M275 280 L310 420" stroke="#D99A62" stroke-width="34" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ustad" viewBox="0 0 320 520">
+        <path d="M45 250 Q160 195 275 250 L305 520 L15 520 Z" fill="#F7F1E3" stroke="#123F35" stroke-width="8"/>
+        <rect x="135" y="190" width="50" height="70" rx="20" fill="#C98E5A"/>
+        <circle cx="160" cy="120" r="84" fill="#D99A62"/>
+        <path d="M76 120 Q70 25 160 25 Q250 25 244 120 L215 80 Q160 45 105 80 Z" fill="#E8E4DC"/>
+        <path d="M105 25 Q160 -5 215 25 L205 55 L115 55 Z" fill="#123F35"/>
+        <circle cx="120" cy="115" r="27" fill="none" stroke="#123F35" stroke-width="7"/><circle cx="200" cy="115" r="27" fill="none" stroke="#123F35" stroke-width="7"/>
+        <path d="M147 115 L173 115" stroke="#123F35" stroke-width="7"/>
+        <circle cx="120" cy="115" r="6" fill="#252525"/><circle cx="200" cy="115" r="6" fill="#252525"/>
+        <path d="M115 165 Q160 230 205 165 Q190 245 160 250 Q130 245 115 165" fill="#E8E4DC"/>
+        <path d="M135 165 Q160 180 185 165" stroke="#7A3E35" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M45 280 L10 420 M275 280 L310 420" stroke="#D99A62" stroke-width="34" stroke-linecap="round"/>
+      </symbol>
+    </defs></svg>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.382" data-width="1080" data-height="1920" data-fps="30">
+      <div id="s1" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#F7F1E3"/><rect x="60" y="170" width="960" height="1040" rx="44" fill="#E7D7B8"/>
+          <rect x="120" y="240" width="410" height="500" rx="20" fill="#BEE3F0" stroke="#123F35" stroke-width="14"/><path d="M325 240 V740 M120 490 H530" stroke="#123F35" stroke-width="12"/>
+          <circle cx="850" cy="330" r="110" fill="#D8A928" opacity=".65"/>
+          <use href="#boy" x="70" y="650" width="330" height="550" class="char boy"/><use href="#girl" x="690" y="690" width="300" height="500" class="char girl"/>
+          <rect x="365" y="1010" width="350" height="38" rx="18" fill="#7A2944"/><path d="M410 1048 L385 1260 M670 1048 L695 1260" stroke="#7A2944" stroke-width="24"/>
+          <g class="vase"><path d="M525 850 Q485 920 510 1000 L610 1000 Q635 920 595 850 Z" fill="#2F6B57"/><rect x="515" y="830" width="90" height="35" rx="12" fill="#D8A928"/></g>
+          <g class="shards"><path d="M520 900 L470 980 L545 960 Z" fill="#2F6B57"/><path d="M600 900 L660 970 L585 960 Z" fill="#2F6B57"/><path d="M540 1000 L500 1080 L570 1030 Z" fill="#D8A928"/><path d="M600 1000 L650 1070 L575 1040 Z" fill="#2F6B57"/></g>
+          <circle class="ball" cx="250" cy="450" r="48" fill="#D8A928" stroke="#123F35" stroke-width="10"/>
+        </svg>
+      </div>
+      <div id="s2" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#F7F1E3"/><rect x="60" y="170" width="960" height="1040" rx="44" fill="#E7D7B8"/>
+          <circle cx="540" cy="600" r="330" fill="#D8A928" opacity=".18"/>
+          <use href="#girl" x="350" y="600" width="390" height="650" class="char girl"/><use href="#boy" x="40" y="760" width="280" height="470" class="char boy"/>
+          <path d="M300 520 Q250 450 300 390 M780 520 Q830 450 780 390" stroke="#7A2944" stroke-width="18" fill="none" stroke-linecap="round" class="fear-lines"/>
+          <g class="shards"><path d="M500 1250 L450 1330 L530 1300 Z" fill="#2F6B57"/><path d="M590 1250 L650 1320 L570 1300 Z" fill="#D8A928"/></g>
+        </svg>
+      </div>
+      <div id="s3" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#123F35"/><circle cx="540" cy="650" r="390" fill="#2F6B57"/>
+          <use href="#boy" x="330" y="600" width="420" height="700" class="char boy"/>
+          <g class="thought" fill="#FFF7E6"><circle class="dot" cx="760" cy="520" r="24"/><circle class="dot" cx="830" cy="450" r="34"/><circle class="dot" cx="920" cy="350" r="48"/></g>
+          <path d="M160 1250 Q540 1130 920 1250" stroke="#D8A928" stroke-width="18" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="s4" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#F7F1E3"/><rect x="70" y="180" width="940" height="1050" rx="44" fill="#E7D7B8"/>
+          <use href="#ustad" x="350" y="480" width="380" height="620" class="char ustad"/><use href="#boy" x="60" y="790" width="270" height="450" class="char boy"/><use href="#girl" x="760" y="800" width="260" height="440" class="char girl"/>
+          <g class="book soft-shadow"><path d="M350 1190 Q540 1110 730 1190 L730 1370 Q540 1290 350 1370 Z" fill="#FFF7E6" stroke="#D8A928" stroke-width="12"/><path d="M540 1150 V1330" stroke="#D8A928" stroke-width="10"/></g>
+          <path class="ray" d="M540 300 L400 600 M540 300 L680 600 M540 300 V620" stroke="#D8A928" stroke-width="20" stroke-linecap="round" opacity=".5"/>
+        </svg>
+      </div>
+      <div id="s5" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#123F35"/><circle cx="540" cy="670" r="420" fill="#2F6B57"/>
+          <use href="#ustad" x="330" y="400" width="420" height="680" class="char ustad"/>
+          <g class="book soft-shadow"><path d="M250 1190 Q540 1070 830 1190 L830 1430 Q540 1310 250 1430 Z" fill="#FFF7E6" stroke="#D8A928" stroke-width="14"/><path d="M540 1130 V1370" stroke="#D8A928" stroke-width="12"/></g>
+          <g class="rays" stroke="#D8A928" stroke-width="22" stroke-linecap="round"><path d="M540 220 V390"/><path d="M300 300 L410 450"/><path d="M780 300 L670 450"/><path d="M180 570 H350"/><path d="M730 570 H900"/></g>
+          <path d="M540 850 C460 760 350 900 540 1040 C730 900 620 760 540 850 Z" fill="#D8A928" class="heart"/>
+        </svg>
+      </div>
+      <div id="s6" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#F7F1E3"/><rect x="60" y="170" width="960" height="1040" rx="44" fill="#E7D7B8"/>
+          <use href="#mother" x="40" y="570" width="330" height="540" class="char mother"/><use href="#boy" x="390" y="650" width="330" height="550" class="char boy"/><use href="#girl" x="760" y="700" width="280" height="470" class="char girl"/>
+          <path class="heart" d="M540 420 C460 330 350 470 540 610 C730 470 620 330 540 420 Z" fill="#D8A928"/>
+          <path d="M350 1290 H730" stroke="#123F35" stroke-width="18" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="s7" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#123F35"/><circle cx="540" cy="650" r="400" fill="#2F6B57"/>
+          <use href="#mother" x="330" y="420" width="420" height="680" class="char mother"/>
+          <g class="shards"><path d="M250 1220 L190 1320 L280 1280 Z" fill="#D8A928"/><path d="M800 1220 L870 1320 L770 1280 Z" fill="#D8A928"/><path d="M500 1260 L450 1360 L550 1310 Z" fill="#FFF7E6"/></g>
+          <path class="heart" d="M540 900 C430 780 300 950 540 1130 C780 950 650 780 540 900 Z" fill="#D8A928" class="soft-shadow"/>
+          <path d="M350 1370 Q540 1280 730 1370" stroke="#FFF7E6" stroke-width="16" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="s8" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#F7F1E3"/><rect x="60" y="170" width="960" height="1040" rx="44" fill="#E7D7B8"/>
+          <use href="#girl" x="350" y="520" width="390" height="650" class="char girl"/>
+          <rect x="300" y="1240" width="480" height="260" rx="35" fill="#7A2944"/><path d="M300 1300 H780" stroke="#D8A928" stroke-width="18"/>
+          <g class="shards"><path class="shard" d="M220 1050 L160 1150 L250 1110 Z" fill="#2F6B57"/><path class="shard" d="M800 1050 L870 1150 L770 1110 Z" fill="#D8A928"/><path class="shard" d="M500 1080 L450 1180 L550 1130 Z" fill="#2F6B57"/></g>
+          <circle cx="540" cy="400" r="100" fill="#D8A928" opacity=".35"/>
+        </svg>
+      </div>
+      <div id="s9" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#123F35"/><circle class="ring" cx="540" cy="900" r="360" fill="none" stroke="#D8A928" stroke-width="22" stroke-dasharray="40 30"/>
+          <circle cx="540" cy="900" r="250" fill="#2F6B57"/><path d="M540 700 C400 540 250 760 540 1040 C830 760 680 540 540 700 Z" fill="#D8A928" class="heart"/>
+          <path d="M300 1320 H780" stroke="#FFF7E6" stroke-width="16" stroke-linecap="round" opacity=".5"/>
+        </svg>
+      </div>
+      <div id="s10" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#F7F1E3"/><rect width="1080" height="900" fill="#BEE3F0"/><circle cx="820" cy="330" r="150" fill="#D8A928"/>
+          <g class="cloud" fill="#FFF7E6"><ellipse cx="250" cy="330" rx="180" ry="70"/><ellipse cx="400" cy="300" rx="130" ry="85"/></g>
+          <path d="M0 900 L1080 900 L1080 1920 L0 1920 Z" fill="#E7D7B8"/><path d="M0 900 H1080" stroke="#7A2944" stroke-width="30"/>
+          <use href="#boy" x="170" y="850" width="300" height="500" class="char boy"/><use href="#girl" x="620" y="880" width="280" height="470" class="char girl"/>
+          <path d="M250 650 Q300 600 350 650 M700 600 Q750 550 800 600" stroke="#123F35" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="s11" class="scene">
+        <svg class="art" viewBox="0 0 1080 1920">
+          <rect width="1080" height="1920" fill="#123F35"/><circle cx="540" cy="600" r="420" fill="#2F6B57"/>
+          <path d="M540 250 C400 100 250 300 540 520 C830 300 680 100 540 250 Z" fill="#D8A928" class="heart"/>
+          <g class="choice"><rect x="130" y="780" width="820" height="170" rx="40" fill="#FFF7E6"/><circle cx="240" cy="865" r="55" fill="#D8A928"/><path d="M210 865 L235 890 L275 835" stroke="#123F35" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="choice"><rect x="130" y="1000" width="820" height="170" rx="40" fill="#FFF7E6"/><circle cx="240" cy="1085" r="55" fill="#7A2944"/><path d="M215 1085 H265" stroke="#FFF7E6" stroke-width="16" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+      <div id="cap1" class="caption">বিকেলে খেলতে গিয়ে রিয়াদের বল লেগে কাঁচের ফুলদানি ভেঙে গেল।</div>
+      <div id="cap2" class="caption">মাইশা ভয় আর আতঙ্কে কেঁপে উঠে পিছিয়ে গেল।</div>
+      <div id="cap3" class="caption">আর রিয়াদ মিথ্যা বলার অজুহাত খুঁজতে লাগল।</div>
+      <div id="cap4" class="caption">ঠিক তখনই তাদের স্কুলে শেখানো শিক্ষকদের সেই কথা মনে পড়ে।</div>
+      <div id="cap5" class="caption">যেখানে নবীজি সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের উদাহরণ টেনে বলা</div>
+      <div id="cap6" class="caption">হয়েছিল, "কঠিন সত্যেও সাহস ও ক্ষমার আলো লুকিয়ে থাকে।"</div>
+      <div id="cap7" class="caption">রিয়াদ দেরি না করে মা-বাবার সামনে দাঁড়িয়ে সত্য বলল এবং ক্ষমা চাইল।</div>
+      <div id="cap8" class="caption">মা হেসে বললেন, "ভাঙা কাঁচ জোড়া লাগে না।</div>
+      <div id="cap9" class="caption">কিন্তু ভাঙা বিশ্বাস সত্য দিয়ে জোড়া লাগে।"</div>
+      <div id="cap10" class="caption">মাইশাও টুকরোগুলো গুছিয়ে নিল।</div>
+      <div id="cap11" class="caption hero">পর্দায় ভেসে ওঠে সত্যই সাহস।</div>
+      <div id="cap12" class="caption">সন্ধ্যায় ছাদের বাতাসে নেমে আসে শান্তি।</div>
+      <div id="cap13" class="caption question">আপনি কি এমন পরিস্থিতিতে সত্য বলার সাহস দেখাবেন?</div>
+      <div id="cap14" class="caption question">নাকি চুপ থাকবেন?</div>
+      <audio id="voice" class="clip" src="assets/audio/voice.mp3" data-start="0" data-duration="44.382" data-track-index="7" data-volume="1"></audio>
+      <audio id="sfx-1" class="clip" src="assets/sfx/glass.mp3" data-start="2" data-duration="0.9" data-track-index="4" data-volume="0.8"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.36" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.44" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.12" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-6" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.24" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-7" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.98" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-8" class="clip" src="assets/sfx/whoosh.mp3" data-start="26.36" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-9" class="clip" src="assets/sfx/whoosh.mp3" data-start="32.46" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-10" class="clip" src="assets/sfx/whoosh.mp3" data-start="34.48" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-11" class="clip" src="assets/sfx/whoosh.mp3" data-start="37.3" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-12" class="clip" src="assets/sfx/whoosh.mp3" data-start="40.18" data-duration="0.65" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-13" class="clip" src="assets/sfx/pop.mp3" data-start="0.12" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-14" class="clip" src="assets/sfx/pop.mp3" data-start="4.36" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-15" class="clip" src="assets/sfx/pop.mp3" data-start="7.44" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-16" class="clip" src="assets/sfx/pop.mp3" data-start="10.12" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-17" class="clip" src="assets/sfx/pop.mp3" data-start="14.24" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-18" class="clip" src="assets/sfx/pop.mp3" data-start="17.24" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-19" class="clip" src="assets/sfx/pop.mp3" data-start="21.98" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-20" class="clip" src="assets/sfx/pop.mp3" data-start="26.36" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-21" class="clip" src="assets/sfx/pop.mp3" data-start="29.38" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-22" class="clip" src="assets/sfx/pop.mp3" data-start="32.46" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-23" class="clip" src="assets/sfx/pop.mp3" data-start="34.48" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-24" class="clip" src="assets/sfx/pop.mp3" data-start="37.3" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-25" class="clip" src="assets/sfx/pop.mp3" data-start="40.18" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-26" class="clip" src="assets/sfx/pop.mp3" data-start="43.28" data-duration="0.22" data-track-index="5" data-volume="0.45"></audio>
+    </div>
+    <script>
+      gsap.set('#s1 .shards',{autoAlpha:0});
+      gsap.set('#s3 .dot',{autoAlpha:0});
+      const tl=gsap.timeline({paused:true});
+      const ranges=[['#s1',0,4.36],['#s2',4.36,7.44],['#s3',7.44,10.12],['#s4',10.12,14.24],['#s5',14.24,21.98],['#s6',21.98,26.36],['#s7',26.36,32.46],['#s8',32.46,34.48],['#s9',34.48,37.3],['#s10',37.3,40.18],['#s11',40.18,44.382]];
+      ranges.forEach(([id,start,end])=>{tl.set(id,{autoAlpha:1},start);tl.set(id,{autoAlpha:0},end);tl.fromTo(id+' .art',{scale:1.035},{scale:1,duration:end-start,ease:'none'},start);});
+      const caps=[['#cap1',0.12,4.3],['#cap2',4.36,7.4],['#cap3',7.44,10.08],['#cap4',10.12,13.68],['#cap5',14.24,17.18],['#cap6',17.24,21.18],['#cap7',21.98,26.28],['#cap8',26.36,29.34],['#cap9',29.38,31.78],['#cap10',32.46,34.44],['#cap11',34.48,36.72],['#cap12',37.3,39.46],['#cap13',40.18,42.9],['#cap14',43.28,44.1]];
+      caps.forEach(([id,start,end])=>{tl.set(id,{autoAlpha:1,scale:0.92},start);tl.to(id,{scale:1,duration:0.28,ease:'back.out(1.7)'},start);tl.set(id,{autoAlpha:0},end);});
+tl.fromTo('#s1 .ball',{x:0,y:0,rotation:0},{x:430,y:300,rotation:540,duration:1.8,ease:'power1.in'},0.2);tl.set('#s1 .vase',{autoAlpha:0},2);tl.set('#s1 .shards',{autoAlpha:1},2);tl.fromTo('#s1 .shards',{scale:0.4,rotation:-20},{scale:1,rotation:0,duration:0.45,ease:'back.out(1.8)'},2);
+      tl.fromTo('#s2 .girl',{x:0},{x:-18,duration:0.1,repeat:5,yoyo:true},4.5);tl.fromTo('#s2 .fear-lines',{autoAlpha:0},{autoAlpha:1,duration:0.3},4.6);
+tl.to('#s3 .dot',{autoAlpha:1,duration:0.25,stagger:0.18},7.8);tl.fromTo('#s3 .boy',{rotation:-4},{rotation:4,duration:0.5,yoyo:true,repeat:3},7.7);
+      tl.fromTo('#s4 .book',{y:80,autoAlpha:0},{y:0,autoAlpha:1,duration:0.5,ease:'back.out(1.5)'},10.4);tl.fromTo('#s4 .ray',{autoAlpha:0},{autoAlpha:1,duration:0.5},11.2);
+      tl.fromTo('#s5 .book',{scale:0.7,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.6,ease:'back.out(1.5)'},14.5);tl.fromTo('#s5 .rays',{autoAlpha:0,rotation:-10},{autoAlpha:1,rotation:0,duration:0.7},15.2);tl.fromTo('#s5 .heart',{scale:0.5,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.6,ease:'back.out(2)'},17.4);
+      tl.fromTo('#s6 .boy',{x:-100},{x:0,duration:0.7,ease:'power2.out'},22.1);tl.fromTo('#s6 .heart',{scale:0.5,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.5,ease:'back.out(2)'},23.2);
+      tl.fromTo('#s7 .heart',{scale:0.5,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.6,ease:'back.out(2)'},27);tl.to('#s7 .heart',{scale:1.12,duration:0.35,yoyo:true,repeat:3},28.2);tl.to('#s7 .shards',{y:-35,duration:0.6,stagger:0.12},29.5);
+      tl.to('#s8 .shard',{x:0,y:180,duration:0.55,stagger:0.12,ease:'power2.in'},32.7);tl.fromTo('#s8 .girl',{rotation:-5},{rotation:5,duration:0.35,yoyo:true,repeat:3},32.6);
+      tl.to('#s9 .ring',{opacity:0.45,duration:1.4,yoyo:true,repeat:1},34.48);tl.fromTo('#s9 .heart',{scale:0.6},{scale:1,duration:0.6,ease:'back.out(2)'},34.6);
+      tl.to('#s10 .cloud',{x:100,duration:2.8,ease:'none'},37.3);tl.fromTo('#s10 .char',{y:35},{y:0,duration:0.7,stagger:0.15,ease:'back.out(1.4)'},37.5);
+      tl.fromTo('#s11 .choice',{scale:0.75,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.4,stagger:0.25,ease:'back.out(1.7)'},40.4);tl.fromTo('#s11 .heart',{scale:0.6},{scale:1,duration:0.6,ease:'back.out(2)'},40.3);
+      window.__timelines['main']=tl;
+    </script>
+  </body>
+</html>
