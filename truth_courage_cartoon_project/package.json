@@ -1,0 +1,13 @@
+{
+  "name": "truth-courage-cartoon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.49 check",
+    "render": "npx --yes hyperframes@0.10.49 render"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0"
+  }
+}
