@@ -114,19 +114,8 @@
       #s7 .question { display: none; }
       #s8 .yes { top: 320px !important; }
       #s8 .check { top: 650px !important; }
-      .ref-person { width: 220px !important; height: 420px !important; }
-      .ref-person img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 2; }
-      .ref-person .ref-leg { position: absolute; top: 390px; width: 44px; height: 120px; border: 5px solid #252525; border-radius: 25px; background: #314b68; transform-origin: 50% 8%; z-index: 1; }
-      .ref-person.chief .ref-leg { background: #5a3b32; }
-      .ref-person .ref-leg-left { left: 55px; }
-      .ref-person .ref-leg-right { right: 55px; }
-      .ref-person .ref-leg::after { content: ""; position: absolute; left: -10px; bottom: -14px; width: 70px; height: 32px; border: 5px solid #252525; border-radius: 35px; background: #302b28; }
-      .ref-person .talk-mouth { position: absolute; z-index: 4; width: 28px; height: 9px; border-radius: 50%; background: #8e3f3f; transform-origin: 50% 50%; }
-      .ref-person.traveler .talk-mouth { left: 100px; top: 120px; }
-      .ref-person.chief .talk-mouth { left: 100px; top: 140px; }
-      .person.seated .ref-leg-left { transform: rotate(68deg); }
-      .person.seated .ref-leg-right { transform: rotate(102deg); }
       .mg-card { inset: auto; z-index: 30; width: max-content; max-width: 520px; padding: 24px 30px; border: 5px solid #252525; border-radius: 28px; background: #fff; box-shadow: 12px 12px 0 rgba(0,0,0,.18); }
+      .mg-icon { width: 64px; height: 64px; margin-bottom: 12px; }
       .mg-title { color: #252525; font-size: 60px; font-weight: 900; line-height: 1.25; }
       .mg-chip { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 999px; background: #f6c84c; color: #252525; font-size: 30px; font-weight: 800; }
       .mg-underline { width: 100%; height: 10px; margin-top: 14px; border-radius: 10px; background: #42b96b; transform-origin: 0 50%; }
@@ -211,13 +200,13 @@
         <div class="confetti" style="left:820px;top:1120px;background:#75b9be"></div>
       </section>
 
-      <div id="mg1" class="clip mg-card" data-start="0" data-duration="5.04" data-track-index="20"><div class="mg-title">তপ্ত মরুভূমি</div><div class="mg-underline"></div></div>
-      <div id="mg2" class="clip mg-card" data-start="5.04" data-duration="5.84" data-track-index="20"><div class="mg-title">পানি নেই!</div><div class="mg-chip">কাফেলা আসছে →</div></div>
-      <div id="mg3" class="clip mg-card" data-start="10.88" data-duration="4.84" data-track-index="20"><div class="mg-title">খাবার + পানি</div><div class="mg-chip">উপহার</div></div>
-      <div id="mg4" class="clip mg-card" data-start="15.72" data-duration="4.551" data-track-index="20"><div class="mg-title">কেন দিচ্ছেন?</div><div class="mg-chip">অচেনা একজনকে</div></div>
-      <div id="mg5" class="clip mg-card" data-start="20.271" data-duration="4.220" data-track-index="20"><div class="mg-title">দিলে কমে না,<br>বাড়ে!</div><div class="mg-chip">আল্লাহর নেয়ামত</div></div>
-      <div id="mg6" class="clip mg-card" data-start="24.491" data-duration="5.14" data-track-index="20"><div class="mg-title">নতুন আশা</div><div class="mg-underline"></div></div>
-      <div id="mg7" class="clip mg-card" data-start="29.631" data-duration="1.98" data-track-index="20"><div class="mg-title">একমত?</div></div>
+      <div id="mg1" class="clip mg-card" data-start="0" data-duration="5.04" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="#f6c84c"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M18 46l-6 6" stroke="#252525" stroke-width="4" stroke-linecap="round"/></svg><div class="mg-title">তপ্ত মরুভূমি</div><div class="mg-underline"></div></div>
+      <div id="mg2" class="clip mg-card" data-start="5.04" data-duration="5.84" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><path d="M32 6S14 28 14 40a18 18 0 0 0 36 0C50 28 32 6 32 6Z" fill="#75b9be" stroke="#252525" stroke-width="4"/></svg><div class="mg-title">পানি নেই!</div><div class="mg-chip">কাফেলা আসছে →</div></div>
+      <div id="mg3" class="clip mg-card" data-start="10.88" data-duration="4.84" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><rect x="10" y="24" width="44" height="34" rx="6" fill="#ef6a67" stroke="#252525" stroke-width="4"/><path d="M32 24v34M10 36h44M32 24c-12 0-18-6-14-12 6-6 14 12 14 12Zm0 0c12 0 18-6 14-12-6-6-14 12-14 12Z" fill="none" stroke="#252525" stroke-width="4"/></svg><div class="mg-title">খাবার + পানি</div><div class="mg-chip">উপহার</div></div>
+      <div id="mg4" class="clip mg-card" data-start="15.72" data-duration="4.551" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#f6c84c" stroke="#252525" stroke-width="4"/><text x="32" y="45" text-anchor="middle" font-size="38" font-weight="900" fill="#252525">?</text></svg><div class="mg-title">কেন দিচ্ছেন?</div><div class="mg-chip">অচেনা একজনকে</div></div>
+      <div id="mg5" class="clip mg-card" data-start="20.271" data-duration="4.220" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><path d="M32 56S8 42 8 24a12 12 0 0 1 24-6 12 12 0 0 1 24 6c0 18-24 32-24 32Z" fill="#ef6a67" stroke="#252525" stroke-width="4"/></svg><div class="mg-title">দিলে কমে না,<br>বাড়ে!</div><div class="mg-chip">আল্লাহর নেয়ামত</div></div>
+      <div id="mg6" class="clip mg-card" data-start="24.491" data-duration="5.14" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><path d="M32 56V30M32 36C18 36 10 28 10 16c14 0 22 8 22 20Zm0-8c14 0 22-8 22-20-14 0-22 8-22 20Z" fill="#48a85c" stroke="#252525" stroke-width="4" stroke-linejoin="round"/></svg><div class="mg-title">নতুন আশা</div><div class="mg-underline"></div></div>
+      <div id="mg7" class="clip mg-card" data-start="29.631" data-duration="1.98" data-track-index="20"><svg class="mg-icon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#42b96b" stroke="#252525" stroke-width="4"/><path d="m18 32 10 10 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="mg-title">একমত?</div></div>
 
       <div id="cap1" class="clip caption" data-start="0.040" data-duration="4.400" data-track-index="10">তপ্ত মরুভূমির বুকে এক ক্লান্ত<br>মুসাফির খেজুর গাছের ছায়ায় বসেছিল।</div>
       <div id="cap2" class="clip caption" data-start="5.040" data-duration="5.260" data-track-index="10">তার কাছে পানি বা খাবার কিছুই ছিল না।<br>ঠিক তখনই সেখান দিয়ে যাচ্ছিল এক কাফেলা।</div>
@@ -230,14 +219,17 @@
     </div>
 
     <script>
+      const personMarkup = `
+        <div class="head"><div class="hair"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="mouth"></div></div>
+        <div class="torso"><div class="collar"></div></div>
+        <div class="arm arm-left"><div class="hand"></div></div>
+        <div class="arm arm-right"><div class="hand"></div></div>
+        <div class="leg leg-left"><div class="shoe"></div></div>
+        <div class="leg leg-right"><div class="shoe"></div></div>`;
       const palmMarkup = `<div class="trunk"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="date"></div><div class="date"></div>`;
       const camelMarkup = `<div class="body"></div><div class="hump"></div><div class="neck"></div><div class="head"></div><div class="leg"></div><div class="leg"></div><div class="leg"></div><div class="leg"></div>`;
       const backdropMarkup = `<div class="sky"></div><div class="sun"></div><div class="dune dune-back"></div><div class="dune dune-front"></div><div class="sand-lines"></div>`;
-      document.querySelectorAll(".person").forEach((el) => {
-        const chief = el.classList.contains("chief");
-        el.classList.add("ref-person");
-        el.innerHTML = `<img src="${chief ? "assets/chief-final.png" : "assets/traveler-clean.png"}" alt="" /><span class="ref-leg ref-leg-left"></span><span class="ref-leg ref-leg-right"></span><span class="talk-mouth"></span>`;
-      });
+      document.querySelectorAll(".person").forEach((el) => { el.innerHTML = personMarkup; });
       document.querySelectorAll(".palm").forEach((el) => { el.innerHTML = palmMarkup; });
       document.querySelectorAll(".camel").forEach((el) => { el.innerHTML = camelMarkup; });
       document.querySelectorAll(".scene").forEach((el) => { el.insertAdjacentHTML("afterbegin", backdropMarkup); });
@@ -259,19 +251,29 @@
       tl.fromTo("#mg6", { scale: .6, rotation: 5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, 24.7);
       tl.fromTo("#mg6 .mg-underline", { scaleX: 0 }, { scaleX: 1, duration: .6 }, 25.2);
       tl.fromTo("#mg7", { scale: .6, rotation: -5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .4, ease: "back.out(2)" }, 29.75);
-      tl.to("#s2 .ref-leg-left", { rotation: 18, duration: .28, yoyo: true, repeat: 15 }, 5.2);
-      tl.to("#s2 .ref-leg-right", { rotation: -18, duration: .28, yoyo: true, repeat: 15 }, 5.2);
-      tl.to("#s3 .ref-leg-left", { rotation: 14, duration: .32, yoyo: true, repeat: 9 }, 11.0);
-      tl.to("#s3 .ref-leg-right", { rotation: -14, duration: .32, yoyo: true, repeat: 9 }, 11.0);
-      tl.to("#s6 .ref-leg-left", { rotation: 16, duration: .3, yoyo: true, repeat: 11 }, 24.7);
-      tl.to("#s6 .ref-leg-right", { rotation: -16, duration: .3, yoyo: true, repeat: 11 }, 24.7);
-      tl.to("#s4 .traveler .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 15 }, 16.0);
-      tl.to("#s5 .chief .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 15 }, 20.5);
-      tl.to("#s7 .traveler .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 7 }, 29.8);
-      tl.to("#s7 .chief .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 7 }, 29.8);
-      tl.to("#s2 .ref-person", { y: -10, duration: .3, yoyo: true, repeat: 15 }, 5.2);
-      tl.to("#s3 .ref-person", { y: -8, duration: .32, yoyo: true, repeat: 9 }, 11.0);
-      tl.to("#s6 .ref-person", { rotation: 2, duration: .4, yoyo: true, repeat: 7 }, 24.7);
+      tl.to("#s2 .leg-left", { rotation: 18, duration: .28, yoyo: true, repeat: 15 }, 5.2);
+      tl.to("#s2 .leg-right", { rotation: -18, duration: .28, yoyo: true, repeat: 15 }, 5.2);
+      tl.to("#s3 .leg-left", { rotation: 14, duration: .32, yoyo: true, repeat: 9 }, 11.0);
+      tl.to("#s3 .leg-right", { rotation: -14, duration: .32, yoyo: true, repeat: 9 }, 11.0);
+      tl.to("#s6 .leg-left", { rotation: 16, duration: .3, yoyo: true, repeat: 11 }, 24.7);
+      tl.to("#s6 .leg-right", { rotation: -16, duration: .3, yoyo: true, repeat: 11 }, 24.7);
+      tl.to("#s4 .traveler .mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 15 }, 16.0);
+      tl.to("#s5 .chief .mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 15 }, 20.5);
+      tl.to("#s7 .traveler .mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 7 }, 29.8);
+      tl.to("#s7 .chief .mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 7 }, 29.8);
+      tl.to("#s2 .traveler", { y: -10, duration: .3, yoyo: true, repeat: 15 }, 5.2);
+      tl.to("#s3 .person", { y: -8, duration: .32, yoyo: true, repeat: 9 }, 11.0);
+      tl.to("#s6 .traveler", { rotation: 2, duration: .4, yoyo: true, repeat: 7 }, 24.7);
+      tl.to("#s2 .traveler .head", { rotation: 10, duration: .5, yoyo: true, repeat: 3 }, 6.2);
+      tl.to("#s3 .chief .arm-left", { rotation: 48, duration: .7 }, 11.8);
+      tl.fromTo("#s3 .traveler .arm-right", { rotation: 0 }, { rotation: 58, duration: .7 }, 11.8);
+      tl.to("#s4 .traveler .arm-right", { rotation: -75, duration: .5, yoyo: true, repeat: 3 }, 16.1);
+      tl.to("#s4 .traveler .head", { rotation: -10, duration: .35, yoyo: true, repeat: 5 }, 16.4);
+      tl.to("#s5 .chief .arm-right", { rotation: -28, duration: .6, yoyo: true, repeat: 5 }, 20.7);
+      tl.to("#s6 .traveler .arm-left", { rotation: 35, duration: .6, yoyo: true, repeat: 3 }, 26.2);
+      tl.to("#s6 .traveler .mouth", { scaleX: 1.5, scaleY: 1.8, duration: .5, yoyo: true, repeat: 3 }, 26.4);
+      tl.to("#s7 .traveler .head", { rotation: 12, duration: .35, yoyo: true, repeat: 3 }, 29.8);
+      tl.to("#s7 .chief .head", { rotation: -12, duration: .35, yoyo: true, repeat: 3 }, 29.8);
 
       tl.fromTo("#s1 .person", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, .1);
       tl.fromTo("#s1 .palm", { rotation: -4 }, { rotation: 4, duration: 1.4, yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, 0);
