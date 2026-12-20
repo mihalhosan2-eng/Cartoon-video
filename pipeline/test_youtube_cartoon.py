@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from youtube_cartoon import SCENES, VIDEO_CONFIG, parse_srt, validate_scenes
+from youtube_cartoon import SCENES, VIDEO_CONFIG, parse_srt, validate_scenes, write_srt
 
 
 class SceneValidationTests(unittest.TestCase):
@@ -24,6 +24,11 @@ class SceneValidationTests(unittest.TestCase):
         scenes[0]["duration_sec"] = 0
         with self.assertRaises(ValueError):
             validate_scenes(scenes)
+
+    def test_scene_assets_exist(self):
+        assets = Path(__file__).parent / "assets"
+        for item in SCENES:
+            self.assertTrue((assets / item["image_file"]).is_file(), item["image_file"])
 
 
 class SubtitleParsingTests(unittest.TestCase):
@@ -64,6 +69,13 @@ Invalid timing
         self.assertEqual(len(cues), 98)
         self.assertNotIn("Scriptivox", cues[0].text)
         self.assertLess(cues[-1].end, VIDEO_CONFIG["target_duration_seconds"])
+
+    def test_write_srt_roundtrip(self):
+        cues = parse_srt(Path(__file__).parent / "assets" / "voiceover.srt")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "roundtrip.srt"
+            write_srt(path, cues)
+            self.assertEqual(parse_srt(path), cues)
 
 
 if __name__ == "__main__":

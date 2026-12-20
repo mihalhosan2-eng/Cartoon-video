@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
+import subprocess
+import tempfile
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
@@ -14,7 +17,7 @@ VIDEO_CONFIG = {
     "height": 1080,
     "aspect_ratio": "16:9",
     "fps": 30,
-    "target_duration_seconds": 300,
+    "target_duration_seconds": 165,
     "background_audio": None,
     "external_audio_path": "assets/voiceover.mp3",
     "subtitle_path": "assets/voiceover.srt",
@@ -29,7 +32,7 @@ SCENES = [
     {
         "scene": 1,
         "start_sec": 0,
-        "duration_sec": 60,
+        "duration_sec": 48,
         "image_file": "scene_01_mahalla_ball.png",
         "motion": "slow_zoom_in",
         "visual_prompt": (
@@ -40,8 +43,8 @@ SCENES = [
     },
     {
         "scene": 2,
-        "start_sec": 60,
-        "duration_sec": 90,
+        "start_sec": 48,
+        "duration_sec": 45,
         "image_file": "scene_02_grocery_wallet.png",
         "motion": "slow_pan_right",
         "visual_prompt": (
@@ -52,8 +55,8 @@ SCENES = [
     },
     {
         "scene": 3,
-        "start_sec": 150,
-        "duration_sec": 75,
+        "start_sec": 93,
+        "duration_sec": 22,
         "image_file": "scene_03_dastarkhwan_evening.png",
         "motion": "gentle_float",
         "visual_prompt": (
@@ -64,8 +67,8 @@ SCENES = [
     },
     {
         "scene": 4,
-        "start_sec": 225,
-        "duration_sec": 75,
+        "start_sec": 115,
+        "duration_sec": 50,
         "image_file": "scene_04_night_window.png",
         "motion": "slow_zoom_out",
         "visual_prompt": (
@@ -144,6 +147,77 @@ def parse_srt(path: str | Path) -> list[SubtitleCue]:
     if not cues:
         raise ValueError(f"No subtitle cues found in {path}")
     return cues
+
+
+def _format_srt_timestamp(seconds: float) -> str:
+    total_milliseconds = int(round(seconds * 1000))
+    hours, remainder = divmod(total_milliseconds, 3600000)
+    minutes, remainder = divmod(remainder, 60000)
+    secs, milliseconds = divmod(remainder, 1000)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d},{milliseconds:03d}"
+
+
+def write_srt(path: str | Path, cues: list[SubtitleCue]) -> None:
+    blocks = []
+    for index, cue in enumerate(cues, start=1):
+        blocks.append(
+            f"{index}\n{_format_srt_timestamp(cue.start)} --> "
+            f"{_format_srt_timestamp(cue.end)}\n{cue.text}"
+        )
+    Path(path).write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+
+
+def _ffmpeg_executable() -> str:
+    executable = shutil.which("ffmpeg")
+    if executable:
+        return executable
+    try:
+        import imageio_ffmpeg
+    except ImportError as exc:
+        raise RuntimeError("FFmpeg is required to burn SRT subtitles") from exc
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def _burn_srt_subtitles(
+    base_path: Path, subtitles_path: Path, output_path: Path, duration: int
+) -> None:
+    cues = parse_srt(subtitles_path)
+    with tempfile.TemporaryDirectory() as tmp:
+        cleaned_path = Path(tmp) / "subtitles.srt"
+        write_srt(cleaned_path, cues)
+        fonts_dir = Path(__file__).parent / "assets" / "fonts"
+        subtitle_filter = f"subtitles=filename='{cleaned_path}'"
+        if fonts_dir.is_dir():
+            subtitle_filter += f":fontsdir='{fonts_dir}'"
+        style = (
+            "FontName=Noto Sans Bengali,FontSize=20,"
+            "PrimaryColour=&H00FFFFFF,BackColour=&H80000000,"
+            "OutlineColour=&H00000000,BorderStyle=3,Outline=1,Shadow=0,"
+            "Alignment=2,MarginV=12"
+        )
+        subtitle_filter += f":force_style='{style}'"
+        command = [
+            _ffmpeg_executable(),
+            "-y",
+            "-i",
+            str(base_path),
+            "-vf",
+            subtitle_filter,
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "23",
+            "-c:a",
+            "copy",
+            "-movflags",
+            "+faststart",
+            "-t",
+            str(duration),
+            str(output_path),
+        ]
+        subprocess.run(command, check=True)
 
 
 def _load_moviepy() -> SimpleNamespace:
@@ -250,7 +324,7 @@ def build_youtube_video(
     if audio_file is not None and not audio_file.is_file():
         raise FileNotFoundError(f"Audio file not found: {audio_file}")
 
-    subtitle_cues = []
+    subtitle_file = None
     if caption_mode == "srt":
         if subtitles_path is None:
             subtitle_file = _configured_asset_path(VIDEO_CONFIG["subtitle_path"])
@@ -260,7 +334,7 @@ def build_youtube_video(
             raise ValueError("SRT caption mode requires a subtitle file")
         if not subtitle_file.is_file():
             raise FileNotFoundError(f"Subtitle file not found: {subtitle_file}")
-        subtitle_cues = parse_srt(subtitle_file)
+        parse_srt(subtitle_file)
 
     moviepy = _load_moviepy()
     assets_path = Path(assets_dir) if assets_dir else Path(__file__).parent / "assets"
@@ -295,38 +369,33 @@ def build_youtube_video(
         clips.append(scene_clip)
 
     final_video = moviepy.concatenate_videoclips(clips, method="compose").without_audio()
-    subtitle_clips = []
-    for cue in subtitle_cues:
-        end = min(cue.end, total_duration)
-        if cue.start >= end:
-            continue
-        try:
-            caption = _make_caption(
-                moviepy.TextClip, cue.text, end - cue.start, start=cue.start
-            )
-        except Exception as exc:
-            warnings.warn(f"Subtitle skipped at {cue.start:.3f}s: {exc}")
-        else:
-            subtitle_clips.append(caption)
-
-    if subtitle_clips:
-        final_video = moviepy.CompositeVideoClip(
-            [final_video, *subtitle_clips], size=(width, height)
-        )
-
     has_audio = audio_file is not None
     if audio_file is not None:
         final_video = _set_audio(final_video, moviepy.AudioFileClip(str(audio_file)))
 
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    final_video.write_videofile(
-        str(output),
-        fps=VIDEO_CONFIG["fps"],
-        codec="libx264",
-        audio_codec="aac" if has_audio else None,
-        audio=has_audio,
-    )
+    if caption_mode == "srt":
+        with tempfile.TemporaryDirectory() as tmp:
+            base_path = Path(tmp) / "base.mp4"
+            final_video.write_videofile(
+                str(base_path),
+                fps=VIDEO_CONFIG["fps"],
+                codec="libx264",
+                audio_codec="aac" if has_audio else None,
+                audio=has_audio,
+                ffmpeg_params=["-preset", "veryfast", "-crf", "18"],
+            )
+            _burn_srt_subtitles(base_path, subtitle_file, output, total_duration)
+    else:
+        final_video.write_videofile(
+            str(output),
+            fps=VIDEO_CONFIG["fps"],
+            codec="libx264",
+            audio_codec="aac" if has_audio else None,
+            audio=has_audio,
+            ffmpeg_params=["-preset", "veryfast", "-crf", "23"],
+        )
     return output
 
 

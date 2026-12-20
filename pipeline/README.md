@@ -1,6 +1,8 @@
 # YouTube cartoon pipeline
 
-Builds a 1920x1080, 30 fps video from four scene images. No background music is generated. The included MP3 voiceover and SRT subtitles are attached by default.
+Builds a 1920x1080, 30 fps, 2:45 video from four scene images. No background music is generated. The included MP3 voiceover and SRT subtitles are attached by default.
+
+A rendered copy is included at `pipeline/output/youtube_cartoon_1080p.mp4`.
 
 ## Setup
 
@@ -8,7 +10,7 @@ Builds a 1920x1080, 30 fps video from four scene images. No background music is 
 python3 -m pip install -r pipeline/requirements.txt
 ```
 
-FFmpeg must be available. MoviePy 1.x caption rendering also requires ImageMagick and a font with Bengali glyph support.
+FFmpeg with libass support is required to burn SRT subtitles. The Noto Sans Bengali font and its OFL license are included in `pipeline/assets/`. MoviePy 1.x scene-caption mode also requires ImageMagick and a font with Bengali glyph support.
 
 ## Assets
 
@@ -20,13 +22,15 @@ Place these files in `pipeline/assets/`:
 - `scene_04_night_window.png`
 - `voiceover.mp3` (included)
 - `voiceover.srt` (included)
+- `fonts/NotoSansBengali.ttf` (included)
+- `NotoSansBengali-OFL.txt` (included)
 
-Each scene should be 16:9. Missing images produce a solid-color fallback with a warning. The transcription-service advertisement in the first SRT cue is removed automatically.
+Each scene should be 16:9. Missing images produce a solid-color fallback with a warning. Scene cuts are aligned to the voiceover at 0, 48, 93 and 115 seconds. The transcription-service advertisement is removed from subtitles automatically.
 
 ## Render
 
 ```bash
-python3 pipeline/youtube_cartoon.py --output youtube_cartoon_1080p_no_bgm.mp4
+python3 pipeline/youtube_cartoon.py --output pipeline/output/youtube_cartoon_1080p.mp4
 ```
 
 Use a different voiceover or SRT file:
