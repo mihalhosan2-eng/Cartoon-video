@@ -100,7 +100,7 @@
       #s1 .basket { top: 850px !important; }
       #s2 .person { top: 450px !important; }
       #s2 .canteen { top: 790px !important; }
-      #s2 .camel { top: 350px !important; }
+      #s2 .camel { top: 520px !important; }
       #s3 .person { top: 450px !important; }
       #s3 .gift { top: 680px !important; }
       #s4 .person { top: 450px !important; }
@@ -111,7 +111,7 @@
       #s6 .plant { top: 650px !important; }
       #s6 .rays { top: 300px !important; }
       #s7 .person { top: 480px !important; }
-      #s7 .question { top: 320px !important; }
+      #s7 .question { display: none; }
       #s8 .yes { top: 320px !important; }
       #s8 .check { top: 650px !important; }
       .ref-person { width: 220px !important; height: 420px !important; }
@@ -121,10 +121,22 @@
       .ref-person .ref-leg-left { left: 55px; }
       .ref-person .ref-leg-right { right: 55px; }
       .ref-person .ref-leg::after { content: ""; position: absolute; left: -10px; bottom: -14px; width: 70px; height: 32px; border: 5px solid #252525; border-radius: 35px; background: #302b28; }
+      .ref-person .talk-mouth { position: absolute; z-index: 4; width: 28px; height: 9px; border-radius: 50%; background: #8e3f3f; transform-origin: 50% 50%; }
+      .ref-person.traveler .talk-mouth { left: 100px; top: 120px; }
+      .ref-person.chief .talk-mouth { left: 100px; top: 140px; }
       .person.seated .ref-leg-left { transform: rotate(68deg); }
       .person.seated .ref-leg-right { transform: rotate(102deg); }
-      .ref-motion { inset: 300px auto auto 330px; width: 420px; height: 720px; z-index: 40; filter: drop-shadow(0 22px 28px rgba(0,0,0,.28)); }
-      .ref-motion img { width: 100%; height: 100%; object-fit: contain; }
+      .mg-card { inset: auto; z-index: 30; width: max-content; max-width: 520px; padding: 24px 30px; border: 5px solid #252525; border-radius: 28px; background: #fff; box-shadow: 12px 12px 0 rgba(0,0,0,.18); }
+      .mg-title { color: #252525; font-size: 60px; font-weight: 900; line-height: 1.25; }
+      .mg-chip { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 999px; background: #f6c84c; color: #252525; font-size: 30px; font-weight: 800; }
+      .mg-underline { width: 100%; height: 10px; margin-top: 14px; border-radius: 10px; background: #42b96b; transform-origin: 0 50%; }
+      #mg1 { left: 500px; top: 300px; }
+      #mg2 { left: 500px; top: 280px; }
+      #mg3 { left: 330px; top: 270px; }
+      #mg4 { left: 300px; top: 300px; }
+      #mg5 { left: 300px; top: 300px; }
+      #mg6 { left: 500px; top: 280px; }
+      #mg7 { left: 350px; top: 300px; }
       #s4 .traveler { left: 35px !important; top: 600px !important; transform: scale(.45); }
       #s4 .chief { display: none; }
       #s4 .question { left: 820px !important; top: 330px !important; font-size: 120px; }
@@ -199,8 +211,13 @@
         <div class="confetti" style="left:820px;top:1120px;background:#75b9be"></div>
       </section>
 
-      <div id="refmg1" class="clip ref-motion" data-start="15.720" data-duration="4.551" data-track-index="20"><img src="assets/reference-motion-1.jpg" alt="" /></div>
-      <div id="refmg2" class="clip ref-motion" data-start="20.271" data-duration="4.220" data-track-index="20"><img src="assets/reference-motion-2.jpg" alt="" /></div>
+      <div id="mg1" class="clip mg-card" data-start="0" data-duration="5.04" data-track-index="20"><div class="mg-title">তপ্ত মরুভূমি</div><div class="mg-underline"></div></div>
+      <div id="mg2" class="clip mg-card" data-start="5.04" data-duration="5.84" data-track-index="20"><div class="mg-title">পানি নেই!</div><div class="mg-chip">কাফেলা আসছে →</div></div>
+      <div id="mg3" class="clip mg-card" data-start="10.88" data-duration="4.84" data-track-index="20"><div class="mg-title">খাবার + পানি</div><div class="mg-chip">উপহার</div></div>
+      <div id="mg4" class="clip mg-card" data-start="15.72" data-duration="4.551" data-track-index="20"><div class="mg-title">কেন দিচ্ছেন?</div><div class="mg-chip">অচেনা একজনকে</div></div>
+      <div id="mg5" class="clip mg-card" data-start="20.271" data-duration="4.220" data-track-index="20"><div class="mg-title">দিলে কমে না,<br>বাড়ে!</div><div class="mg-chip">আল্লাহর নেয়ামত</div></div>
+      <div id="mg6" class="clip mg-card" data-start="24.491" data-duration="5.14" data-track-index="20"><div class="mg-title">নতুন আশা</div><div class="mg-underline"></div></div>
+      <div id="mg7" class="clip mg-card" data-start="29.631" data-duration="1.98" data-track-index="20"><div class="mg-title">একমত?</div></div>
 
       <div id="cap1" class="clip caption" data-start="0.040" data-duration="4.400" data-track-index="10">তপ্ত মরুভূমির বুকে এক ক্লান্ত<br>মুসাফির খেজুর গাছের ছায়ায় বসেছিল।</div>
       <div id="cap2" class="clip caption" data-start="5.040" data-duration="5.260" data-track-index="10">তার কাছে পানি বা খাবার কিছুই ছিল না।<br>ঠিক তখনই সেখান দিয়ে যাচ্ছিল এক কাফেলা।</div>
@@ -219,7 +236,7 @@
       document.querySelectorAll(".person").forEach((el) => {
         const chief = el.classList.contains("chief");
         el.classList.add("ref-person");
-        el.innerHTML = `<img src="${chief ? "assets/chief-final.png" : "assets/traveler-clean.png"}" alt="" /><span class="ref-leg ref-leg-left"></span><span class="ref-leg ref-leg-right"></span>`;
+        el.innerHTML = `<img src="${chief ? "assets/chief-final.png" : "assets/traveler-clean.png"}" alt="" /><span class="ref-leg ref-leg-left"></span><span class="ref-leg ref-leg-right"></span><span class="talk-mouth"></span>`;
       });
       document.querySelectorAll(".palm").forEach((el) => { el.innerHTML = palmMarkup; });
       document.querySelectorAll(".camel").forEach((el) => { el.innerHTML = camelMarkup; });
@@ -229,16 +246,32 @@
       const tl = gsap.timeline({ paused: true });
       window.__timelines["main"] = tl;
 
-      tl.fromTo("#refmg1", { scale: .75, rotation: -5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .6, transformOrigin: "50% 50%" }, 15.75);
-      tl.to("#refmg1", { y: -15, duration: .8, yoyo: true, repeat: 3 }, 16.4);
-      tl.fromTo("#refmg2", { scale: .75, rotation: 5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .6, transformOrigin: "50% 50%" }, 20.3);
-      tl.to("#refmg2", { y: -15, duration: .8, yoyo: true, repeat: 3 }, 21.0);
+      tl.fromTo("#mg1", { scale: .6, rotation: -6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, .3);
+      tl.fromTo("#mg1 .mg-underline", { scaleX: 0 }, { scaleX: 1, duration: .6 }, .8);
+      tl.fromTo("#mg2", { scale: .6, rotation: 5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, 5.3);
+      tl.fromTo("#mg2 .mg-chip", { scale: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 5.9);
+      tl.fromTo("#mg3", { scale: .6, rotation: -5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, 11.1);
+      tl.fromTo("#mg3 .mg-chip", { scale: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 12.0);
+      tl.fromTo("#mg4", { scale: .6, rotation: 6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, 15.9);
+      tl.fromTo("#mg4 .mg-chip", { scale: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 16.5);
+      tl.fromTo("#mg5", { scale: .6, rotation: -6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, 20.4);
+      tl.fromTo("#mg5 .mg-chip", { scale: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 21.0);
+      tl.fromTo("#mg6", { scale: .6, rotation: 5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .5, ease: "back.out(2)" }, 24.7);
+      tl.fromTo("#mg6 .mg-underline", { scaleX: 0 }, { scaleX: 1, duration: .6 }, 25.2);
+      tl.fromTo("#mg7", { scale: .6, rotation: -5, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .4, ease: "back.out(2)" }, 29.75);
       tl.to("#s2 .ref-leg-left", { rotation: 18, duration: .28, yoyo: true, repeat: 15 }, 5.2);
       tl.to("#s2 .ref-leg-right", { rotation: -18, duration: .28, yoyo: true, repeat: 15 }, 5.2);
       tl.to("#s3 .ref-leg-left", { rotation: 14, duration: .32, yoyo: true, repeat: 9 }, 11.0);
       tl.to("#s3 .ref-leg-right", { rotation: -14, duration: .32, yoyo: true, repeat: 9 }, 11.0);
       tl.to("#s6 .ref-leg-left", { rotation: 16, duration: .3, yoyo: true, repeat: 11 }, 24.7);
       tl.to("#s6 .ref-leg-right", { rotation: -16, duration: .3, yoyo: true, repeat: 11 }, 24.7);
+      tl.to("#s4 .traveler .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 15 }, 16.0);
+      tl.to("#s5 .chief .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 15 }, 20.5);
+      tl.to("#s7 .traveler .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 7 }, 29.8);
+      tl.to("#s7 .chief .talk-mouth", { scaleY: .2, duration: .16, yoyo: true, repeat: 7 }, 29.8);
+      tl.to("#s2 .ref-person", { y: -10, duration: .3, yoyo: true, repeat: 15 }, 5.2);
+      tl.to("#s3 .ref-person", { y: -8, duration: .32, yoyo: true, repeat: 9 }, 11.0);
+      tl.to("#s6 .ref-person", { rotation: 2, duration: .4, yoyo: true, repeat: 7 }, 24.7);
 
       tl.fromTo("#s1 .person", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, .1);
       tl.fromTo("#s1 .palm", { rotation: -4 }, { rotation: 4, duration: 1.4, yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, 0);
