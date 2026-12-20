@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="bn" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans Bengali";
+        src: url("assets/NotoSansBengali.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #17202b; }
+      body { font-family: "Noto Sans Bengali", sans-serif; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #17202b; }
+      .clip { position: absolute; inset: 0; }
+      .scene { overflow: hidden; z-index: 1; }
+      .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #f7b26a 0%, #f9d49a 42%, #f6e7bd 68%, #d99a54 100%); }
+      .sun { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #fff0a6; box-shadow: 0 0 90px #fff3b0; top: 220px; right: 120px; }
+      .dune { position: absolute; width: 1500px; height: 520px; border-radius: 50%; }
+      .dune-back { left: -380px; top: 850px; background: #e7b76f; transform: rotate(-8deg); }
+      .dune-front { left: -300px; top: 1110px; background: #c98543; transform: rotate(7deg); }
+      .sand-lines { position: absolute; left: 0; top: 1280px; width: 1080px; height: 300px; opacity: .25; background: repeating-linear-gradient(174deg, transparent 0 54px, #7c4c25 56px 60px, transparent 62px 110px); }
+      .palm { position: absolute; width: 300px; height: 520px; transform-origin: 50% 100%; }
+      .palm .trunk { position: absolute; left: 132px; top: 120px; width: 44px; height: 390px; border-radius: 30px; background: linear-gradient(90deg, #70451f, #a86b31, #70451f); transform: rotate(5deg); }
+      .palm .leaf { position: absolute; left: 20px; top: 70px; width: 260px; height: 82px; border-radius: 80% 20% 70% 30%; background: #277a4b; transform-origin: 10% 50%; }
+      .palm .leaf:nth-child(2) { transform: rotate(18deg); background: #329258; }
+      .palm .leaf:nth-child(3) { transform: rotate(72deg); background: #1f6b40; }
+      .palm .leaf:nth-child(4) { transform: rotate(132deg); background: #348e52; }
+      .palm .leaf:nth-child(5) { transform: rotate(198deg); background: #246f45; }
+      .palm .leaf:nth-child(6) { transform: rotate(254deg); background: #2d8350; }
+      .palm .date { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #7b3f1d; top: 130px; left: 150px; }
+      .palm .date:nth-of-type(2) { left: 190px; top: 150px; }
+      .person { position: absolute; width: 240px; height: 500px; transform-origin: 50% 100%; }
+      .person .head { position: absolute; left: 60px; top: 0; width: 120px; height: 122px; border: 6px solid #252525; border-radius: 48% 48% 45% 45%; background: #f0b48c; z-index: 5; }
+      .person .hair { position: absolute; left: -6px; top: -8px; width: 120px; height: 52px; border-radius: 60px 60px 20px 20px; background: #202020; }
+      .person .eye { position: absolute; top: 58px; width: 13px; height: 18px; border-radius: 50%; background: #252525; }
+      .person .eye.left { left: 26px; }
+      .person .eye.right { right: 26px; }
+      .person .nose { position: absolute; left: 52px; top: 66px; width: 18px; height: 24px; border-radius: 40%; background: #d98f68; }
+      .person .mouth { position: absolute; left: 43px; top: 94px; width: 34px; height: 10px; border-radius: 50%; background: #8e3f3f; transform-origin: 50% 50%; }
+      .person .torso { position: absolute; left: 35px; top: 112px; width: 170px; height: 220px; border: 6px solid #252525; border-radius: 70px 70px 38px 38px; background: #4f83b5; z-index: 3; }
+      .person[data-shirt="red"] .torso { background: repeating-linear-gradient(0deg, #a63838 0 34px, #d56a5f 34px 40px), repeating-linear-gradient(90deg, #8f2f2f 0 34px, #e08a78 34px 40px); background-blend-mode: multiply; }
+      .person[data-shirt="blue"] .torso { background: linear-gradient(135deg, #6b9cc7, #3f6f9f); }
+      .person .collar { position: absolute; left: 55px; top: -4px; width: 54px; height: 34px; border-radius: 0 0 30px 30px; background: #f0b48c; border: 5px solid #252525; }
+      .person .arm { position: absolute; top: 132px; width: 48px; height: 184px; border: 6px solid #252525; border-radius: 40px; background: #f0b48c; transform-origin: 50% 12%; z-index: 6; }
+      .person .arm-left { left: -4px; }
+      .person .arm-right { right: -4px; }
+      .person .hand { position: absolute; left: -5px; bottom: -24px; width: 48px; height: 48px; border: 6px solid #252525; border-radius: 50%; background: #f0b48c; }
+      .person .leg { position: absolute; top: 318px; width: 54px; height: 154px; border: 6px solid #252525; border-radius: 30px; background: #314b68; transform-origin: 50% 8%; z-index: 2; }
+      .person .leg-left { left: 62px; }
+      .person .leg-right { right: 62px; }
+      .person .shoe { position: absolute; left: -12px; bottom: -18px; width: 82px; height: 38px; border: 6px solid #252525; border-radius: 40px 40px 20px 20px; background: #302b28; }
+      .person.seated .leg-left { transform: rotate(68deg); top: 330px; left: 40px; }
+      .person.seated .leg-right { transform: rotate(102deg); top: 330px; right: 40px; }
+      .person.seated .arm-right { transform: rotate(-38deg); }
+      .basket { position: absolute; width: 180px; height: 110px; border: 6px solid #5b351c; border-radius: 20px 20px 70px 70px; background: repeating-linear-gradient(0deg, #c78b45 0 20px, #a96c32 20px 26px); }
+      .basket:before { content: ""; position: absolute; left: 30px; top: -70px; width: 110px; height: 80px; border: 12px solid #8b572b; border-bottom: 0; border-radius: 70px 70px 0 0; }
+      .canteen { position: absolute; width: 120px; height: 160px; border: 6px solid #252525; border-radius: 45px 45px 60px 60px; background: #6d8b91; }
+      .canteen:before { content: ""; position: absolute; left: 28px; top: -42px; width: 58px; height: 44px; border: 6px solid #252525; border-radius: 12px; background: #91a9ad; }
+      .canteen:after { content: ""; position: absolute; right: -52px; top: 20px; width: 58px; height: 90px; border: 12px solid #252525; border-left: 0; border-radius: 0 50px 50px 0; }
+      .camel { position: absolute; width: 280px; height: 210px; }
+      .camel .body { position: absolute; left: 40px; top: 70px; width: 170px; height: 90px; border: 6px solid #5c3c25; border-radius: 50%; background: #bd8448; }
+      .camel .hump { position: absolute; left: 90px; top: 30px; width: 90px; height: 80px; border: 6px solid #5c3c25; border-radius: 50%; background: #bd8448; }
+      .camel .neck { position: absolute; left: 190px; top: 10px; width: 54px; height: 130px; border: 6px solid #5c3c25; border-radius: 40px; background: #bd8448; transform: rotate(-18deg); }
+      .camel .head { position: absolute; left: 205px; top: 0; width: 76px; height: 48px; border: 6px solid #5c3c25; border-radius: 50px; background: #bd8448; }
+      .camel .leg { position: absolute; top: 140px; width: 24px; height: 70px; border: 5px solid #5c3c25; border-radius: 20px; background: #a96f39; transform-origin: 50% 0; }
+      .camel .leg:nth-child(5) { left: 70px; }
+      .camel .leg:nth-child(6) { left: 120px; }
+      .camel .leg:nth-child(7) { left: 160px; }
+      .camel .leg:nth-child(8) { left: 190px; }
+      .gift { position: absolute; width: 210px; height: 180px; }
+      .gift .bowl { position: absolute; left: 0; bottom: 0; width: 150px; height: 80px; border: 6px solid #252525; border-radius: 20px 20px 80px 80px; background: #f2c14e; }
+      .gift .bottle { position: absolute; right: 0; top: 0; width: 72px; height: 130px; border: 6px solid #252525; border-radius: 20px 20px 35px 35px; background: #75b9be; }
+      .gift .bottle:before { content: ""; position: absolute; left: 16px; top: -34px; width: 34px; height: 36px; border: 6px solid #252525; border-radius: 8px; background: #e8f4f2; }
+      .question { position: absolute; font-size: 190px; font-weight: 900; color: #252525; text-shadow: 8px 8px 0 #f6c84c; }
+      .heart { position: absolute; width: 170px; height: 150px; }
+      .heart:before, .heart:after { content: ""; position: absolute; top: 0; width: 95px; height: 145px; border-radius: 90px 90px 0 0; background: #ef6a67; border: 6px solid #252525; }
+      .heart:before { left: 42px; transform: rotate(-45deg); transform-origin: 0 100%; }
+      .heart:after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+      .particle { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #fff2a8; border: 5px solid #e5a93d; }
+      .plant { position: absolute; width: 240px; height: 300px; transform-origin: 50% 100%; }
+      .plant .stem { position: absolute; left: 112px; top: 60px; width: 22px; height: 230px; border-radius: 20px; background: #287a45; }
+      .plant .leaf { position: absolute; width: 120px; height: 70px; border: 5px solid #205c37; border-radius: 90px 10px 90px 10px; background: #48a85c; }
+      .plant .leaf.one { left: 0; top: 100px; transform: rotate(25deg); }
+      .plant .leaf.two { right: 0; top: 50px; transform: scaleX(-1) rotate(25deg); }
+      .plant .pot { position: absolute; left: 45px; bottom: 0; width: 150px; height: 100px; border: 6px solid #5b351c; border-radius: 20px 20px 60px 60px; background: #c77b45; }
+      .rays { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: repeating-conic-gradient(#fff3a6 0deg 12deg, transparent 12deg 30deg); opacity: .75; }
+      .yes { position: absolute; left: 90px; top: 480px; width: 900px; text-align: center; font-size: 220px; line-height: 1.2; font-weight: 900; color: #fff; text-shadow: 12px 12px 0 #252525; }
+      .check { position: absolute; left: 410px; top: 850px; width: 260px; height: 260px; border-radius: 50%; background: #42b96b; border: 14px solid #fff; box-shadow: 0 20px 0 rgba(0,0,0,.18); }
+      .check:after { content: ""; position: absolute; left: 62px; top: 112px; width: 120px; height: 58px; border-left: 24px solid #fff; border-bottom: 24px solid #fff; transform: rotate(-45deg); }
+      .confetti { position: absolute; width: 28px; height: 52px; border-radius: 8px; }
+      .caption { inset: auto 54px 300px 54px; z-index: 100; min-height: 190px; padding: 26px 32px; border: 4px solid rgba(255,255,255,.22); border-radius: 30px; background: rgba(20,27,38,.94); color: #fff; text-align: center; font-size: 43px; font-weight: 650; line-height: 1.48; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+      .caption:before { content: ""; position: absolute; left: 70px; right: 70px; top: -4px; height: 8px; border-radius: 8px; background: #f6c84c; }
+      #cap7, #cap8 { font-size: 44px; font-weight: 800; }
+      .caption { inset: auto 150px 700px 150px; min-height: 160px; padding: 20px 24px; font-size: 36px; line-height: 1.4; }
+      #s1 .person { top: 480px !important; }
+      #s1 .palm { top: 260px !important; }
+      #s1 .basket { top: 850px !important; }
+      #s2 .person { top: 450px !important; }
+      #s2 .canteen { top: 790px !important; }
+      #s2 .camel { top: 350px !important; }
+      #s3 .person { top: 450px !important; }
+      #s3 .gift { top: 680px !important; }
+      #s4 .person { top: 450px !important; }
+      #s4 .question { top: 320px !important; }
+      #s5 .person { top: 450px !important; }
+      #s5 .heart { top: 220px !important; }
+      #s6 .person { top: 450px !important; }
+      #s6 .plant { top: 650px !important; }
+      #s6 .rays { top: 300px !important; }
+      #s7 .person { top: 480px !important; }
+      #s7 .question { top: 320px !important; }
+      #s8 .yes { top: 320px !important; }
+      #s8 .check { top: 650px !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.784" data-width="1080" data-height="1920" data-fps="30">
+      <audio id="voiceover" src="assets/voiceover.mp3" data-start="0" data-duration="32.784" data-track-index="0" data-volume="1"></audio>
+
+      <section id="s1" class="clip scene" data-layout-allow-overflow data-start="0" data-duration="5.04" data-track-index="1">
+        <div class="palm" style="left:70px;top:480px"></div>
+        <div class="person traveler seated" data-shirt="blue" style="left:400px;top:850px"></div>
+        <div class="basket" style="left:730px;top:1260px"></div>
+      </section>
+
+      <section id="s2" class="clip scene" data-layout-allow-overflow data-start="5.04" data-duration="5.84" data-track-index="1">
+        <div class="person traveler" data-shirt="blue" style="left:120px;top:830px"></div>
+        <div class="canteen" style="left:500px;top:1160px"></div>
+        <div class="caravan" style="position:absolute;inset:0">
+          <div class="camel" style="left:650px;top:650px"></div>
+          <div class="camel" style="left:960px;top:590px;transform:scale(.82)"></div>
+          <div class="camel" style="left:1240px;top:680px;transform:scale(.72)"></div>
+        </div>
+      </section>
+
+      <section id="s3" class="clip scene" data-layout-allow-overflow data-start="10.88" data-duration="4.84" data-track-index="1">
+        <div class="person traveler" data-shirt="blue" style="left:90px;top:830px"></div>
+        <div class="person chief" data-shirt="red" style="left:700px;top:790px"></div>
+        <div class="gift" style="left:450px;top:1080px">
+          <div class="bowl"></div><div class="bottle"></div>
+        </div>
+      </section>
+
+      <section id="s4" class="clip scene" data-layout-allow-overflow data-start="15.72" data-duration="4.551" data-track-index="1">
+        <div class="person traveler" data-shirt="blue" style="left:120px;top:830px"></div>
+        <div class="person chief" data-shirt="red" style="left:720px;top:830px;transform:scale(.9)"></div>
+        <div class="question" style="left:450px;top:480px">?</div>
+      </section>
+
+      <section id="s5" class="clip scene" data-layout-allow-overflow data-start="20.271" data-duration="4.22" data-track-index="1">
+        <div class="person chief" data-shirt="red" style="left:420px;top:790px"></div>
+        <div class="heart" style="left:455px;top:430px"></div>
+        <div class="particle" style="left:180px;top:900px"></div>
+        <div class="particle" style="left:850px;top:820px"></div>
+        <div class="particle" style="left:240px;top:620px"></div>
+        <div class="particle" style="left:790px;top:540px"></div>
+        <div class="particle" style="left:540px;top:350px"></div>
+      </section>
+
+      <section id="s6" class="clip scene" data-layout-allow-overflow data-start="24.491" data-duration="5.14" data-track-index="1">
+        <div class="rays" style="left:330px;top:260px"></div>
+        <div class="person traveler" data-shirt="blue" style="left:120px;top:830px"></div>
+        <div class="plant" style="left:680px;top:1000px">
+          <div class="stem"></div><div class="leaf one"></div><div class="leaf two"></div><div class="pot"></div>
+        </div>
+      </section>
+
+      <section id="s7" class="clip scene" data-layout-allow-overflow data-start="29.631" data-duration="1.98" data-track-index="1">
+        <div class="person traveler" data-shirt="blue" style="left:100px;top:850px;transform:scale(.88)"></div>
+        <div class="person chief" data-shirt="red" style="left:740px;top:850px;transform:scale(.88)"></div>
+        <div class="question" style="left:450px;top:570px;font-size:150px">?</div>
+      </section>
+
+      <section id="s8" class="clip scene" data-layout-allow-overflow data-start="31.611" data-duration="1.173" data-track-index="1">
+        <div class="yes">হ্যাঁ</div>
+        <div class="check"></div>
+        <div class="confetti" style="left:120px;top:300px;background:#f6c84c"></div>
+        <div class="confetti" style="left:900px;top:420px;background:#ef6a67"></div>
+        <div class="confetti" style="left:220px;top:1050px;background:#42b96b"></div>
+        <div class="confetti" style="left:820px;top:1120px;background:#75b9be"></div>
+      </section>
+
+      <div id="cap1" class="clip caption" data-start="0.040" data-duration="4.400" data-track-index="10">তপ্ত মরুভূমির বুকে এক ক্লান্ত<br>মুসাফির খেজুর গাছের ছায়ায় বসেছিল।</div>
+      <div id="cap2" class="clip caption" data-start="5.040" data-duration="5.260" data-track-index="10">তার কাছে পানি বা খাবার কিছুই ছিল না।<br>ঠিক তখনই সেখান দিয়ে যাচ্ছিল এক কাফেলা।</div>
+      <div id="cap3" class="clip caption" data-start="10.880" data-duration="4.519" data-track-index="10">কাফেলার প্রধান থেমে গিয়ে নিজের খাবার<br>ও পানি মুসাফিরের হাতে তুলে দিলেন।</div>
+      <div id="cap4" class="clip caption" data-start="15.720" data-duration="3.930" data-track-index="10">মুসাফির অবাক হয়ে বলল,<br>অচেনা একজনকে এত কিছু দিচ্ছেন কেন?</div>
+      <div id="cap5" class="clip caption" data-start="20.271" data-duration="4.000" data-track-index="10">তিনি শান্ত কণ্ঠে বললেন, আল্লাহর<br>দেওয়া নেয়ামত বিলিয়ে দিলে কমে না,</div>
+      <div id="cap6" class="clip caption" data-start="24.491" data-duration="4.600" data-track-index="10">বরং বাড়ে। সেই সামান্য উপকারই<br>মুসাফিরের জীবনে নতুন আশা জাগালো।</div>
+      <div id="cap7" class="clip caption" data-start="29.631" data-duration="1.680" data-track-index="10">আপনি কি আমার এই কথার সাথে একমত?</div>
+      <div id="cap8" class="clip caption" data-start="31.611" data-duration="1.000" data-track-index="10">হলে হ্যাঁ বলুন।</div>
+    </div>
+
+    <script>
+      const personMarkup = `
+        <div class="head"><div class="hair"></div><div class="eye left"></div><div class="eye right"></div><div class="nose"></div><div class="mouth"></div></div>
+        <div class="torso"><div class="collar"></div></div>
+        <div class="arm arm-left"><div class="hand"></div></div>
+        <div class="arm arm-right"><div class="hand"></div></div>
+        <div class="leg leg-left"><div class="shoe"></div></div>
+        <div class="leg leg-right"><div class="shoe"></div></div>`;
+      const palmMarkup = `<div class="trunk"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="leaf"></div><div class="date"></div><div class="date"></div>`;
+      const camelMarkup = `<div class="body"></div><div class="hump"></div><div class="neck"></div><div class="head"></div><div class="leg"></div><div class="leg"></div><div class="leg"></div><div class="leg"></div>`;
+      const backdropMarkup = `<div class="sky"></div><div class="sun"></div><div class="dune dune-back"></div><div class="dune dune-front"></div><div class="sand-lines"></div>`;
+      document.querySelectorAll(".person").forEach((el) => { el.innerHTML = personMarkup; });
+      document.querySelectorAll(".palm").forEach((el) => { el.innerHTML = palmMarkup; });
+      document.querySelectorAll(".camel").forEach((el) => { el.innerHTML = camelMarkup; });
+      document.querySelectorAll(".scene").forEach((el) => { el.insertAdjacentHTML("afterbegin", backdropMarkup); });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      tl.fromTo("#s1 .person", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, .1);
+      tl.fromTo("#s1 .palm", { rotation: -4 }, { rotation: 4, duration: 1.4, yoyo: true, repeat: 3, transformOrigin: "50% 100%" }, 0);
+      tl.to("#s1 .traveler .arm-right", { rotation: -62, duration: .55, yoyo: true, repeat: 3 }, .8);
+      tl.to("#s1 .sun", { scale: 1.08, duration: 1.2, yoyo: true, repeat: 3 }, 0);
+
+      tl.fromTo("#s2 .traveler", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: .6 }, 5.1);
+      tl.fromTo("#s2 .caravan", { x: 250 }, { x: -1400, duration: 5.1, ease: "none" }, 5.1);
+      tl.to("#s2 .camel .leg", { rotation: 18, duration: .28, yoyo: true, repeat: 15, transformOrigin: "50% 0" }, 5.2);
+      tl.to("#s2 .canteen", { rotation: -12, duration: .35, yoyo: true, repeat: 3 }, 5.8);
+      tl.to("#s2 .traveler .head", { rotation: 10, duration: .5, yoyo: true, repeat: 3 }, 6.2);
+
+      tl.fromTo("#s3 .chief", { x: 360, opacity: 0 }, { x: 0, opacity: 1, duration: .8 }, 10.95);
+      tl.fromTo("#s3 .traveler .arm-right", { rotation: 0 }, { rotation: 58, duration: .7 }, 11.8);
+      tl.fromTo("#s3 .gift", { x: 260, scale: .7, opacity: 0 }, { x: -230, scale: 1, opacity: 1, duration: 1.5 }, 12.1);
+      tl.to("#s3 .chief .arm-left", { rotation: 48, duration: .7 }, 11.8);
+      tl.to("#s3 .traveler .head", { rotation: -8, duration: .5, yoyo: true, repeat: 1 }, 13.8);
+
+      tl.fromTo("#s4 .question", { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: .55, ease: "back.out(2)" }, 15.9);
+      tl.to("#s4 .traveler .arm-right", { rotation: -75, duration: .5, yoyo: true, repeat: 3 }, 16.1);
+      tl.to("#s4 .traveler .head", { rotation: -10, duration: .35, yoyo: true, repeat: 5 }, 16.4);
+      tl.to("#s4 .question", { y: -35, duration: .7, yoyo: true, repeat: 3 }, 16.4);
+
+      tl.fromTo("#s5 .heart", { scale: 0 }, { scale: 1, duration: .6, ease: "back.out(2)" }, 20.4);
+      tl.to("#s5 .heart", { scale: 1.12, duration: .65, yoyo: true, repeat: 5 }, 21.1);
+      tl.to("#s5 .chief .mouth", { scaleY: .25, duration: .18, yoyo: true, repeat: 15 }, 20.5);
+      tl.to("#s5 .chief .arm-right", { rotation: -28, duration: .6, yoyo: true, repeat: 5 }, 20.7);
+      tl.to("#s5 .particle", { y: -260, opacity: 0, duration: 2.4, stagger: .25 }, 20.6);
+
+      tl.fromTo("#s6 .rays", { scale: .2, rotation: 0, opacity: 0 }, { scale: 1, rotation: 90, opacity: .75, duration: 2.2 }, 24.6);
+      tl.fromTo("#s6 .plant", { scaleY: 0 }, { scaleY: 1, duration: 1.4, ease: "back.out(1.4)" }, 25.1);
+      tl.fromTo("#s6 .traveler", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .7 }, 24.7);
+      tl.to("#s6 .traveler .arm-left", { rotation: 35, duration: .6, yoyo: true, repeat: 3 }, 26.2);
+      tl.to("#s6 .traveler .mouth", { scaleX: 1.5, scaleY: 1.8, duration: .5, yoyo: true, repeat: 3 }, 26.4);
+
+      tl.fromTo("#s7 .question", { scale: 0 }, { scale: 1, duration: .4, ease: "back.out(2)" }, 29.75);
+      tl.to("#s7 .traveler .head", { rotation: 12, duration: .35, yoyo: true, repeat: 3 }, 29.8);
+      tl.to("#s7 .chief .head", { rotation: -12, duration: .35, yoyo: true, repeat: 3 }, 29.8);
+
+      tl.fromTo("#s8 .yes", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: .45, ease: "back.out(2)" }, 31.65);
+      tl.fromTo("#s8 .check", { scale: 0 }, { scale: 1, duration: .35, ease: "back.out(2)" }, 31.9);
+      tl.to("#s8 .confetti", { y: 500, rotation: 260, duration: 1.1, stagger: .06, ease: "none" }, 31.65);
+    </script>
+  </body>
+</html>
