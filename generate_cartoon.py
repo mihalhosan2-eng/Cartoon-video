@@ -15,6 +15,7 @@ W, H, FPS = 1920, 1080, 30
 LW, LH = 1280, 720
 S = W / LW
 GROUND = 560
+SUB_TOP, SUB_BOTTOM = 596, 712
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONT_BOLD = os.path.join(ROOT, "assets/fonts/HindSiliguri-Bold.ttf")
 FONT_REG = os.path.join(ROOT, "assets/fonts/HindSiliguri-Regular.ttf")
@@ -33,6 +34,9 @@ MOTHER_HIJAB = (126, 87, 194)
 FATHER_SHIRT = (38, 166, 154)
 SHOPKEEPER_SHIRT = (245, 158, 11)
 ACCENT = (255, 193, 7)
+
+GT = 0.0
+_GROUND_COLOR = (70, 130, 90)
 
 
 def clamp(v, a=0.0, b=1.0):
@@ -149,17 +153,36 @@ def wrap_text(text, size, max_width, renderer=BOLD):
     return lines
 
 
-def render_text_block(lines, size, color, renderer=BOLD, spacing=1.35):
+def render_text_block(lines, size, color, renderer=BOLD, spacing=1.25):
     psize = size * S
-    rendered = [renderer.render_line(line, psize, color) for line in lines]
-    width = int(max(r[1] for r in rendered)) + 4
-    height = int(sum(r[2] for r in rendered) + spacing * psize * (len(rendered) - 1)) + 4
+    rendered = []
+    for line in lines:
+        line_img, _, _ = renderer.render_line(line, psize, color)
+        bbox = line_img.getbbox()
+        if bbox:
+            line_img = line_img.crop(bbox)
+        rendered.append(line_img)
+    width = max(i.width for i in rendered)
+    gap = int(spacing * psize * 0.35)
+    height = sum(i.height for i in rendered) + gap * (len(rendered) - 1)
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     y = 0
-    for line_img, _, _ in rendered:
-        img.paste(line_img, (2, y), line_img)
-        y += line_img.height + spacing * psize
+    for line_img in rendered:
+        img.paste(line_img, (0, y), line_img)
+        y += line_img.height + gap
     return img
+
+
+def with_backdrop(txt, alpha=150, radius=24):
+    k = 2
+    w = txt.width + int(60 * S)
+    h = txt.height + int(36 * S)
+    b = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(b)
+    d.rounded_rectangle([0, 0, w * k - 1, h * k - 1], radius=int(radius * S) * k, fill=(8, 14, 34, alpha))
+    b = b.resize((w, h), Image.LANCZOS)
+    b.paste(txt, (int(30 * S), int(18 * S)), txt)
+    return b
 
 
 def make_subtitle_band(cap):
@@ -168,43 +191,43 @@ def make_subtitle_band(cap):
     m = re.match(r"^(\(.*?\))\s*(.*)$", text)
     if m:
         english, text = m.group(1), m.group(2)
-    lines = wrap_text(text, 36 * S, 1080 * S)
+    lines = wrap_text(text, 32 * S, 1180 * S)
     blocks = []
     if english:
-        blocks.append(render_text_block([english], 22, (255, 214, 130, 255), REG))
-    blocks.append(render_text_block(lines, 36, (255, 255, 255, 255)))
-    text_w = max(b.width for b in blocks)
-    text_h = sum(b.height for b in blocks) + int(8 * S) * (len(blocks) - 1)
-    band_w = text_w + int(72 * S)
-    band_h = text_h + int(40 * S)
+        blocks.append(render_text_block([english], 20, (255, 214, 130, 255), REG))
+    blocks.append(render_text_block(lines, 32, (255, 255, 255, 255)))
+    band_w = W
+    band_h = int((SUB_BOTTOM - SUB_TOP) * S)
+    gap = int(6 * S)
+    total_h = sum(b.height for b in blocks) + gap * (len(blocks) - 1)
     k = 2
     band = Image.new("RGBA", (band_w * k, band_h * k), (0, 0, 0, 0))
     d = ImageDraw.Draw(band)
-    d.rounded_rectangle([0, 0, band_w * k - 1, band_h * k - 1], radius=int(22 * S) * k, fill=(8, 14, 34, 185))
-    d.rounded_rectangle([0, 0, int(8 * S) * k, band_h * k - 1], radius=int(4 * S) * k, fill=ACCENT + (255,))
+    d.rectangle([0, 0, band_w * k - 1, band_h * k - 1], fill=(8, 14, 34, 208))
+    d.rectangle([0, 0, band_w * k - 1, int(4 * S) * k], fill=ACCENT + (255,))
     band = band.resize((band_w, band_h), Image.LANCZOS)
-    y = int(20 * S)
+    y = (band_h - total_h) // 2
     for b in blocks:
-        band.paste(b, ((band_w - b.width) // 2 + int(6 * S), y), b)
-        y += b.height + int(8 * S)
+        band.paste(b, ((band_w - b.width) // 2, y), b)
+        y += b.height + gap
     return band
 
 
 for cap in CAPTIONS:
     cap["band"] = make_subtitle_band(cap)
 
-TITLE_MAIN = render_text_block(["ছোট্ট মহল্লার গল্প"], 66, (255, 255, 255, 255))
-TITLE_SUB = render_text_block(["একটি নৈতিক শিক্ষামূলক কার্টুন"], 30, (255, 236, 190, 255), REG)
+TITLE_MAIN = with_backdrop(render_text_block(["ছোট্ট মহল্লার গল্প"], 60, (255, 255, 255, 255)))
+TITLE_SUB = with_backdrop(render_text_block(["একটি নৈতিক শিক্ষামূলক কার্টুন"], 28, (255, 236, 190, 255), REG), alpha=120)
 WATERMARK = render_text_block(["ছোট্ট মহল্লার গল্প"], 24, (255, 255, 255, 255))
-BISMILLAH = render_text_block(["বিসমিল্লাহ!"], 34, (120, 80, 20, 255))
+BISMILLAH = render_text_block(["বিসমিল্লাহ!"], 32, (120, 80, 20, 255))
 TAKA = render_text_block(["৳"], 30, (110, 80, 20, 255))
 SHOP_SIGN = render_text_block(["মুদি দোকান"], 30, (255, 244, 214, 255))
-AZAAN_TEXT = render_text_block(["আসসালাতু খাইরুম মিনান নাওম"], 26, (120, 80, 20, 255), REG)
-DUA_TEXT = render_text_block(["আল্লাহুম্মা, আমিন!"], 30, (120, 80, 20, 255))
-MORAL_0 = render_text_block(["একটাই শিক্ষা"], 60, (255, 236, 190, 255))
-MORAL_1 = render_text_block(["ভালো কথা, সৎ কাজ"], 52, (255, 255, 255, 255))
-MORAL_2 = render_text_block(["আর সুন্দর ব্যবহার"], 52, (255, 255, 255, 255))
-MORAL_3 = render_text_block(["মানুষকে সত্যিকারের বড় করে।"], 44, (255, 214, 130, 255))
+AZAAN_TEXT = render_text_block(["আসসালাতু খাইরুম মিনান নাওম"], 24, (120, 80, 20, 255), REG)
+DUA_TEXT = render_text_block(["আল্লাহুম্মা, আমিন!"], 28, (120, 80, 20, 255))
+MORAL_0 = with_backdrop(render_text_block(["একটাই শিক্ষা"], 56, (255, 236, 190, 255)))
+MORAL_1 = with_backdrop(render_text_block(["ভালো কথা, সৎ কাজ"], 48, (255, 255, 255, 255)))
+MORAL_2 = with_backdrop(render_text_block(["আর সুন্দর ব্যবহার"], 48, (255, 255, 255, 255)))
+MORAL_3 = with_backdrop(render_text_block(["মানুষকে সত্যিকারের বড় করে।"], 40, (255, 214, 130, 255)))
 
 _GRAD_CACHE = {}
 
@@ -256,6 +279,14 @@ def draw_moon(layer, x, y, r):
     d.ellipse([x + r * 0.15, y + r * 0.25, x + r * 0.5, y + r * 0.6], fill=(226, 220, 190, 255))
 
 
+def draw_birds(layer, t):
+    d = SD(layer)
+    for i in range(3):
+        x = ((160 + i * 400 + t * (14 + i * 5)) % (LW + 200)) - 100
+        y = 110 + i * 42 + 8 * math.sin(t * 1.4 + i)
+        d.line([(x - 11, y - 6), (x, y + 3), (x + 11, y - 6)], fill=(70, 60, 80, 190), width=3)
+
+
 _rng = random.Random(7)
 STARS = [(_rng.uniform(20, LW - 20), _rng.uniform(20, 400), _rng.uniform(1.5, 3.5), _rng.uniform(0, 6.28)) for _ in range(70)]
 
@@ -267,6 +298,12 @@ def draw_stars(layer, t, alpha=255):
         d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 220, a))
         if r > 3:
             d.polygon(star_points(x, y, r * 2.6, t * 0.3), fill=(255, 250, 220, int(a * 0.5)))
+
+
+def blink_eye(gt, eye):
+    if eye != "open":
+        return eye
+    return "blink" if (gt + 0.9) % 3.6 < 0.12 else "open"
 
 
 def person(shirt, skin=SKIN, hair=(42, 32, 32), pants=(52, 64, 98), hijab=None,
@@ -373,6 +410,14 @@ def person(shirt, skin=SKIN, hair=(42, 32, 32), pants=(52, 64, 98), hijab=None,
 def place(base, p, x, ground=GROUND, scale=1.0, bounce=0.0, flip=False):
     if flip:
         p = p.transpose(Image.FLIP_LEFT_RIGHT)
+    if ground >= GROUND - 5:
+        d = SD(base)
+        sw = 95 * scale
+        c1 = tuple(int(v * 0.72) for v in _GROUND_COLOR)
+        c2 = tuple(int(v * 0.85) for v in _GROUND_COLOR)
+        d.ellipse([x - sw, ground - 9, x + sw, ground + 9], fill=c1 + (255,))
+        d.ellipse([x - sw * 0.7, ground - 6, x + sw * 0.7, ground + 6], fill=c2 + (255,))
+    bounce = bounce + 1.5 * math.sin(GT * 2.4 + x * 0.02)
     pw, ph = max(1, int(p.width * scale)), max(1, int(p.height * scale))
     if (pw, ph) != p.size:
         p = p.resize((pw, ph), Image.LANCZOS)
@@ -472,30 +517,64 @@ SHOP = make_shop()
 MOSQUE = make_mosque()
 HOUSES_DAY = [make_house(190, 210, (176, 110, 120), (120, 66, 84)),
               make_house(150, 170, (150, 120, 140), (96, 70, 100)),
-              make_house(210, 230, (190, 130, 110), (130, 76, 70))]
-HOUSES_NIGHT = [make_house(190, 210, (52, 54, 96), (34, 36, 70), True),
-                make_house(150, 170, (44, 46, 88), (30, 32, 64), True),
-                make_house(210, 230, (58, 56, 100), (36, 38, 74), True)]
+              make_house(210, 230, (190, 130, 110), (130, 76, 70)),
+              make_house(160, 190, (166, 140, 120), (110, 84, 70))]
 
 
-def draw_ground(img, color=(70, 130, 90), night=0.0):
-    d = SD(img)
-    c = tuple(int(lerp(a, b, night)) for a, b in zip(color, (30, 48, 70)))
-    d.rectangle([0, GROUND, LW, LH], fill=c)
-    d.rectangle([0, GROUND, LW, GROUND + 10], fill=tuple(int(v * 0.85) for v in c))
-
-
-def draw_houses(img, night):
-    houses = HOUSES_NIGHT if night > 0.5 else HOUSES_DAY
-    for himg, x in zip(houses, [40, 300, 520]):
-        img.paste(himg, (int(x * S), int(GROUND * S - himg.height + 6 * S)), himg)
-
-
-def draw_tree_at(img, x=1020, scale=1.0):
-    t = TREE
+def paste_asset(base, asset, x, ground=GROUND, scale=1.0, center=True):
+    a = asset
     if scale != 1.0:
-        t = t.resize((int(t.width * scale), int(t.height * scale)), Image.LANCZOS)
-    img.paste(t, (int(x * S - t.width / 2), int(GROUND * S - t.height)), t)
+        a = a.resize((int(a.width * scale), int(a.height * scale)), Image.LANCZOS)
+    px = x * S - (a.width / 2 if center else 0)
+    base.paste(a, (int(px), int(ground * S - a.height)), a)
+
+
+def build_village():
+    layer = new_layer()
+    d = SD(layer)
+    d.rectangle([0, GROUND, LW, LH], fill=(70, 130, 90))
+    d.rectangle([0, GROUND, LW, GROUND + 10], fill=(58, 112, 76))
+    d.rectangle([0, GROUND + 34, LW, GROUND + 64], fill=(196, 158, 110))
+    for hx, hi in zip([10, 240, 480, 730], HOUSES_DAY):
+        paste_asset(layer, hi, hx, center=False)
+    paste_asset(layer, TREE, 120, scale=0.55)
+    paste_asset(layer, TREE, 640, scale=0.7)
+    paste_asset(layer, TREE, 1020, scale=1.0)
+    paste_asset(layer, TREE, 1235, scale=0.5)
+    for bx, br in [(60, 22), (200, 18), (380, 24), (560, 18), (700, 22), (860, 18), (1140, 22)]:
+        d.ellipse([bx - br, GROUND - br * 0.8, bx + br, GROUND + br * 0.4], fill=(56, 140, 74))
+    for fx in range(0, 320, 42):
+        d.rectangle([fx, GROUND - 34, fx + 8, GROUND], fill=(150, 110, 70))
+    d.rectangle([0, GROUND - 26, 320, GROUND - 18], fill=(150, 110, 70))
+    d.rectangle([0, GROUND - 10, 320, GROUND - 4], fill=(150, 110, 70))
+    flower_colors = [(255, 120, 150), (255, 214, 90), (240, 240, 250)]
+    for i, fx in enumerate(range(30, LW, 97)):
+        c = flower_colors[i % 3]
+        d.ellipse([fx - 5, GROUND + 12, fx + 5, GROUND + 22], fill=c)
+    return layer
+
+
+_VILLAGE_DAY = None
+_VILLAGE_VARIANTS = {}
+
+
+def village_variant(bucket):
+    global _VILLAGE_DAY
+    if bucket in _VILLAGE_VARIANTS:
+        return _VILLAGE_VARIANTS[bucket]
+    if _VILLAGE_DAY is None:
+        _VILLAGE_DAY = build_village()
+    night = bucket / 4.0
+    if night == 0:
+        out = _VILLAGE_DAY
+    else:
+        arr = np.array(_VILLAGE_DAY).astype(np.float32)
+        arr[..., :3] *= (1 - 0.5 * night)
+        arr[..., 2] += 26 * night
+        arr[..., :3] = np.clip(arr[..., :3], 0, 255)
+        out = Image.fromarray(arr.astype(np.uint8), "RGBA")
+    _VILLAGE_VARIANTS[bucket] = out
+    return out
 
 
 def ball_layer(r=22):
@@ -626,31 +705,32 @@ def talkmouth(speaker, name, t, base="smile"):
 
 
 def rian(eye="open", mouth="smile", brow="normal", arm_l=12, arm_r=12, leg_phase=0.0, flip=False):
-    return person(RIAN_SHIRT, eye=eye, mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
+    return person(RIAN_SHIRT, eye=blink_eye(GT, eye), mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
 
 
 def trisha(eye="open", mouth="smile", brow="normal", arm_l=12, arm_r=12, leg_phase=0.0, flip=False):
-    return person(TRISHA_SHIRT, hijab=(236, 64, 122), eye=eye, mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
+    return person(TRISHA_SHIRT, hijab=(236, 64, 122), eye=blink_eye(GT, eye), mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
 
 
 def grandpa(arm_l=12, arm_r=12, eye="open", mouth="smile", brow="normal", leg_phase=0.0, flip=False):
     return person(GRANDPA_ROBE, skin=SKIN2, hair=(238, 238, 238), pants=(90, 70, 54), beard=True,
-                  eye=eye, mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
+                  eye=blink_eye(GT, eye), mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
 
 
 def mother(arm_l=12, arm_r=12, eye="open", mouth="smile", leg_phase=0.0, flip=False):
-    return person(MOTHER_HIJAB, hijab=MOTHER_HIJAB, pants=MOTHER_HIJAB, eye=eye, mouth=mouth, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
+    return person(MOTHER_HIJAB, hijab=MOTHER_HIJAB, pants=MOTHER_HIJAB, eye=blink_eye(GT, eye), mouth=mouth, arm_l=arm_l, arm_r=arm_r, leg_phase=leg_phase, flip=flip)
 
 
 def father(arm_l=12, arm_r=12, eye="open", mouth="smile", brow="normal", flip=False):
-    return person(FATHER_SHIRT, hair=(30, 26, 30), eye=eye, mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, flip=flip)
+    return person(FATHER_SHIRT, hair=(30, 26, 30), eye=blink_eye(GT, eye), mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, flip=flip)
 
 
 def shopkeeper(arm_l=12, arm_r=12, eye="open", mouth="smile", brow="normal", flip=False):
-    return person(SHOPKEEPER_SHIRT, skin=SKIN2, hair=(60, 50, 46), eye=eye, mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, flip=flip)
+    return person(SHOPKEEPER_SHIRT, skin=SKIN2, hair=(60, 50, 46), eye=blink_eye(GT, eye), mouth=mouth, brow=brow, arm_l=arm_l, arm_r=arm_r, flip=flip)
 
 
 def base_scene(idx, t):
+    global _GROUND_COLOR
     start, end, top, bottom, night = SCENES[idx]
     p = clamp((t - start) / max(0.01, end - start))
     key = idx
@@ -664,20 +744,20 @@ def base_scene(idx, t):
     if night > 0.45:
         draw_stars(overlay, t, int(255 * clamp((night - 0.45) * 2)))
         draw_moon(overlay, 1080, 110, 46)
-    elif idx <= 6:
+    else:
         draw_sun(overlay, 170, 150, 54, t)
+        draw_birds(overlay, t)
     for i, (cx, cy, s) in enumerate([(300, 130, 1.0), (760, 90, 0.8), (1120, 190, 0.9)]):
         draw_cloud(overlay, ((cx + t * (8 + i * 3)) % (LW + 320)) - 160, cy, s, alpha=int(150 * (1 - night)))
     img = Image.alpha_composite(img, overlay)
-    draw_ground(img, night=night)
-    if idx not in (5, 6):
-        draw_houses(img, night)
+    bucket = int(round(night * 4))
+    img = Image.alpha_composite(img, village_variant(bucket))
+    _GROUND_COLOR = tuple(int(lerp(a, b, night)) for a, b in zip((70, 130, 90), (30, 48, 70)))
     return img, night
 
 
 def scene0(t, gt):
     img, night = base_scene(0, t)
-    draw_tree_at(img)
     speaker = speaker_at(gt)
     hop = abs(math.sin(t * 3))
     place(img, rian(mouth=talkmouth(speaker, "rian", gt), leg_phase=t * 6, arm_r=40 + 30 * hop), 430 + 40 * math.sin(t * 0.8), scale=0.72, bounce=-26 * hop)
@@ -688,33 +768,32 @@ def scene0(t, gt):
     if 0.4 < t < 6.2:
         a = int(255 * clamp(min((t - 0.4) / 0.6, (6.2 - t) / 0.8)))
         sc = max(0.01, ease_back((t - 0.4) / 0.8))
-        for txt, dy in [(TITLE_MAIN, 0), (TITLE_SUB, 96)]:
+        for txt, y in [(TITLE_MAIN, 120), (TITLE_SUB, 205)]:
             layer = txt.copy()
             if a < 255:
                 layer.putalpha(layer.getchannel("A").point([int(i * a / 255) for i in range(256)]))
-            paste_center(img, layer, LW / 2, 190 + dy, scale=sc)
+            paste_center(img, layer, LW / 2, y, scale=sc)
     return img
 
 
 def scene1(t, gt):
     img, night = base_scene(1, t)
-    draw_tree_at(img)
     speaker = speaker_at(gt)
-    paste_center(img, BALL, 1020 + 6 * math.sin(t * 4), 262, angle=20 * math.sin(t * 4))
-    worry = t < 17.4
+    paste_center(img, BALL, 1090 + 6 * math.sin(t * 4), 300, angle=20 * math.sin(t * 4))
+    worry = gt < 15.5
     place(img, rian(eye="wide" if worry else "open", mouth=talkmouth(speaker, "rian", gt, "flat" if worry else "smile"),
-                    brow="worried" if worry else "normal", arm_r=150 if 12.5 < t < 15.5 else 12), 700, scale=0.72, flip=True)
-    clap = abs(math.sin(t * 9)) * 50 if 15.5 < t < 18.8 else 20
-    place(img, trisha(eye="happy" if 15.5 < t < 18.8 else "open", mouth="open" if 15.5 < t < 18.8 else talkmouth(speaker, "trisha", gt),
+                    brow="worried" if worry else "normal", arm_r=150 if gt < 15.5 else 12), 700, scale=0.72, flip=True)
+    clap = abs(math.sin(t * 9)) * 50 if 15.561 < gt < 18.782 else 20
+    place(img, trisha(eye="happy" if 15.561 < gt < 18.782 else "open", mouth="open" if 15.561 < gt < 18.782 else talkmouth(speaker, "trisha", gt),
                       arm_l=30 + clap, arm_r=30 + clap), 480, scale=0.72)
-    if t > 17.381:
-        x = lerp(-80, 300, ease_out((t - 17.381) / 3.0))
-        place(img, grandpa(arm_r=150 if t > 24 else 12, mouth=talkmouth(speaker, "grandpa", gt), leg_phase=t * 6 if t < 20.4 else 0), x, scale=1.0)
+    if gt > 17.381:
+        x = lerp(-80, 300, ease_out((gt - 17.381) / 3.0))
+        place(img, grandpa(arm_r=150 if gt > 24.181 else 12, mouth=talkmouth(speaker, "grandpa", gt), leg_phase=t * 6 if gt < 20.4 else 0), x, scale=1.0)
     return img
 
 
 def ball_fall_y(gt):
-    t0, y0, g, ground_y = 30.202, 262, 3400.0, GROUND - 26
+    t0, y0, g, ground_y = 30.202, 300, 3400.0, GROUND - 26
     dt = gt - t0
     if dt < 0:
         return y0
@@ -735,14 +814,13 @@ def ball_fall_y(gt):
 
 def scene2(t, gt):
     img, night = base_scene(2, t)
-    draw_tree_at(img)
     speaker = speaker_at(gt)
     if gt < 30.202:
-        paste_center(img, BALL, 1020, 262 + 4 * math.sin(t * 8))
+        paste_center(img, BALL, 1090, 300 + 4 * math.sin(t * 8))
     else:
-        paste_center(img, BALL, 1020 - 30 * ease_out((gt - 30.202) / 1.2), ball_fall_y(gt))
-    shake = math.sin(t * 22) * 24 if 27.222 < t < 30.2 else 0
-    place(img, grandpa(arm_r=70 + shake, arm_l=30, mouth=talkmouth(speaker, "grandpa", gt), brow="raise" if 27.5 < t < 30 else "normal"), 850, scale=1.0, flip=True)
+        paste_center(img, BALL, 1090 - 30 * ease_out((gt - 30.202) / 1.2), ball_fall_y(gt))
+    shake = math.sin(t * 22) * 24 if 27.222 < gt < 30.2 else 0
+    place(img, grandpa(arm_r=70 + shake, arm_l=30, mouth=talkmouth(speaker, "grandpa", gt), brow="raise" if 27.5 < gt < 30 else "normal"), 850, scale=1.0, flip=True)
     jumping = 31.682 < gt < 34.5
     bounce = -abs(math.sin((gt - 31.682) * 7)) * 46 if jumping else 0
     place(img, rian(eye="happy" if jumping else "open", mouth="open" if jumping else talkmouth(speaker, "rian", gt),
@@ -753,7 +831,6 @@ def scene2(t, gt):
 
 def scene3(t, gt):
     img, night = base_scene(3, t)
-    draw_tree_at(img, scale=0.85)
     speaker = speaker_at(gt)
     run = ease_in_out((t - 0.2) / 4.0)
     rx = lerp(620, 430, run)
@@ -771,26 +848,26 @@ def scene3(t, gt):
             ang = t * 2 + i * 2.1
             x, y = 220 + math.cos(ang) * 70, GROUND - 70 + math.sin(ang) * 30
             d.polygon(star_points(x, y, 8), fill=(255, 236, 150, 220))
+    if t > 12.3:
+        paste_center(img, ICECREAM, 640, 300, scale=max(0.01, ease_back((t - 12.3) / 0.4)))
     return img
 
 
 def scene4(t, gt):
     img, night = base_scene(4, t)
     speaker = speaker_at(gt)
-    no = 0.5 < t < 4.4
+    no = t < 1.6
     place(img, rian(eye="open", mouth=talkmouth(speaker, "rian", gt), brow="worried" if no else "normal",
                     arm_r=120 if no else 12, leg_phase=t * 8 if t > 4.4 else 0, flip=True),
           lerp(430, 330, ease_in_out((t - 4.4) / 3.0)) if t > 4.4 else 430, scale=0.72)
     place(img, trisha(mouth=talkmouth(speaker, "trisha", gt), leg_phase=t * 8 + 2 if t > 4.4 else 0),
           lerp(560, 460, ease_in_out((t - 4.4) / 3.0)) if t > 4.4 else 560, scale=0.72)
     paste_center(img, BAG, lerp(220, 300, ease_in_out(t / 4.4)) if t < 4.4 else 340, GROUND - 40)
-    if 0.0 < t < 2.2:
-        paste_center(img, ICECREAM, 620, 260, scale=max(0.01, ease_back(t / 0.4)))
-    if 2.2 <= t < 4.6:
-        paste_center(img, ICECREAM, 620, 260)
+    if t < 1.6:
+        paste_center(img, ICECREAM, 620, 300)
         d = SD(img)
-        d.line([(570, 200), (670, 320)], fill=(230, 50, 50), width=16)
-        d.line([(670, 200), (570, 320)], fill=(230, 50, 50), width=16)
+        d.line([(570, 240), (670, 360)], fill=(230, 50, 50), width=16)
+        d.line([(670, 240), (570, 360)], fill=(230, 50, 50), width=16)
     return img
 
 
@@ -800,7 +877,7 @@ def scene5(t, gt):
     speaker = speaker_at(gt)
     surprised = t < 6.5
     place(img, shopkeeper(eye="wide" if surprised else "open", mouth="open" if surprised else talkmouth(speaker, "shopkeeper", gt),
-                          brow="raise" if surprised else "normal", arm_l=100 if t > 12 else 12, arm_r=100 if t > 12 else 12),
+                          brow="raise" if surprised else "normal", arm_l=100 if t > 6.6 else 12, arm_r=100 if t > 6.6 else 12),
           250, ground=GROUND - 60, scale=0.85)
     hand_over = ease_in_out((t - 1.0) / 2.5)
     place(img, rian(mouth=talkmouth(speaker, "rian", gt), arm_l=110 if t < 4 else 12), 500, scale=0.72, flip=True)
@@ -818,7 +895,7 @@ def scene6(t, gt):
     place(img, shopkeeper(mouth=talkmouth(speaker, "shopkeeper", gt), eye="happy", arm_r=110), 250, ground=GROUND - 60, scale=0.85)
     place(img, rian(eye="happy", mouth=talkmouth(speaker, "rian", gt)), 500, scale=0.72, flip=True)
     place(img, trisha(eye="happy", mouth="open" if int(t * 4) % 2 == 0 else "smile", arm_r=130), 640, scale=0.72, flip=True)
-    give = ease_in_out((t - 0.5) / 2.0)
+    give = ease_in_out((t - 5.0) / 1.5)
     paste_center(img, CHOCO, lerp(330, 600, give), lerp(GROUND - 130, GROUND - 170, give), angle=20 * math.sin(t * 3))
     d = SD(img)
     for i in range(6):
@@ -831,7 +908,7 @@ def scene6(t, gt):
 def scene7(t, gt):
     img, night = base_scene(7, t)
     speaker = speaker_at(gt)
-    if t < 5.0:
+    if t < 3.6:
         mx = 900
         img.paste(MOSQUE, (int(mx * S - MOSQUE.width / 2), int(GROUND * S - MOSQUE.height)), MOSQUE)
         d = SD(img)
@@ -839,7 +916,7 @@ def scene7(t, gt):
             r = 40 + ((t * 60 + i * 40) % 120)
             a = int(200 * (1 - (r - 40) / 120))
             d.arc([mx - 160 - r, 300 - r, mx - 160 + r, 300 + r], 300, 60, fill=(255, 236, 190, a), width=5)
-        bubble(img, AZAAN_TEXT, 620, 210, alpha=int(255 * clamp(min(t / 0.6, (5.0 - t) / 0.8))))
+        bubble(img, AZAAN_TEXT, 620, 110, alpha=int(255 * clamp(min(t / 0.6, (3.6 - t) / 0.6))))
         place(img, rian(eye="happy"), 420, scale=0.72)
         place(img, trisha(eye="happy"), 560, scale=0.72)
         return img
@@ -849,15 +926,15 @@ def scene7(t, gt):
     for px in (450, 640, 830):
         d.ellipse([px - 42, GROUND - 40, px + 42, GROUND + 6], fill=(240, 240, 235))
         d.ellipse([px - 24, GROUND - 30, px + 24, GROUND - 2], fill=(210, 170, 110))
-    place(img, mother(arm_r=140 if 10 < t < 17 else 30, mouth=talkmouth(speaker, "mother", gt)), 1010, scale=0.95, flip=True)
-    fast = 10.0 < t < 14.0
+    place(img, mother(arm_r=140 if 10 < t < 13 else 30, mouth=talkmouth(speaker, "mother", gt)), 1010, scale=0.95, flip=True)
+    fast = 6.7 < t < 10.0
     place(img, rian(mouth="open" if fast and int(t * 8) % 2 == 0 else talkmouth(speaker, "rian", gt),
                     arm_r=140 if fast else 30, eye="open"), 450, scale=0.72)
     place(img, trisha(mouth=talkmouth(speaker, "trisha", gt), arm_r=40), 640, scale=0.72, flip=True)
     place(img, father(mouth=talkmouth(speaker, "father", gt)), 830, scale=0.95, flip=True)
-    if 14.0 < t < 17.5:
-        bubble(img, BISMILLAH, 450, 240, scale=max(0.01, ease_back((t - 14.0) / 0.5)))
-    if 17.5 < t < 24.0:
+    if 13.1 < t < 17.1:
+        bubble(img, BISMILLAH, 450, 110, scale=max(0.01, ease_back((t - 13.1) / 0.5)))
+    if 12.4 < t < 15.4:
         d.ellipse([500, GROUND - 190, 560, GROUND - 130], outline=ACCENT, width=5)
     return img
 
@@ -872,8 +949,8 @@ def scene8(t, gt):
     d.line([(260, 170), (260, 420)], fill=(30, 32, 66), width=10)
     d.line([(120, 295), (400, 295)], fill=(30, 32, 66), width=10)
     place(img, rian(eye="happy", mouth=talkmouth(speaker, "rian", gt), arm_l=30), 300, ground=GROUND, scale=0.8)
-    if t > 7.5:
-        x = lerp(700, 560, ease_out((t - 7.5) / 2.0))
+    if t > 6.4:
+        x = lerp(700, 560, ease_out((t - 6.4) / 2.0))
         place(img, father(mouth=talkmouth(speaker, "father", gt), arm_r=60 if t > 12 else 12), x, scale=0.95, flip=True)
     return img
 
@@ -892,15 +969,14 @@ def scene9(t, gt):
             ang = t * 3 + i * 2.1
             d.polygon(star_points(520 + math.cos(ang) * 70, 250 + math.sin(ang) * 30, 8), fill=(255, 236, 150, 220))
     if t > 14.6:
-        bubble(img, DUA_TEXT, 520, 200, scale=max(0.01, ease_back((t - 14.6) / 0.5)))
+        bubble(img, DUA_TEXT, 520, 110, scale=max(0.01, ease_back((t - 14.6) / 0.5)))
     return img
 
 
 def scene10(t, gt):
     img, night = base_scene(10, t)
-    draw_tree_at(img, scale=0.8)
     d = SD(img)
-    items = [(MORAL_0, 0.0, 200), (MORAL_1, 4.72, 300), (MORAL_2, 6.54, 380), (MORAL_3, 8.26, 470)]
+    items = [(MORAL_0, 2.84, 170), (MORAL_1, 4.72, 280), (MORAL_2, 6.54, 370), (MORAL_3, 8.26, 460)]
     for txt, start, y in items:
         if t >= start:
             a = int(255 * clamp((t - start) / 0.5))
@@ -908,8 +984,8 @@ def scene10(t, gt):
             if a < 255:
                 layer.putalpha(layer.getchannel("A").point([int(i * a / 255) for i in range(256)]))
             paste_center(img, layer, LW / 2, y, scale=max(0.01, ease_back((t - start) / 0.6)))
-            d.polygon(star_points(220, y, 14, t), fill=(255, 214, 130, a))
-            d.polygon(star_points(1060, y, 14, -t), fill=(255, 214, 130, a))
+            d.polygon(star_points(170, y, 14, t), fill=(255, 214, 130, a))
+            d.polygon(star_points(1110, y, 14, -t), fill=(255, 214, 130, a))
     return img
 
 
@@ -937,14 +1013,10 @@ def add_subtitle(img, gt):
                 a = int(255 * clamp((gt - (cap["start"] - 0.12)) / 0.12))
             elif gt > cap["end"]:
                 a = int(255 * clamp(((cap["end"] + 0.12) - gt) / 0.12))
-            appear = ease_back((gt - cap["start"] + 0.12) / 0.3)
-            dy = (1 - appear) * 40 * S
             if a < 255:
                 band = band.copy()
                 band.putalpha(band.getchannel("A").point([int(i * a / 255) for i in range(256)]))
-            x = (W - band.width) // 2
-            y = int(H - 24 * S - band.height + dy)
-            img.paste(band, (x, y), band)
+            img.paste(band, (0, int(SUB_TOP * S)), band)
             return
 
 
@@ -962,6 +1034,8 @@ def add_overlays(img, gt, duration):
 
 
 def render_frame(gt, duration=DURATION):
+    global GT
+    GT = gt
     idx = scene_index_at(gt)
     end = SCENES[idx][1]
     img = render_scene(idx, gt)
@@ -986,9 +1060,9 @@ def main():
     ap.add_argument("--out", type=str, default=OUT)
     args = ap.parse_args()
     if args.stills:
-        os.makedirs("/tmp/stills", exist_ok=True)
+        os.makedirs("/tmp/stills2", exist_ok=True)
         for t in [float(x) for x in args.stills.split(",")]:
-            render_frame(t).save(f"/tmp/stills/frame_{t:06.2f}.png")
+            render_frame(t).save(f"/tmp/stills2/frame_{t:06.2f}.png")
             print("still", t, flush=True)
         return
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
